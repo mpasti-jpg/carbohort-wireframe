@@ -2210,8 +2210,8 @@ window.CW_CE = {
       "opis": "Obramowany boks (1 px) z tytułem i akapitem; wnętrze w jednej lub dwóch kolumnach, opcjonalnie rozpiska dl, lista opakowań, przypis i przyciski.",
       "mechanika": "Statyczne; poniżej 900 px jedna kolumna. W module c5-box proporcje dwóch kolumn ustawia pokrętło --c5-box-cols wpisane w style na korzeniu wystąpienia (domyślnie dwie równe kolumny).",
       "baza": {
-        "plik": "v7/b2b-oferta.html",
-        "kotwica": "rozmowa"
+        "plik": "v7/potwierdzenie-b2b.html",
+        "kotwica": "szczegoly"
       },
       "kod": {
         "css": "per strona: c5-mt-note (Mata), c5hu-extra/c5hu-foliar (Carbohumic) + panel: ce/CE-28-boks-w-ramce.css (c5-box, c5-box--z-rozpiska)",
@@ -2229,7 +2229,7 @@ window.CW_CE = {
       ],
       "warianty": {
         "z-przyciskiem": "tytuł, akapit z oznaczeniem braku danych, przycisk (Mata)",
-        "z-rozpiska": "nazwa i akapit | rozpiska dl (dziś jedyny wariant z wystąpieniami: strony platformy B2B – oferta, opiekun, uzgodnienie, potwierdzenie; wcześniej Carbohumic)",
+        "z-rozpiska": "nazwa i akapit | rozpiska dl (dziś jedyny wariant z wystąpieniami: strony platformy B2B – opiekun i potwierdzenie; do 30.11.2026 także oferta i uzgodnienie, dziś w archiwum; wcześniej Carbohumic)",
         "lista-opakowan": "HISTORYCZNY – bez wystąpień od 02.10.2026 (blok opakowań pod pasmami na CARBOHUMIC zdjęty na polecenie Mateusza: opakowanie wybiera się w oknie koszyka albo w sklepie). Etykieta i zdanie | wiersze opakowań z miniaturami",
         "cross-sell": "h3, akapit, przypis, rząd przycisków (Carbohumic); od 02.10.2026 jako karta z polem packshotu po lewej (układ kart pod tabelą na Produktach)"
       },
@@ -4547,7 +4547,7 @@ window.CW_CE = {
         "dopisek i link pod osią czasu"
       ],
       "warianty": {
-        "sama-os": "sama oś bez horyzontu (klasa c5-st--sama-os; potwierdzenie-b2b.html#stan): pięć węzłów, linia wypełniona na stałe do bieżącego kroku, pod węzłem nazwa i data; bez sterowania przewijaniem"
+        "sama-os": "sama oś bez horyzontu (klasa c5-st--sama-os; potwierdzenie-b2b.html#stan): cztery węzły (od 30.11.2026; liczbę zmienia pokrętło --c5-st-n), linia wypełniona na stałe do bieżącego kroku, pod węzłem nazwa i data; bez sterowania przewijaniem"
       },
       "zrzut": {
         "strona": "v7/potwierdzenie-b2b.html",
@@ -5485,9 +5485,7 @@ window.CW_CE = {
           "typ-strony"
         ]
       },
-      "skroty_wariantow": {
-        "handlowiec": "Etykieta „Stanowisko handlowca”, nazwisko pracownika i jedna zakładka."
-      },
+      "skroty_wariantow": {},
       "opis": "Pas na całą szerokość w szerokim kontenerze, zamiast nagłówka serwisu. Wiersz górny: wordmark, etykieta obszaru „Platforma B2B”, nazwa zalogowanego konta, po prawej odnośnik „Strona CarboHort” i „Wyloguj”. Wiersz dolny: zakładki działów na linii, bieżąca podkreślona.",
       "mechanika": "Renderowany przez chrome.js ze znacznika cw-navbar z atrybutem data-uklad. Zakładki to nawigacja ze zwykłymi odnośnikami, bieżąca z data-current dostaje aria-current. Bez mega-menu, koszyka i nawigacji mobilnej. Poniżej 900 px wiersz górny zawija się, a zakładki przewijają się w poziomie; bieżąca zakładka jest przy starcie przewijana w widok.",
       "baza": {
@@ -5506,26 +5504,18 @@ window.CW_CE = {
         "„Wyloguj”",
         "zakładki działów"
       ],
-      "warianty": {
-        "handlowiec": "stanowisko pracownika (klasa c5-panelbar--handlowiec): etykieta „Stanowisko handlowca”, nazwisko pracownika, „Wyloguj” i jedna zakładka „Zamówienia klientów” (admin.html i strony handlowiec-*)"
-      },
+      "warianty": {},
       "zrzut": {
         "strona": "v7/platforma-b2b.html",
         "maxh": 160
       },
-      "zrzuty_wariantow": {
-        "handlowiec": {
-          "plik": "v7/admin.html",
-          "kotwica": "panel-naglowek",
-          "maxh": 160
-        }
-      }
+      "zrzuty_wariantow": {}
     },
     "CE-92": {
       "nazwa": "Tabela zamówieniowa",
       "grupa": "dane",
       "rodzina": "sklep-formularze",
-      "skrot": "Lista produktów i koszyk w jednej tabeli: dwie ceny, krokomierz, wartość i przyklejony pasek sumy z przyciskiem.",
+      "skrot": "Lista produktów z miniaturami, wyszukiwarką i filtrami obok stałego panelu „Twoje zamówienie” z sumą i przyciskiem.",
       "projekt": null,
       "tagi": {
         "media": [
@@ -5552,11 +5542,9 @@ window.CW_CE = {
           "typ-strony"
         ]
       },
-      "skroty_wariantow": {
-        "handlowiec": "Z polem wyboru klienta i kolumną „Cena klienta”, bez paska sumy."
-      },
-      "opis": "Tabela w szerokim kontenerze: produkt z odnośnikiem „Karta produktu (PDF)”, opakowanie, cena w sklepie netto, cena klienta z rabatem zapisanym słownie albo ze znacznikiem ceny specjalnej, krokomierz ilości i wartość netto. Nad tabelą pasek narzędzi – przełącznik „Moje produkty / Wszystkie” i wyszukiwarka – oraz zdanie o cenach; pod tabelą blok dużego zamówienia i pasek sumy przyklejony do dołu okna: liczba pozycji, wartość netto, małym drukiem brutto i przycisk następnego kroku. Blok dużego zamówienia stoi bezpośrednio nad paskiem sumy i przykleja się razem z nim – oba tworzą jeden dok w ramce (c5-order__dock).",
-      "mechanika": "Wiersze i ceny stoją w HTML (data-cena-gr w groszach); moduł czyta wyłącznie DOM. Krokomierz 0–999 przelicza wartość wiersza i pasek sumy, a zmianę ogłasza osobny region aria-live i zdarzenie c5-order:zmiana (pozycje, nettoGr, bruttoGr, duze). Przełącznik zawęża listę do produktów klienta, wyszukiwarka filtruje po nazwie. Od progu z data-prog-gr pojawia się blok dużego zamówienia z przyciskiem uzgodnienia – w przyklejonym doku, nad paskiem sumy, więc jest widoczny od razu i nie przesuwa tabeli; wysokość całego doku niesie zmienna --c5-order-bar-h (scroll-padding strony), a kontrolka z fokusem nie chowa się pod dokiem; przy pustym zamówieniu przycisk następnego kroku ma aria-disabled. Poniżej 900 px wiersz składa się w kartę z etykietami kolumn (role tabeli zostają); poniżej 600 px pasek sumy ma dwa wiersze. Bez JS tabela stoi z ilościami wpisanymi w HTML.",
+      "skroty_wariantow": {},
+      "opis": "Dwie kolumny w szerokim kontenerze. Po lewej lista produktów: nad nią przełącznik „Wszystkie / Wcześniej zamawiane”, dwa filtry (grupa produktów, producent) z licznikiem „Na liście: N z M” i „Wyczyść filtry”, zdanie o cenach i tuż nad listą wyszukiwarka; w tabeli grupy produktów jako wiersze nagłówkowe, opakowania jednego produktu pod sobą od największego, a w wierszu miniatura zdjęcia (po najechaniu powiększenie w pływającym okienku), nazwa z linią dostępności (dostępny / na zamówienie z czasem wysyłki / chwilowo niedostępny) i „Karta produktu (PDF)”, opakowanie, cena klienta netto z ceną w sklepie małym drukiem pod spodem i opcjonalnym znacznikiem ceny specjalnej, krokomierz i wartość netto. Po prawej panel „Twoje zamówienie” (c5-order__dock): suma (liczba pozycji, netto, małym drukiem brutto), przycisk następnego kroku i lista wszystkich dodanych pozycji – z ilością, wartością i usuwaniem – niezależnie od tego, co pokazują filtry; pod listą zdanie o dostawie.",
+      "mechanika": "Wiersze i ceny stoją w HTML (data-cena-gr w groszach); moduł czyta wyłącznie DOM. Krokomierz 0–999 przelicza wartość wiersza i sumę, a zmianę ogłasza osobny region aria-live i zdarzenie c5-order:zmiana (pozycje, nettoGr, bruttoGr). Wiersz niedostępny (pole ilości z aria-disabled albo data-dostepnosc=\"niedostepny\") zostaje przy ilości 0 i nie liczy się do sumy. Przełącznik zawęża listę do produktów wcześniej zamawianych (wiersz z ilością zostaje), wyszukiwarka szuka po nazwie i opakowaniu, a każdy select z data-filtr=\"x\" porównuje swoją wartość z data-x wiersza; wiersz grupy chowa się, gdy nie ma pod nim widocznego produktu. Panel zamówienia buduje jedną linię na wiersz z ilością, w kolejności dodawania; krokomierz linii zmienia ilość w wierszu, krzyżyk ją zeruje, nazwa przewija do wiersza (zdejmując filtry, które go ukrywają) i ustawia fokus w polu ilości. Od 1200 px panel stoi obok listy i trzyma się górnej krawędzi okna (suma i przycisk nad listą pozycji); poniżej jest dokiem przyklejonym do dołu okna z przyciskiem „Pokaż listę / Zwiń listę”, a jego wysokość niesie zmienna --c5-order-bar-h (scroll-padding), żeby kontrolka z fokusem nie chowała się pod nim. Miniatura (c5-order__thumb z data-zoom) pokazuje powiększenie po najechaniu myszą, a na ekranie dotykowym po stuknięciu. Przy pustym zamówieniu przycisk następnego kroku ma aria-disabled. Poniżej 900 px wiersz składa się w kartę z etykietami kolumn (role tabeli zostają). Bez JS tabela i panel stoją z ilościami wpisanymi w HTML, lista panelu jest rozwinięta.",
       "baza": {
         "plik": "v7/b2b-zamow.html",
         "kotwica": "tabela"
@@ -5566,28 +5554,21 @@ window.CW_CE = {
         "js": "ce/CE-92-tabela-zamowieniowa.js"
       },
       "czesci": [
-        "pasek narzędzi: przełącznik zakresu, wyszukiwarka",
+        "pasek narzędzi: przełącznik zakresu i filtry; wyszukiwarka tuż nad listą",
+        "filtry: grupa produktów, producent; licznik „Na liście” i „Wyczyść filtry”",
         "zdanie o cenach",
-        "wiersz: produkt z kartą PDF, opakowanie, dwie ceny, rabat albo znacznik ceny specjalnej, krokomierz, wartość",
-        "zdanie o progu dużego zamówienia w biegu strony",
-        "blok dużego zamówienia",
-        "przyklejony pasek sumy z przyciskiem",
-        "przyklejony dok: blok dużego zamówienia nad paskiem sumy, przyklejane razem"
+        "wiersz grupy produktów (c5-order__group)",
+        "wiersz: miniatura z powiększeniem (c5-order__thumb, c5-order__zoom), produkt z kartą PDF, opakowanie, cena klienta z ceną w sklepie pod spodem, znacznik ceny specjalnej (opcjonalnie), krokomierz, wartość",
+        "linia dostępności pod nazwą produktu (c5-order__avail; modyfikatory --zamowienie i --brak)",
+        "wiersz produktu niedostępnego: wyłączony krokomierz",
+        "panel „Twoje zamówienie” (c5-order__dock): suma, przycisk następnego kroku, lista pozycji z krokomierzem, wartością i usuwaniem, zdanie o dostawie; poniżej 1200 px dok na dole z przyciskiem „Pokaż listę”"
       ],
-      "warianty": {
-        "handlowiec": "zamówienie wpisywane przez pracownika (klasa c5-order--handlowiec; handlowiec-zamowienie.html): pole wyboru klienta w pasku narzędzi, kolumna „Cena klienta”, bez karty PDF, bez bloku dużego zamówienia i bez przyklejonego paska – sumę niesie panel formularza obok (CE-50 z-podsumowaniem), wypełniany ze zdarzenia c5-order:zmiana"
-      },
+      "warianty": {},
       "zrzut": {
         "maxh": 900,
         "ukryj": ".c5-order__dock"
       },
-      "zrzuty_wariantow": {
-        "handlowiec": {
-          "plik": "v7/handlowiec-zamowienie.html",
-          "kotwica": "pozycje",
-          "maxh": 648
-        }
-      }
+      "zrzuty_wariantow": {}
     },
     "CE-93": {
       "nazwa": "Karuzela relacji filmowych",

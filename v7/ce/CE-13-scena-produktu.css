@@ -137,9 +137,30 @@
   /* THE STRIP: one row over the photo frame, on the white of the page – the
      rail in the middle, the shop button at the right end */
   .cx-js .c5-use__bar{position:absolute;top:var(--use-top);right:var(--use-side);left:var(--use-side);z-index:3;
-    height:var(--bar-h);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);}
-  .cx-js .c5-use__switch.c5-seg--rail{grid-column:2;flex-wrap:nowrap;}
-  .cx-js .c5-use__buy{grid-column:3;justify-self:end;}
+    height:var(--bar-h);display:grid;column-gap:0;padding-right:var(--use-mb-r);
+    grid-template-columns:minmax(var(--use-mb-l),var(--use-mb-r)) minmax(0,1fr) auto minmax(max-content,1fr);}
+  .cx-js .c5-use__switch.c5-seg--rail{grid-column:3;flex-wrap:nowrap;}
+  .cx-js .c5-use__buy{grid-column:4;justify-self:end;margin-left:var(--ch-space-3);}
+
+  /* THE STRIP AND THE SCROLLED HEADER (CE-01, 23.11.2026): once the white header bar
+     has left the window, the sign stands at the left and three square buttons at the
+     right – in the row of the strip. The strip keeps clear of them (30.11.2026): the
+     shop button ends 12 px before the buttons (--use-mb-r, padding of the strip), the
+     rail never goes under the sign (--use-mb-l, the least width of the first track)
+     and stays in the middle of the window while there is room (the first track grows
+     up to --use-mb-r before the others, so the rail is centred on the window, not on
+     the strip); the shop button never runs into the rail (the last track is at least
+     as wide as the button with its 12 px). A strip too wide for the row (three
+     products below about 1300 px) gets is-strip-low from the script and steps under
+     the buttons, the photo frame with it (--cw-minibar-safe). --use-side-v: --use-side
+     in window units (vw counts a classic scrollbar too – a few px, only above 1648 px). */
+  .c5-use{--use-mb-l:0px;--use-mb-r:0px;
+    --use-side-v:max(var(--ch-layout-gutter), calc((100vw - var(--ch-layout-container-max)) / 2));}
+  html.cw-minibar-on .c5-use{
+    --use-mb-l:max(0px, calc(var(--cw-minibar-x) + var(--cw-minibar-size) + var(--ch-space-3) - var(--use-side-v)));
+    --use-mb-r:max(0px, calc(var(--cw-minibar-x) + 3 * var(--cw-minibar-size) + var(--cw-minibar-gap) + var(--cw-minibar-cart-gap) + var(--ch-space-3) - var(--use-side-v)));}
+  html.cw-minibar-on .c5-use.is-strip-low{--use-mb-l:0px;--use-mb-r:0px;
+    --use-top:max(var(--ch-layout-gutter), var(--cw-minibar-safe, 0px));}
 
   /* THE PHOTO FRAME never moves in layout: the strip above it with a 12 px gap,
      24 px from the left, the right and the bottom (12 px corners, Figma 397:2305). */
@@ -269,6 +290,9 @@
 .c5hd-defs{position:absolute;width:0;height:0;overflow:hidden;}
 @media (min-width:900px) and (prefers-reduced-motion:no-preference){
   .cx-js .c5-use--lista:not(:has(.c5-use__bar)) .c5-use__photo{top:var(--use-top);}
+  /* without a strip the photo frame itself is the top of the scene: under the
+     scrolled header's buttons, not behind them (30.11.2026) */
+  html.cw-minibar-on .c5-use--lista:not(:has(.c5-use__bar)){--use-top:max(var(--ch-layout-gutter), var(--cw-minibar-safe, 0px));}
   /* the names: every one stands on the bottom line of its crop and is moved by
      the script to its place in the list; long names wrap instead of running into
      the description */

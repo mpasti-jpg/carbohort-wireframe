@@ -1,23 +1,40 @@
 /* ==========================================================================
    CE-92 – Order table (c5-order)
-   Product list and basket in one table: two prices, a quantity stepper, the
-   row value and a dock that sticks to the bottom of the window: the
-   large-order block (from the threshold up) standing on the summary bar.
-   Variant: c5-order--handlowiec (customer field in the toolbar, no PDF link,
-   no dock – neither the large-order block nor the summary bar; the form
-   panel next to it carries the total).
+   Product list with the order panel. The list: thumbnail with an enlarged
+   picture on hover, name, availability, product sheet, packaging, own price
+   with the shop price under it, a quantity stepper and the row value; above
+   it the list scope, search and three filters; product groups as header
+   rows. The panel "Twoje zamówienie": every item already in the order,
+   whatever the filters show, with quantity, value, removal, the totals and
+   the next-step button.
+   Layout: from 1200 px the panel stands beside the list and sticks to the
+   top of the window; below 1200 px it is a dock stuck to the bottom of the
+   window that shows the totals and opens the item list on demand.
    The stepper takes its look from cws-qty (sklep-wspolne.css); the segment
    (c5-seg) and the chip (c5-chip) are interface elements defined elsewhere –
    this file only places them.
    Script: ce/CE-92-tabela-zamowieniowa.js
    ========================================================================== */
 
-/* --- Toolbar: list scope, search, customer field ------------------------- */
-.c5-order__tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ch-space-3) var(--ch-space-4); }
-.c5-order__search { position: relative; flex: 1 1 16rem; max-width: 28rem; }
+/* --- Two columns: list and order panel ----------------------------------- */
+.c5-order__layout { display: block; }
+.c5-order__main { min-width: 0; }
+
+/* --- Toolbar: list scope and filters; search right above the list ------- */
+.c5-order__tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ch-space-3) var(--ch-space-5); }
+.c5-order__search { position: relative; max-width: 36rem; margin-top: var(--ch-space-4); }
 .c5-order__search .wf-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--ch-text-secondary); }
 .c5-order__search .wf-input { padding-left: 40px; }
-.c5-order__client { flex: 1 1 20rem; max-width: 36rem; }
+
+/* --- Filters -------------------------------------------------------------- */
+.c5-order__filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ch-space-3) var(--ch-space-4); flex: 1 1 24rem; }
+.c5-order__filter { display: flex; flex-direction: column; gap: 4px; flex: 0 1 12rem; min-width: 9rem; }
+.c5-order__flbl { font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); }
+.c5-order__filter .wf-select { width: 100%; }
+.c5-order__found { margin: 0 0 10px; font-size: var(--ch-type-small-size); line-height: var(--ch-type-small-lh); color: var(--ch-text-secondary); white-space: nowrap; }
+.c5-order__found-n { color: var(--ch-text-primary); font-weight: var(--ch-font-weight-medium); }
+.c5-order__clear { margin-bottom: 10px; padding: 0; background: none; border: 0; font: inherit; font-size: var(--ch-type-small-size); cursor: pointer; }
+.c5-order__clear:focus-visible { outline: 2px solid var(--w-focus-ring); outline-offset: 2px; }
 
 /* --- Sentence about prices ------------------------------------------------ */
 .c5-order__note { margin: var(--ch-space-4) 0 0; font-size: var(--ch-type-small-size); line-height: var(--ch-type-small-lh); color: var(--ch-text-secondary); max-width: 68ch; }
@@ -25,28 +42,43 @@
 /* --- Table ---------------------------------------------------------------- */
 .c5-order__table { width: 100%; margin-top: var(--ch-space-4); border-collapse: separate; border-spacing: 0; font-size: var(--ch-type-small-size); line-height: var(--ch-type-small-lh); font-variant-numeric: tabular-nums; border: 1px solid var(--ch-border-subtle); border-radius: var(--ch-radius-md); overflow: hidden; }
 .c5-order__table th,
-.c5-order__table td { padding: 14px 16px; text-align: left; vertical-align: middle; }
+.c5-order__table td { padding: 12px 14px; text-align: left; vertical-align: middle; }
 .c5-order__table thead th { font-size: var(--ch-type-small-size); font-weight: var(--ch-font-weight-regular); color: var(--ch-text-secondary); background: transparent; border-bottom: 1px solid var(--ch-border-subtle); white-space: nowrap; }
 .c5-order__row > td { border-bottom: 1px solid var(--ch-border-subtle); }
-.c5-order__row:last-child > td { border-bottom: 0; }
+.c5-order__table tbody > tr:last-child > td { border-bottom: 0; }
 .c5-order__row { scroll-margin-top: var(--ch-space-6); }
 .c5-order__row.is-active > td { background: var(--ch-surface-warm); }
 .c5-order__row:target > td { background: var(--ch-surface-warm-strong); }
 .c5-order__row:target { outline: 2px solid var(--ch-border-strong); outline-offset: -2px; border-radius: var(--ch-radius-md); }
 
-.c5-order__table .c5-order__shop,
+/* Product group as a header row */
+.c5-order__group > th { padding-block: 18px 8px; font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); font-weight: var(--ch-font-weight-medium); letter-spacing: .04em; text-transform: uppercase; color: var(--ch-text-secondary); background: var(--ch-surface-page); border-bottom: 1px solid var(--ch-border-subtle); }
+
 .c5-order__table .c5-order__price,
 .c5-order__table .c5-order__val { text-align: right; white-space: nowrap; }
 .c5-order__table .c5-order__qty { width: 1%; white-space: nowrap; }
-.c5-order__shop { color: var(--ch-text-secondary); }
+.c5-order__table .c5-order__pack { white-space: nowrap; }
 td.c5-order__val { font-weight: var(--ch-font-weight-medium); }
+
+/* Product cell: thumbnail + name, availability, product sheet */
+.c5-order__item { display: flex; align-items: center; gap: 12px; }
+.c5-order__desc { min-width: 0; }
+.c5-order__thumb { flex: none; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 52px; height: 52px; padding: 3px; overflow: hidden; background: var(--ch-surface-warm); border: 1px solid var(--ch-border-subtle); border-radius: var(--ch-radius-sm, 8px); cursor: zoom-in; }
+/* the picture never leaves its box, whatever its proportions */
+.c5-order__thumb img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.c5-order__row.is-active .c5-order__thumb { background: var(--ch-surface-raised); }
 
 .c5-order__name { display: block; font-weight: var(--ch-font-weight-medium); color: var(--ch-text-primary); }
 .c5-order__pdf { margin-top: 2px; padding: 0; background: none; border: 0; font: inherit; font-size: var(--ch-type-caption-size); cursor: pointer; }
 .c5-order__pdf:focus-visible { outline: 2px solid var(--w-focus-ring); outline-offset: 2px; }
+/* Own price first, the shop price small under it */
 .c5-order__mine { display: block; font-weight: var(--ch-font-weight-medium); color: var(--ch-text-primary); }
-.c5-order__disc { display: block; font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); }
+.c5-order__shop { display: block; font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); }
 .c5-order__tag { margin-top: 4px; white-space: normal; text-align: left; }
+/* Availability under the product name: available / to order / unavailable */
+.c5-order__avail { display: block; margin-top: 2px; font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); }
+.c5-order__avail--zamowienie,
+.c5-order__avail--brak { font-weight: var(--ch-font-weight-medium); }
 
 /* Quantity stepper: the control look of EL-28 (14 px corners, control border);
    sizes and behaviour stay with cws-qty (sklep-wspolne.css). */
@@ -55,41 +87,85 @@ td.c5-order__val { font-weight: var(--ch-font-weight-medium); }
 .c5-order .cws-qty__v { border-inline-color: var(--ch-border-subtle); font-size: var(--ch-type-small-size); color: var(--ch-text-primary); }
 .c5-order .cws-qty__b[aria-disabled="true"] { color: var(--ch-color-grey-400); cursor: default; }
 .c5-order .cws-qty__b[aria-disabled="true"]:hover { background: none; }
+/* Unavailable product: the whole stepper is dimmed and does not react */
+.c5-order .cws-qty:has(.cws-qty__v[aria-disabled="true"]) { opacity: .5; }
+.c5-order .cws-qty:has(.cws-qty__v[aria-disabled="true"]) .cws-qty__b,
+.c5-order .cws-qty__v[aria-disabled="true"] { cursor: not-allowed; }
 
 /* Message shown when the filter leaves no rows */
-.c5-order__none { margin: 0; padding: var(--ch-space-5) 16px; font-size: var(--ch-type-small-size); color: var(--ch-text-secondary); border-bottom: 1px solid var(--ch-border-subtle); }
+.c5-order__none { margin: 0; padding: var(--ch-space-5) 16px; font-size: var(--ch-type-small-size); color: var(--ch-text-secondary); border: 1px solid var(--ch-border-subtle); border-top: 0; border-radius: 0 0 var(--ch-radius-md) var(--ch-radius-md); }
 
-/* --- Sentence above the dock --------------------------------------------- */
-.c5-order__ship { margin: var(--ch-space-5) 0 var(--ch-space-2); }
-/* Threshold sentence in the page flow: shown below 600 px only, while the
-   large-order block is on (there the block itself is cut to one row). */
-.c5-order__prog { display: none; margin: var(--ch-space-5) 0 calc(-1 * var(--ch-space-4)); }
+/* --- Enlarged picture (one floating box, placed by the script) ------------ */
+.c5-order__zoom { position: fixed; z-index: calc(var(--w-z-sticky) + 2); width: 16rem; padding: 12px; background: var(--ch-surface-raised); border: 1px solid var(--ch-border-strong); border-radius: var(--ch-radius-md); box-shadow: 0 12px 32px rgb(0 0 0 / .14); pointer-events: none; }
+.c5-order__zoom[hidden] { display: none; }
+.c5-order__zoom img { display: block; width: 100%; height: 14rem; object-fit: contain; background: var(--ch-surface-warm); border-radius: var(--ch-radius-sm, 8px); }
+.c5-order__zoom p { margin: 8px 0 0; font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); }
+.c5-order__zoom b { display: block; font-weight: var(--ch-font-weight-medium); color: var(--ch-text-primary); }
 
-/* --- Sticky dock: large-order block on top, summary bar below -------------
-   One framed box that sticks 20 px above the bottom edge of the window. The
-   large-order block is the upper row of the dock, so it is in view the moment
-   it appears and the table above does not move. */
-.c5-order__dock { position: sticky; bottom: 20px; z-index: var(--w-z-sticky); overflow: hidden; background: var(--ch-surface-raised); border: 1px solid var(--ch-border-strong); border-radius: var(--ch-radius-md); }
+/* --- Order panel ("Twoje zamówienie") -------------------------------------
+   Below 1200 px: one framed box that sticks 20 px above the bottom edge of
+   the window; the item list opens above the totals on demand. */
+.c5-order__dock { position: sticky; bottom: 20px; z-index: var(--w-z-sticky); display: flex; flex-direction: column; margin-top: var(--ch-space-5); overflow: hidden; background: var(--ch-surface-raised); border: 1px solid var(--ch-border-strong); border-radius: var(--ch-radius-md); }
+/* Without the script the list stays open; with it (is-ready) it opens on demand */
+.c5-order__cart { min-height: 0; overflow: auto; max-height: min(50vh, 26rem); padding: 4px 20px; border-bottom: 1px solid var(--ch-border-subtle); }
+.c5-order__cart-h { margin: 0; padding: 16px 20px 4px; font-size: var(--ch-type-body-size); line-height: var(--ch-type-body-lh); font-weight: var(--ch-font-weight-medium); }
+.c5-order__dock.is-ready:not(.is-open) .c5-order__cart,
+.c5-order__dock.is-ready:not(.is-open) .c5-order__cart-h,
+.c5-order__dock:not(.is-ready) .c5-order__toggle { display: none; }
+.c5-order__cart-h:focus { outline: none; }
 
-.c5-order__big { display: flex; align-items: center; justify-content: space-between; gap: var(--ch-space-2) var(--ch-space-6); padding: 10px 20px; background: var(--ch-surface-warm); border-bottom: 1px solid var(--ch-border-subtle); font-size: var(--ch-type-small-size); line-height: var(--ch-type-small-lh); }
-.c5-order__big p { margin: 0; min-width: 0; }
-.c5-order__big .c5-src { display: block; margin-top: 2px; }
-.c5-order__big .c5-btn { flex: none; }
+.c5-order__lines { margin: 0; padding: 0; list-style: none; }
+.c5-order__line { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "name name del" "pack pack pack" "qty val val"; align-items: center; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--ch-border-subtle); font-size: var(--ch-type-small-size); line-height: var(--ch-type-small-lh); font-variant-numeric: tabular-nums; }
+.c5-order__line:last-child { border-bottom: 0; }
+.c5-order__line-name { grid-area: name; font-weight: var(--ch-font-weight-medium); color: var(--ch-text-primary); text-decoration: none; }
+.c5-order__line-name:hover { text-decoration: underline; }
+.c5-order__line-name:focus-visible { outline: 2px solid var(--w-focus-ring); outline-offset: 2px; }
+.c5-order__line-pack { grid-area: pack; font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); }
+.c5-order__line-qty { grid-area: qty; justify-self: start; margin-top: 6px; }
+.c5-order .c5-order__line-qty .cws-qty__b { width: 32px; min-height: 32px; }
+.c5-order .c5-order__line-qty .cws-qty__v { width: 3rem; min-height: 32px; }
+.c5-order__line-val { grid-area: val; justify-self: end; margin-top: 6px; font-weight: var(--ch-font-weight-medium); white-space: nowrap; }
+.c5-order__line-del { grid-area: del; display: grid; place-items: center; width: 32px; height: 32px; margin: -6px -8px -6px 0; padding: 0; color: var(--ch-text-secondary); background: none; border: 0; border-radius: var(--ch-radius-sm, 8px); cursor: pointer; }
+.c5-order__line-del:hover { color: var(--ch-text-primary); background: var(--ch-surface-warm); }
+.c5-order__line-del:focus-visible { outline: 2px solid var(--w-focus-ring); outline-offset: 0; }
+.c5-order__line-del .wf-icon { width: 18px; height: 18px; }
+.c5-order__cart-empty { margin: 4px 0 12px; font-size: var(--ch-type-small-size); line-height: var(--ch-type-small-lh); color: var(--ch-text-secondary); }
+.c5-order__ship { margin: 8px 0 12px; font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); }
 
-.c5-order__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--ch-space-3) var(--ch-space-6); padding: 14px 20px; }
+.c5-order__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ch-space-3) var(--ch-space-5); padding: 14px 20px; }
+.c5-order__sumwrap { flex: 1 1 12rem; min-width: 0; }
 .c5-order__sum { margin: 0; font-size: var(--ch-type-body-size); line-height: var(--ch-type-body-lh); font-variant-numeric: tabular-nums; }
 .c5-order__count,
 .c5-order__net { font-weight: var(--ch-font-weight-medium); white-space: nowrap; }
 .c5-order__gross { font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); white-space: nowrap; }
 .c5-order__empty { margin: 2px 0 0; font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); }
+.c5-order__toggle { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; font: inherit; font-size: var(--ch-type-small-size); cursor: pointer; }
+.c5-order__toggle:focus-visible { outline: 2px solid var(--w-focus-ring); outline-offset: 2px; }
 .c5-order__next { flex: none; }
 /* The look of the inactive next-step button (aria-disabled) comes from b2b-wspolne.css. */
 .c5-order__next:focus-visible { outline: 2px solid var(--w-focus-ring); outline-offset: 2px; }
 
 /* The focused control must never end up under the dock: the scroll port of
-   the page is shortened by the dock height – large-order block included (the
-   script keeps the variable exact). */
-html:has(.c5-order__dock) { scroll-padding-bottom: calc(var(--c5-order-bar-h, 5.5rem) + 36px); }
+   the page is shortened by the dock height (the script keeps the variable
+   exact). Only while the panel is a dock at the bottom. */
+@media (max-width:1199px) {
+  html:has(.c5-order__dock) { scroll-padding-bottom: calc(var(--c5-order-bar-h, 5.5rem) + 36px); }
+}
+
+/* --- From 1200 px: the panel stands beside the list ----------------------- */
+@media (min-width:1200px) {
+  .c5-order__layout { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: var(--ch-space-6); align-items: start; }
+  .c5-order__dock { position: sticky; top: 20px; bottom: auto; margin-top: 0; max-height: calc(100vh - 40px); }
+  /* heading, then totals with the button (always in view), then the items */
+  .c5-order__cart-h { order: 0; padding: 18px 20px 0; }
+  .c5-order__bar { order: 1; flex-direction: column; align-items: stretch; gap: var(--ch-space-3); padding: 10px 20px 18px; border-bottom: 1px solid var(--ch-border-subtle); }
+  .c5-order__cart,
+  .c5-order__dock.is-ready:not(.is-open) .c5-order__cart { order: 2; display: block; flex: 1 1 auto; max-height: none; border-bottom: 0; }
+  .c5-order__dock.is-ready:not(.is-open) .c5-order__cart-h { display: block; }
+  .c5-order__sumwrap { flex: none; }
+  .c5-order__next { width: 100%; text-align: center; justify-content: center; }
+  .c5-order__toggle { display: none; }
+}
 
 /* --- Below 900 px: a row becomes a card ----------------------------------
    The table roles stay in the markup (role="table", "row", "cell"…), so the
@@ -97,49 +173,39 @@ html:has(.c5-order__dock) { scroll-padding-bottom: calc(var(--c5-order-bar-h, 5.
 @media (max-width:899px) {
   .c5-order__table,
   .c5-order__table tbody,
-  .c5-order__table td { display: block; }
+  .c5-order__table td,
+  .c5-order__table th { display: block; }
   .c5-order__table thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .c5-order__table td { padding: 0; }
+  .c5-order__group > th { padding: var(--ch-space-5) 0 0; background: none; border: 0; }
   .c5-order__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; align-items: start; margin-top: var(--ch-space-3); padding: 16px; border: 1px solid var(--ch-border-subtle); border-radius: var(--ch-radius-md); }
   .c5-order__row.is-active { border-color: var(--ch-border-strong); background: var(--ch-surface-warm); }
   .c5-order__row > td, .c5-order__row.is-active > td { background: none; border-bottom: 0; }
   .c5-order__table { border: 0; border-radius: 0; overflow: visible; }
   .c5-order__table .c5-order__prod,
   .c5-order__table .c5-order__pack { grid-column: 1 / -1; }
-  .c5-order__table .c5-order__shop,
   .c5-order__table .c5-order__price { text-align: left; white-space: normal; }
   .c5-order__table .c5-order__qty { width: auto; }
   .c5-order__table .c5-order__val { align-self: end; }
   .c5-order__table td[data-label]::before { content: attr(data-label); content: attr(data-label) / ""; display: block; margin-bottom: 2px; font-size: var(--ch-type-caption-size); font-weight: var(--ch-font-weight-regular); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); white-space: normal; }
   .c5-order__table td.c5-order__prod[data-label]::before { content: none; }
   .c5-order__table td.c5-order__qty[data-label]::before { margin-bottom: 6px; }
+  .c5-order__thumb { width: 64px; height: 64px; }
+  .c5-order__search { max-width: none; }
   .c5-order__name { font-size: 1rem; }
   .c5-order__pdf { display: inline-flex; align-items: center; min-height: 44px; margin-block: 0 -12px; }
-  .c5-order .cws-qty__b { width: 44px; min-height: 44px; }
-  .c5-order__none { margin-top: var(--ch-space-3); padding: 16px; border: 1px solid var(--ch-border-subtle); border-radius: var(--ch-radius-md); }
-  /* Compact large-order block: the lead with the threshold and the button;
-     the second sentence says what the button says, so it steps aside. */
-  .c5-order__big { flex-direction: column; align-items: stretch; padding: 10px 16px; }
-  .c5-order__bigmore { display: none; }
-  .c5-order__big .c5-btn { min-height: 44px; --c5-btn-px: 16px; text-align: center; }
+  .c5-order__table .cws-qty__b { width: 44px; min-height: 44px; }
+  .c5-order__none { margin-top: var(--ch-space-3); padding: 16px; border-top: 1px solid var(--ch-border-subtle); border-radius: var(--ch-radius-md); }
+  .c5-order__avail { margin-top: 4px; }
+  .c5-order__filter { flex: 1 1 9rem; }
+  .c5-order .c5-order__line-qty .cws-qty__b,
+  .c5-order__line-del { width: 44px; min-height: 44px; height: 44px; }
 }
 
 /* --- Below 600 px: the bar takes two rows -------------------------------- */
 @media (max-width:599px) {
-  /* Large-order block in one row: the lead and a text link. The threshold
-     sentence moves into the page flow (c5-order__prog), so the dock leaves
-     room for the list. */
-  .c5-order__big { flex-direction: row; align-items: center; gap: var(--ch-space-2); padding-block: 0; font-size: var(--ch-type-small-size); }
-  .c5-order__big p { white-space: nowrap; }
-  .c5-order__big .c5-src { display: none; }
-  .c5-order__big .c5-btn { min-height: 44px; padding: 0; background: none; border: 0; font-size: inherit; font-weight: var(--ch-font-weight-medium); color: var(--ch-text-primary); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-  .c5-order__bigword { font-size: 0; } /* shorter label, the full name stays in the text */
-  .c5-order:has(.c5-order__big:not([hidden])) .c5-order__prog { display: block; }
-  .c5-order__bar { flex-direction: column; align-items: stretch; gap: var(--ch-space-2); padding: 10px 16px 12px; }
+  .c5-order__bar { padding: 10px 16px 12px; gap: var(--ch-space-2) var(--ch-space-3); }
   .c5-order__sum { font-size: 1rem; }
   .c5-order__next { width: 100%; --c5-btn-px: 16px; }
+  .c5-order__cart { padding: 12px 16px 4px; }
 }
-
-/* --- Variant: handlowiec --------------------------------------------------
-   Same table; the toolbar holds the customer field and there is no dock. */
-.c5-order--handlowiec .c5-order__search { max-width: 22rem; }

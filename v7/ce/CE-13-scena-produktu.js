@@ -220,7 +220,26 @@
     }
   }
 
+  /* The strip and the scrolled header (CE-01, 30.11.2026): when the row between the
+     sign and the three square buttons is too narrow for the rail and the shop button,
+     the strip steps under them (is-strip-low, see the stylesheet). Measured against the
+     buttons themselves – their x does not change when they come in or go – so the
+     answer does not depend on the state it sets. */
+  function stripFit() {
+    var sign = $(".cw-minibar__sign"), right = $(".cw-minibar__right");
+    items.forEach(function (it) {
+      var bar = $(".c5-use__bar", it.art), rail = bar && $(".c5-use__switch", bar), buy = bar && $(".c5-use__buy", bar);
+      if (!sign || !right || !rail || !buy || !CX5.motionOn()) { it.art.classList.remove("is-strip-low"); return; }
+      var gap = parseFloat(window.getComputedStyle(buy).marginLeft) || 12, b = bar.getBoundingClientRect();
+      var room = Math.min(b.right, right.getBoundingClientRect().left - gap) - Math.max(b.left, sign.getBoundingClientRect().right + gap);
+      it.art.classList.toggle("is-strip-low", rail.offsetWidth + gap + buy.offsetWidth > room);
+    });
+  }
+
+  window.addEventListener("load", stripFit);
+
   function layout() {
+    stripFit();
     items.forEach(function (it) {
       if (!CX5.motionOn()) {
         it.track.style.height = ""; it.stageH = 0;
@@ -265,6 +284,7 @@
   /* lista: the type arrives after the first layout, so the names are measured again */
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {
+      stripFit();
       items.forEach(function (it) { if (it.list && it.stageH) { listMeasure(it); it.fresh = true; } });
       frame();
     });

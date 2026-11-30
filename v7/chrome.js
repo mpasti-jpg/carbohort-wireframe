@@ -87,10 +87,9 @@
    B2B platform (04.10.2026) – three additions, all in this file:
    - <cw-navbar data-uklad="panel" data-current="zamow"> renders the panel
      header (CE-91, template panelbar()) instead of the site header; no mega
-     menus, no cart, no mobile navigation, no scrim. data-uklad="handlowiec"
-     renders the same block in the sales desk variant. data-current takes:
-     pulpit · zamow · zamowienia · oferty · dokumenty · opiekun (panel),
-     zamowienia (sales desk). Styles: ce/CE-91-naglowek-panelu.css.
+     menus, no cart, no mobile navigation, no scrim. data-current takes:
+     pulpit · zamow · zamowienia · dokumenty · opiekun.
+     Styles: ce/CE-91-naglowek-panelu.css.
    - <cw-footer> on a page that holds cw-navbar[data-uklad] renders CE-04 in
      the "panel" variant: the bottom strip only.
    - State "zalogowany-pro" of the site header (CE-01): switched on by
@@ -577,40 +576,36 @@
     return (d && d.nazwa) || fallback;
   }
   var KLIENT = "Gospodarstwo Sadownicze Zielony Jar (przykład)";
-  var OPIEKUN = "Anna Przykładowa (przykład)";
 
   /* data-nav → file → label; data-current on <cw-navbar> picks the current one. */
   var PANEL_TABS = [
     ["pulpit", "platforma-b2b.html", "Pulpit"],
     ["zamow", "b2b-zamow.html", "Zamów"],
     ["zamowienia", "b2b-zamowienia.html", "Zamówienia"],
-    ["oferty", "b2b-oferta.html", "Oferty"],
     ["dokumenty", "b2b-dokumenty.html", "Dokumenty"],
     ["opiekun", "b2b-opiekun.html", "Opiekun"]
   ];
-  var DESK_TABS = [["zamowienia", "admin.html", "Zamówienia klientów"]];
 
   /* Two rows: brand, area label, account name and links; below them the tabs –
      plain links in a <nav>, the current one gets aria-current (no tab roles). */
-  function panelbar(desk) {
-    var tabs = desk ? DESK_TABS : PANEL_TABS, li = "", i;
+  function panelbar() {
+    var tabs = PANEL_TABS, li = "", i;
     for (i = 0; i < tabs.length; i++) {
       li += '\n        <li><a class="c5-panelbar__tab" data-nav="' + tabs[i][0] + '" href="' + tabs[i][1] + '">' + tabs[i][2] + "</a></li>";
     }
-    return '<header class="c5-panelbar' + (desk ? " c5-panelbar--handlowiec" : "") + '" id="panel-naglowek" data-ce="CE-91"' +
-      (desk ? ' data-ce-wariant="handlowiec"' : "") + `>
+    return `<header class="c5-panelbar" id="panel-naglowek" data-ce="CE-91">
   <div class="c5-wrap c5-wrap--wide">
     <div class="c5-panelbar__top">
-      <a class="c5-panelbar__brand" href="` + (desk ? "admin.html" : "platforma-b2b.html") + `">Carbohort</a>
-      <span class="c5-panelbar__area">` + (desk ? "Stanowisko handlowca" : "Platforma B2B") + `</span>
-      <span class="c5-panelbar__who"><span class="wf-sr-only">` + (desk ? "Zalogowany pracownik: " : "Zalogowane konto: ") + "</span>" +
-        esc(desk ? b2bName("opiekun", OPIEKUN) : b2bName("klient", KLIENT)) + `</span>
-      <div class="c5-panelbar__links">` + (desk ? "" : `
-        <a class="c5-panelbar__link" href="home.html?widok=pro">Strona CarboHort<svg class="wf-icon wf-icon--sm" aria-hidden="true"><use href="#ti-external-link"></use></svg></a>`) + `
-        <a class="c5-panelbar__link" href="` + (desk ? "logowanie.html" : "logowanie.html?tryb=b2b") + `">Wyloguj</a>
+      <a class="c5-panelbar__brand" href="platforma-b2b.html">Carbohort</a>
+      <span class="c5-panelbar__area">Platforma B2B</span>
+      <span class="c5-panelbar__who"><span class="wf-sr-only">Zalogowane konto: </span>` +
+        esc(b2bName("klient", KLIENT)) + `</span>
+      <div class="c5-panelbar__links">
+        <a class="c5-panelbar__link" href="home.html?widok=pro">Strona CarboHort<svg class="wf-icon wf-icon--sm" aria-hidden="true"><use href="#ti-external-link"></use></svg></a>
+        <a class="c5-panelbar__link" href="logowanie.html?tryb=b2b">Wyloguj</a>
       </div>
     </div>
-    <nav class="c5-panelbar__tabs" aria-label="` + (desk ? "Stanowisko handlowca" : "Platforma B2B") + `">
+    <nav class="c5-panelbar__tabs" aria-label="Platforma B2B">
       <ul>` + li + `
       </ul>
     </nav>
@@ -629,16 +624,16 @@
     strip.scrollLeft += (t.left + t.width / 2) - (s.left + s.width / 2);
   }
 
-  /* The sales desk is not a customer account: its footer links to the site
-     without the professional state and carries no platform terms. */
-  function footerPanel(desk) {
+  /* The panel footer: the bottom strip only, with the platform terms and the
+     way back to the site in the professional state. */
+  function footerPanel() {
     return `<footer class="wf-footer cw-footer--panel" id="serwis-stopka" data-ce="CE-04" data-ce-wariant="panel">
   <div class="c5-wrap c5-wrap--wide">
     <div class="wf-cluster wf-cluster--between">
       <span class="wf-caption wf-t-secondary">© Carbohort – makieta. Kwoty i dane przykładowe.</span>
-      <span class="wf-cluster wf-gap-4">` + (desk ? "" : `
-        <button type="button" class="wf-link--quiet wf-caption">Regulamin platformy</button>`) + `
-        <a class="wf-link--quiet wf-caption" href="` + (desk ? "home.html" : "home.html?widok=pro") + `">Strona CarboHort</a>
+      <span class="wf-cluster wf-gap-4">
+        <button type="button" class="wf-link--quiet wf-caption">Regulamin platformy</button>
+        <a class="wf-link--quiet wf-caption" href="home.html?widok=pro">Strona CarboHort</a>
       </span>
     </div>
   </div>
@@ -2371,8 +2366,8 @@
 
   define("cw-navbar", function (el) {
     var uklad = el.getAttribute("data-uklad");
-    if (uklad === "panel" || uklad === "handlowiec") {
-      el.innerHTML = panelbar(uklad === "handlowiec");
+    if (uklad === "panel") {
+      el.innerHTML = panelbar();
       markCurrent(el, el.getAttribute("data-current"));
       centerTab(el);
       /* once more when the stylesheets and fonts have settled the widths */
@@ -2393,7 +2388,7 @@
   });
   define("cw-footer", function (el) {
     var bar = document.querySelector("cw-navbar[data-uklad]");
-    if (bar) { el.innerHTML = footerPanel(bar.getAttribute("data-uklad") === "handlowiec"); return; }
+    if (bar) { el.innerHTML = footerPanel(); return; }
     el.innerHTML = HERE ? FOOTER.replace(/src="img\//g, 'src="' + HERE + "img/") : FOOTER;
     ceSheet("CE-04-stopka.css");
   });

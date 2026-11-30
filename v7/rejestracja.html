@@ -58,8 +58,9 @@
               <input class="wf-input" type="text" id="wn-nazwa" name="nazwa" autocomplete="organization">
             </div>
             <div class="wf-field">
-              <label class="wf-label" for="wn-nip">NIP</label>
-              <input class="wf-input" type="text" id="wn-nip" name="nip" inputmode="numeric">
+              <label class="wf-label" for="wn-nip">NIP (wymagany)</label>
+              <input class="wf-input" type="text" id="wn-nip" name="nip" inputmode="numeric" required aria-required="true" aria-describedby="wn-nip-hint">
+              <p class="wf-hint" id="wn-nip-hint">10 cyfr</p>
             </div>
             <div class="wf-field">
               <label class="wf-label" for="wn-adres">Adres</label>
@@ -114,12 +115,13 @@
             <span>Chcę od razu podać pierwsze zapotrzebowanie</span>
           </label>
           <div class="c5-form__fields" id="wniosek-zapotrzebowanie" hidden>
+            <p class="wf-hint">Informacja dla opiekuna – to jeszcze nie zamówienie.</p>
             <div class="wf-field">
               <label class="wf-label" for="wn-produkty">Produkty i ilości</label>
               <textarea class="wf-textarea" id="wn-produkty" name="produkty" rows="3"></textarea>
             </div>
             <div class="wf-field c5-form__fields--narrow">
-              <label class="wf-label" for="wn-termin">Potrzebuję do</label>
+              <label class="wf-label" for="wn-termin">Dostarczyć najpóźniej do</label>
               <input class="wf-input" type="text" id="wn-termin" name="termin" placeholder="dd.mm.rrrr">
             </div>
           </div>
@@ -136,7 +138,7 @@
 
         <div class="c5-note c5-note--strong c5-form__msg" role="status" tabindex="-1" hidden>
           <svg class="wf-icon" aria-hidden="true"><use href="#ti-check"></use></svg>
-          <p>Wniosek wysłany. Odpowiemy e-mailem po zatwierdzeniu konta.</p>
+          <p>Wniosek wysłany. Sprawdzimy dane i odpowiemy e-mailem. Do tego czasu możesz kupować w sklepie.</p>
         </div>
       </div>
 
@@ -144,8 +146,8 @@
         <h3 class="c5-form__ptitle" id="wniosek-dalej-h">Co dalej</h3>
         <ol class="c5-form__steps">
           <li>Wysyłasz wniosek.</li>
-          <li>Pracownik CarboHortu zatwierdza konto.</li>
-          <li>Logujesz się tym samym adresem e-mail.</li>
+          <li>Handlowiec Carbohortu sprawdza dane i nadaje status PRO.</li>
+          <li>Dostajesz e-mail i logujesz się tym samym adresem.</li>
         </ol>
         <p>Masz konto sklepu? Podaj ten sam adres e-mail – status PRO nadamy na tym samym koncie.</p>
         <p><a class="wf-link c5-form__more" href="logowanie.html?tryb=b2b">Mam konto PRO – zaloguj się</a></p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zamówienie – platforma B2B CarboHort</title>
-<meta name="description" content="Szczegóły zamówienia na platformie B2B: stan zamówienia z terminami, pozycje, kwoty netto i brutto, dostawa, płatność i dokumenty.">
+<meta name="description" content="Szczegóły zamówienia na platformie B2B: stan zamówienia, pozycje, kwoty netto i brutto, dostawa, warunki płatności, pro forma i historia zmian.">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="wireframe.css">
 <link rel="stylesheet" href="cw.css">
@@ -30,13 +30,17 @@
 <noscript><p class="c5-wrap c5-wrap--wide wf-small">Nagłówek i stopka platformy B2B wymagają włączonej obsługi JavaScriptu.</p></noscript>
 
 
+
 <div class="c5b-stan" role="group" aria-label="Stan makiety">
   <span class="c5b-stan__lbl">Stan makiety:</span>
-  <button type="button" data-stan-ustaw="nowe" aria-pressed="true">B2B-0412 przyjęte</button>
-  <button type="button" data-stan-ustaw="b2b-0388" aria-pressed="false">B2B-0388</button>
-  <button type="button" data-stan-ustaw="b2b-0351" aria-pressed="false">B2B-0351</button>
-  <button type="button" data-stan-ustaw="duze" aria-pressed="false">B2B-0413 duże</button>
-  <button type="button" data-stan-ustaw="oferta" aria-pressed="false">B2B-0413 po ofercie</button>
+  <button type="button" data-stan-ustaw="nowe" aria-pressed="true">2000000131 przyjęte</button>
+  <button type="button" data-stan-ustaw="2000000127" aria-pressed="false">2000000127 pro forma</button>
+  <button type="button" data-stan-ustaw="2000000122" aria-pressed="false">2000000122 zmienione</button>
+  <button type="button" data-stan-ustaw="2000000118" aria-pressed="false">2000000118 wysłane</button>
+  <button type="button" data-stan-ustaw="2000000109" aria-pressed="false">2000000109 zrealizowane</button>
+  <button type="button" data-stan-ustaw="2000000134" aria-pressed="false">2000000134 wycena transportu</button>
+  <button type="button" data-stan-ustaw="anulowane" aria-pressed="false">anulowane</button>
+  <button type="button" data-stan-ustaw="termin" aria-pressed="false">konto z terminem</button>
 </div>
 
 <main id="main" class="c5b-main" tabindex="-1">
@@ -47,162 +51,198 @@
       <a class="c5-titlebar__back" href="b2b-zamowienia.html">← Wszystkie zamówienia</a>
       <div class="c5-titlebar__head">
         <h1 class="c5-titlebar__h1" id="naglowek-h">Zamówienie
-          <span data-stan="nowe b2b-0412">B2B-0412</span><span data-stan="b2b-0388" hidden>B2B-0388</span><span data-stan="b2b-0351" hidden>B2B-0351</span><span data-stan="duze oferta" hidden>B2B-0413</span>
+          <span data-stan="nowe 2000000131 termin">2000000131</span><span data-stan="2000000127 anulowane" hidden>2000000127</span><span data-stan="2000000122" hidden>2000000122</span><span data-stan="2000000118" hidden>2000000118</span><span data-stan="2000000109" hidden>2000000109</span><span data-stan="2000000134 wycena" hidden>2000000134</span>
           (przykład)</h1>
-        <span class="c5-chip c5-chip--solid" data-stan="nowe b2b-0412 b2b-0388 oferta">Potwierdzone – do zapłaty</span>
-        <span class="c5-chip" data-stan="b2b-0351" hidden>Dostarczone</span>
-        <span class="c5-chip c5-chip--dashed" data-stan="duze" hidden>Przyjęte – dostawa do potwierdzenia</span>
+        <span class="c5-chip c5-chip--dashed" data-stan="nowe 2000000131">Przyjęte – pro forma w przygotowaniu</span>
+        <span class="c5-chip c5-chip--solid" data-stan="2000000127" hidden>Pro forma – termin płatności 11.12.2026</span>
+        <span class="c5-chip c5-chip--solid" data-stan="2000000122" hidden>Pro forma – termin płatności 08.12.2026</span>
+        <span class="c5-chip" data-stan="2000000122" hidden>Zmienione przez opiekuna</span>
+        <span class="c5-chip" data-stan="2000000118" hidden>Wysłane</span>
+        <span class="c5-chip" data-stan="2000000109" hidden>Zrealizowane</span>
+        <span class="c5-chip c5-chip--dashed" data-stan="2000000134 wycena" hidden>Przyjęte – wycena transportu</span>
+        <span class="c5-chip" data-stan="anulowane" hidden>Anulowane</span>
+        <span class="c5-chip c5-chip--solid" data-stan="termin" hidden>W realizacji</span>
       </div>
+      <p class="c5-titlebar__meta" data-stan="2000000127 anulowane" hidden>ZK 38/B2B/11/2026</p>
+      <p class="c5-titlebar__meta" data-stan="2000000122" hidden>ZK 35/B2B/11/2026</p>
+      <p class="c5-titlebar__meta" data-stan="2000000118" hidden>ZK 31/B2B/11/2026</p>
+      <p class="c5-titlebar__meta" data-stan="2000000109" hidden>ZK 27/B2B/11/2026</p>
+      <p class="c5-titlebar__meta" data-stan="2000000134 wycena" hidden>ZK 40/B2B/11/2026</p>
     </div>
   </section>
 
   
-  <div class="c5-note" id="przyjete" data-ce="CE-31" data-stan="nowe duze oferta" role="status" aria-labelledby="przyjete-h">
-    <svg class="wf-icon" aria-hidden="true"><use href="#ti-check"></use></svg>
-    <h2 class="wf-sr-only" id="przyjete-h">Potwierdzenie przyjęcia zamówienia</h2>
-    <p data-stan="nowe oferta">Zamówienie przyjęte. Pro forma czeka na zapłatę. Terminy wysyłki i dostawy są przewidywane.</p>
-    <p data-stan="duze" hidden>Zamówienie przyjęte. Koszt i termin dostawy potwierdzi opiekun – pro formę wystawimy po potwierdzeniu.</p>
+  <div class="c5-note" id="przyjete" data-ce="CE-31" data-stan="nowe 2000000131 2000000134 wycena 2000000122 anulowane termin" role="status" aria-labelledby="przyjete-h">
+    <svg class="wf-icon" aria-hidden="true"><use href="#ti-info-circle"></use></svg>
+    <h2 class="wf-sr-only" id="przyjete-h">Informacja o zamówieniu</h2>
+    <p data-stan="nowe 2000000131">Zamówienie przyjęte. Przygotowujemy pro formę – pojawi się tutaj zwykle w ciągu kilku minut.</p>
+    <p data-stan="2000000134 wycena" hidden>Zamówienie przyjęte. Transport wyceni biuro – pro formę wystawimy po wycenie.</p>
+    <p data-stan="2000000122" hidden>Zamówienie zmienione przez opiekuna 24.11.2026: rabat 5% na produkty. Obowiązuje nowa pro forma FP 36/11/2026.</p>
+    <p data-stan="anulowane" hidden>Zamówienie anulowane przez biuro 02.12.2026.</p>
+    <p data-stan="termin" hidden>Zamówienie przyjęte. Płatność: przelew z terminem 30 dni – faktura po wysyłce.</p>
   </div>
 
   
-  <section class="c5-st c5-st--sama-os" id="stan" data-ce="CE-73" data-ce-wariant="sama-os" aria-labelledby="stan-h">
+  <section class="c5-st c5-st--sama-os" id="stan" data-ce="CE-73" data-ce-wariant="sama-os" data-stan="nowe 2000000131 2000000127 2000000122 2000000118 2000000109 2000000134 wycena termin" aria-labelledby="stan-h">
     <h2 class="wf-sr-only" id="stan-h">Stan zamówienia</h2>
-    <div class="c5-st__axis" data-stan="nowe b2b-0412" style="--c5-st-p:.25">
+    <div class="c5-st__axis" data-stan="nowe 2000000131" style="--c5-st-p:0">
       <span class="c5-st__line" aria-hidden="true"><span class="c5-st__fill"></span></span>
       <ol class="c5-st__steps">
-        <li class="c5-st__step is-done">
+        <li class="c5-st__step" aria-current="step">
           <span class="c5-st__node" aria-hidden="true">1</span>
           <span class="c5-st__name">Przyjęte</span>
-          <span class="c5-st__date">04.10.2026</span>
+          <span class="c5-st__date">30.11.2026</span>
         </li>
-        <li class="c5-st__step" aria-current="step">
+        <li class="c5-st__step">
           <span class="c5-st__node" aria-hidden="true">2</span>
-          <span class="c5-st__name">Potwierdzone – do zapłaty</span>
+          <span class="c5-st__name">Pro forma</span>
         </li>
         <li class="c5-st__step">
           <span class="c5-st__node" aria-hidden="true">3</span>
-          <span class="c5-st__name">Opłacone</span>
+          <span class="c5-st__name">Wysłane</span>
         </li>
         <li class="c5-st__step">
           <span class="c5-st__node" aria-hidden="true">4</span>
-          <span class="c5-st__name">Wysyłka</span>
-          <span class="c5-st__date">przewidywana 14.10.2026</span>
-        </li>
-        <li class="c5-st__step">
-          <span class="c5-st__node" aria-hidden="true">5</span>
-          <span class="c5-st__name">Dostawa</span>
-          <span class="c5-st__date">przewidywana 16.10.2026</span>
+          <span class="c5-st__name">Zrealizowane</span>
         </li>
       </ol>
     </div>
-    <div class="c5-st__axis" data-stan="b2b-0388" style="--c5-st-p:.25" hidden>
+    <div class="c5-st__axis" data-stan="2000000134 wycena" style="--c5-st-p:0" hidden>
       <span class="c5-st__line" aria-hidden="true"><span class="c5-st__fill"></span></span>
       <ol class="c5-st__steps">
-        <li class="c5-st__step is-done">
+        <li class="c5-st__step" aria-current="step">
           <span class="c5-st__node" aria-hidden="true">1</span>
           <span class="c5-st__name">Przyjęte</span>
-          <span class="c5-st__date">12.09.2026</span>
+          <span class="c5-st__date">30.11.2026 · wycena transportu</span>
         </li>
-        <li class="c5-st__step" aria-current="step">
+        <li class="c5-st__step">
           <span class="c5-st__node" aria-hidden="true">2</span>
-          <span class="c5-st__name">Potwierdzone – do zapłaty</span>
+          <span class="c5-st__name">Pro forma</span>
         </li>
         <li class="c5-st__step">
           <span class="c5-st__node" aria-hidden="true">3</span>
-          <span class="c5-st__name">Opłacone</span>
+          <span class="c5-st__name">Wysłane</span>
         </li>
         <li class="c5-st__step">
           <span class="c5-st__node" aria-hidden="true">4</span>
-          <span class="c5-st__name">Wysyłka</span>
-        </li>
-        <li class="c5-st__step">
-          <span class="c5-st__node" aria-hidden="true">5</span>
-          <span class="c5-st__name">Dostawa</span>
-          <span class="c5-st__date">przewidywana 09.10.2026</span>
+          <span class="c5-st__name">Zrealizowane</span>
         </li>
       </ol>
     </div>
-    <div class="c5-st__axis" data-stan="b2b-0351" style="--c5-st-p:1" hidden>
+    <div class="c5-st__axis" data-stan="2000000127" style="--c5-st-p:.3333" hidden>
       <span class="c5-st__line" aria-hidden="true"><span class="c5-st__fill"></span></span>
       <ol class="c5-st__steps">
         <li class="c5-st__step is-done">
           <span class="c5-st__node" aria-hidden="true">1</span>
           <span class="c5-st__name">Przyjęte</span>
-          <span class="c5-st__date">21.08.2026</span>
+          <span class="c5-st__date">27.11.2026</span>
+        </li>
+        <li class="c5-st__step" aria-current="step">
+          <span class="c5-st__node" aria-hidden="true">2</span>
+          <span class="c5-st__name">Pro forma</span>
+          <span class="c5-st__date">27.11.2026 · termin płatności 11.12.2026</span>
+        </li>
+        <li class="c5-st__step">
+          <span class="c5-st__node" aria-hidden="true">3</span>
+          <span class="c5-st__name">Wysłane</span>
+        </li>
+        <li class="c5-st__step">
+          <span class="c5-st__node" aria-hidden="true">4</span>
+          <span class="c5-st__name">Zrealizowane</span>
+        </li>
+      </ol>
+    </div>
+    <div class="c5-st__axis" data-stan="2000000122" style="--c5-st-p:.3333" hidden>
+      <span class="c5-st__line" aria-hidden="true"><span class="c5-st__fill"></span></span>
+      <ol class="c5-st__steps">
+        <li class="c5-st__step is-done">
+          <span class="c5-st__node" aria-hidden="true">1</span>
+          <span class="c5-st__name">Przyjęte</span>
+          <span class="c5-st__date">20.11.2026</span>
+        </li>
+        <li class="c5-st__step" aria-current="step">
+          <span class="c5-st__node" aria-hidden="true">2</span>
+          <span class="c5-st__name">Pro forma</span>
+          <span class="c5-st__date">24.11.2026 · termin płatności 08.12.2026</span>
+        </li>
+        <li class="c5-st__step">
+          <span class="c5-st__node" aria-hidden="true">3</span>
+          <span class="c5-st__name">Wysłane</span>
+        </li>
+        <li class="c5-st__step">
+          <span class="c5-st__node" aria-hidden="true">4</span>
+          <span class="c5-st__name">Zrealizowane</span>
+        </li>
+      </ol>
+    </div>
+    <div class="c5-st__axis" data-stan="2000000118" style="--c5-st-p:.6667" hidden>
+      <span class="c5-st__line" aria-hidden="true"><span class="c5-st__fill"></span></span>
+      <ol class="c5-st__steps">
+        <li class="c5-st__step is-done">
+          <span class="c5-st__node" aria-hidden="true">1</span>
+          <span class="c5-st__name">Przyjęte</span>
+          <span class="c5-st__date">14.11.2026</span>
         </li>
         <li class="c5-st__step is-done">
           <span class="c5-st__node" aria-hidden="true">2</span>
-          <span class="c5-st__name">Potwierdzone – do zapłaty</span>
+          <span class="c5-st__name">Pro forma</span>
+          <span class="c5-st__date">14.11.2026 · termin płatności 28.11.2026</span>
+        </li>
+        <li class="c5-st__step" aria-current="step">
+          <span class="c5-st__node" aria-hidden="true">3</span>
+          <span class="c5-st__name">Wysłane</span>
+          <span class="c5-st__date">21.11.2026 · SUUS</span>
+        </li>
+        <li class="c5-st__step">
+          <span class="c5-st__node" aria-hidden="true">4</span>
+          <span class="c5-st__name">Zrealizowane</span>
+        </li>
+      </ol>
+    </div>
+    <div class="c5-st__axis" data-stan="2000000109" style="--c5-st-p:1" hidden>
+      <span class="c5-st__line" aria-hidden="true"><span class="c5-st__fill"></span></span>
+      <ol class="c5-st__steps">
+        <li class="c5-st__step is-done">
+          <span class="c5-st__node" aria-hidden="true">1</span>
+          <span class="c5-st__name">Przyjęte</span>
+          <span class="c5-st__date">03.11.2026</span>
+        </li>
+        <li class="c5-st__step is-done">
+          <span class="c5-st__node" aria-hidden="true">2</span>
+          <span class="c5-st__name">Pro forma</span>
+          <span class="c5-st__date">03.11.2026 · termin płatności 17.11.2026</span>
         </li>
         <li class="c5-st__step is-done">
           <span class="c5-st__node" aria-hidden="true">3</span>
-          <span class="c5-st__name">Opłacone</span>
-        </li>
-        <li class="c5-st__step is-done">
-          <span class="c5-st__node" aria-hidden="true">4</span>
-          <span class="c5-st__name">Wysyłka</span>
-          <span class="c5-st__date">26.08.2026</span>
+          <span class="c5-st__name">Wysłane</span>
+          <span class="c5-st__date">10.11.2026 · SUUS</span>
         </li>
         <li class="c5-st__step is-done" aria-current="step">
-          <span class="c5-st__node" aria-hidden="true">5</span>
-          <span class="c5-st__name">Dostarczone</span>
-          <span class="c5-st__date">28.08.2026</span>
-        </li>
-      </ol>
-    </div>
-    <div class="c5-st__axis" data-stan="duze" style="--c5-st-p:0" hidden>
-      <span class="c5-st__line" aria-hidden="true"><span class="c5-st__fill"></span></span>
-      <ol class="c5-st__steps">
-        <li class="c5-st__step" aria-current="step">
-          <span class="c5-st__node" aria-hidden="true">1</span>
-          <span class="c5-st__name">Przyjęte</span>
-          <span class="c5-st__date">04.10.2026 · dostawa do potwierdzenia</span>
-        </li>
-        <li class="c5-st__step">
-          <span class="c5-st__node" aria-hidden="true">2</span>
-          <span class="c5-st__name">Potwierdzone – do zapłaty</span>
-        </li>
-        <li class="c5-st__step">
-          <span class="c5-st__node" aria-hidden="true">3</span>
-          <span class="c5-st__name">Opłacone</span>
-        </li>
-        <li class="c5-st__step">
           <span class="c5-st__node" aria-hidden="true">4</span>
-          <span class="c5-st__name">Wysyłka</span>
-          <span class="c5-st__date">termin potwierdzi opiekun</span>
-        </li>
-        <li class="c5-st__step">
-          <span class="c5-st__node" aria-hidden="true">5</span>
-          <span class="c5-st__name">Dostawa</span>
-          <span class="c5-st__date">termin potwierdzi opiekun</span>
+          <span class="c5-st__name">Zrealizowane</span>
+          <span class="c5-st__date">12.11.2026</span>
         </li>
       </ol>
     </div>
-    <div class="c5-st__axis" data-stan="oferta" style="--c5-st-p:.25" hidden>
+    <div class="c5-st__axis" data-stan="termin" style="--c5-st-p:.3333" hidden>
       <span class="c5-st__line" aria-hidden="true"><span class="c5-st__fill"></span></span>
       <ol class="c5-st__steps">
         <li class="c5-st__step is-done">
           <span class="c5-st__node" aria-hidden="true">1</span>
           <span class="c5-st__name">Przyjęte</span>
-          <span class="c5-st__date">05.10.2026</span>
+          <span class="c5-st__date">30.11.2026</span>
         </li>
         <li class="c5-st__step" aria-current="step">
           <span class="c5-st__node" aria-hidden="true">2</span>
-          <span class="c5-st__name">Potwierdzone – do zapłaty</span>
+          <span class="c5-st__name">W realizacji</span>
         </li>
         <li class="c5-st__step">
           <span class="c5-st__node" aria-hidden="true">3</span>
-          <span class="c5-st__name">Opłacone</span>
+          <span class="c5-st__name">Wysłane</span>
         </li>
         <li class="c5-st__step">
           <span class="c5-st__node" aria-hidden="true">4</span>
-          <span class="c5-st__name">Wysyłka</span>
-          <span class="c5-st__date">przewidywana 15.10.2026</span>
-        </li>
-        <li class="c5-st__step">
-          <span class="c5-st__node" aria-hidden="true">5</span>
-          <span class="c5-st__name">Dostawa</span>
-          <span class="c5-st__date">przewidywana 16.10.2026</span>
+          <span class="c5-st__name">Zrealizowane</span>
         </li>
       </ol>
     </div>
@@ -219,24 +259,24 @@
             <th scope="col">Produkt</th>
             <th scope="col">Opakowanie</th>
             <th scope="col" class="c5-table__num">Ilość</th>
-            <th scope="col" class="c5-table__num">Twoja cena</th>
+            <th scope="col" class="c5-table__num">Cena netto</th>
             <th scope="col" class="c5-table__num">Wartość netto</th>
           </tr>
         </thead>
-        <tbody data-stan="nowe b2b-0412">
+        <tbody data-stan="nowe 2000000131 termin">
           <tr>
             <th scope="row">Carbomat Eco pH 6,0–6,5</th>
             <td>big bag 1000 l</td>
             <td class="c5-table__num">6</td>
-            <td class="c5-table__num">511,57&nbsp;zł</td>
-            <td class="c5-table__num">3&nbsp;069,42&nbsp;zł</td>
+            <td class="c5-table__num">510,00&nbsp;zł</td>
+            <td class="c5-table__num">3&nbsp;060,00&nbsp;zł</td>
           </tr>
           <tr>
             <th scope="row">Carbohumic filtrowany (187 mesh)</th>
             <td>mauzer 1000 l</td>
             <td class="c5-table__num">1</td>
-            <td class="c5-table__num">7&nbsp;496,30&nbsp;zł</td>
-            <td class="c5-table__num">7&nbsp;496,30&nbsp;zł</td>
+            <td class="c5-table__num">7&nbsp;450,00&nbsp;zł</td>
+            <td class="c5-table__num">7&nbsp;450,00&nbsp;zł</td>
           </tr>
           <tr>
             <th scope="row">Carbohumic Maxi Plus</th>
@@ -246,52 +286,84 @@
             <td class="c5-table__num">2&nbsp;380,00&nbsp;zł</td>
           </tr>
         </tbody>
-        <tbody data-stan="b2b-0388" hidden>
+        <tbody data-stan="2000000127 anulowane" hidden>
           <tr>
             <th scope="row">Carbohumic filtrowany (187 mesh)</th>
             <td>mauzer 1000 l</td>
             <td class="c5-table__num">1</td>
-            <td class="c5-table__num">7&nbsp;496,30&nbsp;zł</td>
-            <td class="c5-table__num">7&nbsp;496,30&nbsp;zł</td>
+            <td class="c5-table__num">7&nbsp;450,00&nbsp;zł</td>
+            <td class="c5-table__num">7&nbsp;450,00&nbsp;zł</td>
           </tr>
-        </tbody>
-        <tbody data-stan="b2b-0351" hidden>
           <tr>
             <th scope="row">Carbomat Eco pH 6,0–6,5</th>
-            <td>big bag 1000 l</td>
-            <td class="c5-table__num">6</td>
-            <td class="c5-table__num">511,57&nbsp;zł</td>
-            <td class="c5-table__num">3&nbsp;069,42&nbsp;zł</td>
+            <td>worek 20 l</td>
+            <td class="c5-table__num">10</td>
+            <td class="c5-table__num">34,00&nbsp;zł</td>
+            <td class="c5-table__num">340,00&nbsp;zł</td>
           </tr>
         </tbody>
-        <tbody data-stan="duze oferta" hidden>
+        <tbody data-stan="2000000122" hidden>
           <tr>
             <th scope="row">Carbomat Eco pH 6,0–6,5</th>
             <td>big bag 1000 l</td>
             <td class="c5-table__num">24</td>
-            <td class="c5-table__num">511,57&nbsp;zł</td>
-            <td class="c5-table__num">12&nbsp;277,68&nbsp;zł</td>
+            <td class="c5-table__num">484,50&nbsp;zł<span class="c5-tbl__sub">przed zmianą 510,00&nbsp;zł</span></td>
+            <td class="c5-table__num">11&nbsp;628,00&nbsp;zł</td>
           </tr>
           <tr>
             <th scope="row">Carbohumic filtrowany (187 mesh)</th>
             <td>mauzer 1000 l</td>
             <td class="c5-table__num">4</td>
-            <td class="c5-table__num">7&nbsp;496,30&nbsp;zł</td>
-            <td class="c5-table__num">29&nbsp;985,20&nbsp;zł</td>
+            <td class="c5-table__num">7&nbsp;077,50&nbsp;zł<span class="c5-tbl__sub">przed zmianą 7&nbsp;450,00&nbsp;zł</span></td>
+            <td class="c5-table__num">28&nbsp;310,00&nbsp;zł</td>
           </tr>
           <tr>
             <th scope="row">Carbohumic Maxi Plus</th>
             <td>kanister 20 l</td>
             <td class="c5-table__num">10</td>
-            <td class="c5-table__num">595,00&nbsp;zł</td>
-            <td class="c5-table__num">5&nbsp;950,00&nbsp;zł</td>
+            <td class="c5-table__num">565,25&nbsp;zł<span class="c5-tbl__sub">przed zmianą 595,00&nbsp;zł</span></td>
+            <td class="c5-table__num">5&nbsp;652,50&nbsp;zł</td>
           </tr>
           <tr>
             <th scope="row">Carbomat Eco Ściółka pH 4,5–5,0</th>
             <td>big bag 1000 l</td>
             <td class="c5-table__num">12</td>
-            <td class="c5-table__num">472,23&nbsp;zł</td>
-            <td class="c5-table__num">5&nbsp;666,76&nbsp;zł</td>
+            <td class="c5-table__num">446,50&nbsp;zł<span class="c5-tbl__sub">przed zmianą 470,00&nbsp;zł</span></td>
+            <td class="c5-table__num">5&nbsp;358,00&nbsp;zł</td>
+          </tr>
+        </tbody>
+        <tbody data-stan="2000000118" hidden>
+          <tr>
+            <th scope="row">Carbomat Eco pH 6,0–6,5</th>
+            <td>big bag 1000 l</td>
+            <td class="c5-table__num">6</td>
+            <td class="c5-table__num">510,00&nbsp;zł</td>
+            <td class="c5-table__num">3&nbsp;060,00&nbsp;zł</td>
+          </tr>
+        </tbody>
+        <tbody data-stan="2000000109" hidden>
+          <tr>
+            <th scope="row">Vinassa nawóz organiczny</th>
+            <td>mauzer 1000 l</td>
+            <td class="c5-table__num">2</td>
+            <td class="c5-table__num">2&nbsp;990,00&nbsp;zł</td>
+            <td class="c5-table__num">5&nbsp;980,00&nbsp;zł</td>
+          </tr>
+        </tbody>
+        <tbody data-stan="2000000134 wycena" hidden>
+          <tr>
+            <th scope="row">Carbomat Eco pH 6,0–6,5</th>
+            <td>big bag 1000 l</td>
+            <td class="c5-table__num">40</td>
+            <td class="c5-table__num">510,00&nbsp;zł</td>
+            <td class="c5-table__num">20&nbsp;400,00&nbsp;zł</td>
+          </tr>
+          <tr>
+            <th scope="row">Carbomat Eco Ściółka pH 4,5–5,0</th>
+            <td>big bag 1000 l</td>
+            <td class="c5-table__num">20</td>
+            <td class="c5-table__num">470,00&nbsp;zł</td>
+            <td class="c5-table__num">9&nbsp;400,00&nbsp;zł</td>
           </tr>
         </tbody>
       </table>
@@ -301,149 +373,284 @@
   
   <section class="c5-box c5-box--z-rozpiska" id="szczegoly" data-ce="CE-28" data-ce-wariant="z-rozpiska" aria-labelledby="szczegoly-h">
     <h2 class="wf-sr-only" id="szczegoly-h">Szczegóły zamówienia</h2>
-    <div class="c5-box__cols" data-stan="nowe b2b-0412">
+
+    
+    <div class="c5-box__cols" data-stan="nowe 2000000131">
       <div class="c5-box__col">
         <h3 class="c5-box__title">Kwoty</h3>
           <dl class="c5-dl c5-dl--rows">
-            <div class="c5-dl__row"><dt>Produkty netto</dt><dd>12&nbsp;945,72&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Produkty netto</dt><dd>12&nbsp;890,00&nbsp;zł</dd></div>
             <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>1&nbsp;200,00&nbsp;zł</dd></div>
-            <div class="c5-dl__row"><dt>Razem netto</dt><dd>14&nbsp;145,72&nbsp;zł</dd></div>
-            <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>1&nbsp;035,66&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Razem netto</dt><dd>14&nbsp;090,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>1&nbsp;031,20&nbsp;zł</dd></div>
             <div class="c5-dl__row"><dt>VAT 23% – dostawa</dt><dd>276,00&nbsp;zł</dd></div>
-            <div class="c5-dl__row c5-dl__row--sum"><dt>Do zapłaty brutto</dt><dd>15&nbsp;457,38&nbsp;zł</dd></div>
+            <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto</dt><dd>15&nbsp;397,20&nbsp;zł</dd></div>
           </dl>
       </div>
       <div class="c5-box__col">
         <h3 class="c5-box__title">Dostawa i płatność</h3>
           <dl class="c5-dl c5-dl--rows c5-dl--grid">
-            <div class="c5-dl__row"><dt>Dostawa</dt><dd>Transport ciężarowy – 8 miejsc paletowych</dd></div>
+            <div class="c5-dl__row"><dt>Dostawa</dt><dd>Transport – 8 miejsc paletowych</dd></div>
             <div class="c5-dl__row"><dt>Adres</dt><dd>Gospodarstwo – ul. Przykładowa 1, 00-000 Miejscowość</dd></div>
             <div class="c5-dl__row"><dt>Rozładunek</dt><dd>wózek widłowy</dd></div>
-            <div class="c5-dl__row"><dt>Potrzebuję do</dt><dd>20.10.2026</dd></div>
-            <div class="c5-dl__row"><dt>Płatność</dt><dd>przedpłata na pro formę</dd></div>
-            <div class="c5-dl__row"><dt>Źródło</dt><dd>platforma</dd></div>
+            <div class="c5-dl__row"><dt>Dostarczyć najpóźniej do</dt><dd>15.12.2026</dd></div>
+            <div class="c5-dl__row"><dt>Płatność</dt><dd>przedpłata na pro formę, termin 14 dni</dd></div>
+            <div class="c5-dl__row"><dt>Pro forma</dt><dd>w przygotowaniu</dd></div>
           </dl>
       </div>
     </div>
-    <div class="c5-box__foot" data-stan="nowe b2b-0412">
-      <button type="button" class="c5-btn c5-btn--dark c5-btn--sm">Pobierz pro formę (PDF)<span class="wf-sr-only"> – B2B-0412, otwiera się w nowym oknie</span></button>
-      <button type="button" class="c5-btn c5-btn--light c5-btn--sm" aria-disabled="true">Faktura – po wysyłce</button>
-      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-zamow.html?ponow=B2B-0412">Zamów ponownie<span class="wf-sr-only"> – B2B-0412</span></a>
+    <div class="c5-box__foot" data-stan="nowe 2000000131">
+      <button type="button" class="c5-btn c5-btn--light c5-btn--sm" aria-disabled="true">Pro forma – w przygotowaniu</button>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-opiekun.html?temat=negocjacja&amp;zamowienie=2000000131#napisz">Napisz do opiekuna w sprawie zamówienia<span class="wf-sr-only"> 2000000131</span></a>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-opiekun.html?temat=anulowanie&amp;zamowienie=2000000131#napisz">Poproś o anulowanie<span class="wf-sr-only"> – zamówienie 2000000131</span></a>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-zamow.html?ponow=2000000131">Zamów ponownie<span class="wf-sr-only"> – 2000000131</span></a>
     </div>
-    <div class="c5-box__cols" data-stan="b2b-0388" hidden>
+
+    
+    <div class="c5-box__cols" data-stan="2000000127" hidden>
       <div class="c5-box__col">
         <h3 class="c5-box__title">Kwoty</h3>
           <dl class="c5-dl c5-dl--rows">
-            <div class="c5-dl__row"><dt>Produkty netto</dt><dd>7&nbsp;496,30&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Produkty netto</dt><dd>7&nbsp;790,00&nbsp;zł</dd></div>
             <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>160,00&nbsp;zł</dd></div>
-            <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>599,70&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Razem netto</dt><dd>7&nbsp;950,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>623,20&nbsp;zł</dd></div>
             <div class="c5-dl__row"><dt>VAT 23% – dostawa</dt><dd>36,80&nbsp;zł</dd></div>
-            <div class="c5-dl__row c5-dl__row--sum"><dt>Do zapłaty brutto</dt><dd>8&nbsp;292,80&nbsp;zł</dd></div>
+            <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto</dt><dd>8&nbsp;610,00&nbsp;zł</dd></div>
           </dl>
       </div>
       <div class="c5-box__col">
         <h3 class="c5-box__title">Dostawa i płatność</h3>
           <dl class="c5-dl c5-dl--rows c5-dl--grid">
-            <div class="c5-dl__row"><dt>Dostawa</dt><dd>Dostawa paletą</dd></div>
+            <div class="c5-dl__row"><dt>Dostawa</dt><dd>Paleta – 1 miejsce paletowe</dd></div>
             <div class="c5-dl__row"><dt>Adres</dt><dd>Gospodarstwo – ul. Przykładowa 1, 00-000 Miejscowość</dd></div>
             <div class="c5-dl__row"><dt>Rozładunek</dt><dd>wózek widłowy</dd></div>
-            <div class="c5-dl__row"><dt>Płatność</dt><dd>przedpłata na pro formę</dd></div>
-            <div class="c5-dl__row"><dt>Źródło</dt><dd>telefon – wpisane przez opiekuna</dd></div>
+            <div class="c5-dl__row"><dt>Płatność</dt><dd>przedpłata na pro formę, termin 14 dni</dd></div>
+            <div class="c5-dl__row"><dt>Pro forma</dt><dd>FP 39/11/2026 · 8&nbsp;610,00&nbsp;zł brutto · termin płatności 11.12.2026<br><button type="button" class="wf-link">Pobierz pro formę (PDF)<span class="wf-sr-only"> – FP 39/11/2026, otwiera się w nowym oknie</span></button></dd></div>
           </dl>
       </div>
     </div>
-    <div class="c5-box__foot" data-stan="b2b-0388" hidden>
-      <button type="button" class="c5-btn c5-btn--dark c5-btn--sm">Pobierz pro formę (PDF)<span class="wf-sr-only"> – B2B-0388, otwiera się w nowym oknie</span></button>
-      <button type="button" class="c5-btn c5-btn--light c5-btn--sm" aria-disabled="true">Faktura – po wysyłce</button>
-      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-zamow.html?ponow=B2B-0388">Zamów ponownie<span class="wf-sr-only"> – B2B-0388</span></a>
+    <div class="c5-box__foot" data-stan="2000000127" hidden>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-opiekun.html?temat=negocjacja&amp;zamowienie=2000000127#napisz">Napisz do opiekuna w sprawie zamówienia<span class="wf-sr-only"> 2000000127</span></a>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-opiekun.html?temat=anulowanie&amp;zamowienie=2000000127#napisz">Poproś o anulowanie<span class="wf-sr-only"> – zamówienie 2000000127</span></a>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-zamow.html?ponow=2000000127">Zamów ponownie<span class="wf-sr-only"> – 2000000127</span></a>
     </div>
-    <div class="c5-box__cols" data-stan="b2b-0351" hidden>
+
+    
+    <div class="c5-box__cols" data-stan="2000000122" hidden>
       <div class="c5-box__col">
         <h3 class="c5-box__title">Kwoty</h3>
           <dl class="c5-dl c5-dl--rows">
-            <div class="c5-dl__row"><dt>Produkty netto</dt><dd>3&nbsp;069,42&nbsp;zł</dd></div>
-            <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>900,00&nbsp;zł</dd></div>
-            <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>245,55&nbsp;zł</dd></div>
-            <div class="c5-dl__row"><dt>VAT 23% – dostawa</dt><dd>207,00&nbsp;zł</dd></div>
-            <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto</dt><dd>4&nbsp;421,97&nbsp;zł</dd></div>
-          </dl>
-      </div>
-      <div class="c5-box__col">
-        <h3 class="c5-box__title">Dostawa i płatność</h3>
-          <dl class="c5-dl c5-dl--rows c5-dl--grid">
-            <div class="c5-dl__row"><dt>Dostawa</dt><dd>Transport ciężarowy – 6 miejsc paletowych</dd></div>
-            <div class="c5-dl__row"><dt>Adres</dt><dd>Gospodarstwo – ul. Przykładowa 1, 00-000 Miejscowość</dd></div>
-            <div class="c5-dl__row"><dt>Rozładunek</dt><dd>wózek widłowy</dd></div>
-            <div class="c5-dl__row"><dt>Płatność</dt><dd>przedpłata na pro formę</dd></div>
-            <div class="c5-dl__row"><dt>Źródło</dt><dd>platforma</dd></div>
-          </dl>
-      </div>
-    </div>
-    <div class="c5-box__foot" data-stan="b2b-0351" hidden>
-      <button type="button" class="c5-btn c5-btn--light c5-btn--sm">Pobierz pro formę (PDF)<span class="wf-sr-only"> – B2B-0351, otwiera się w nowym oknie</span></button>
-      <button type="button" class="c5-btn c5-btn--light c5-btn--sm">Pobierz fakturę (PDF)<span class="wf-sr-only"> – B2B-0351, otwiera się w nowym oknie</span></button>
-      <button type="button" class="c5-btn c5-btn--light c5-btn--sm">Pobierz dokument wydania (PDF)<span class="wf-sr-only"> – B2B-0351, otwiera się w nowym oknie</span></button>
-      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-zamow.html?ponow=B2B-0351">Zamów ponownie<span class="wf-sr-only"> – B2B-0351</span></a>
-    </div>
-    <div class="c5-box__cols" data-stan="duze" hidden>
-      <div class="c5-box__col">
-        <h3 class="c5-box__title">Kwoty</h3>
-          <dl class="c5-dl c5-dl--rows">
-            <div class="c5-dl__row"><dt>Produkty netto</dt><dd>53&nbsp;879,64&nbsp;zł</dd></div>
-            <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>potwierdzi opiekun</dd></div>
-            <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>4&nbsp;310,37&nbsp;zł</dd></div>
-            <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto bez dostawy</dt><dd>58&nbsp;190,01&nbsp;zł</dd></div>
-          </dl>
-      </div>
-      <div class="c5-box__col">
-        <h3 class="c5-box__title">Dostawa i płatność</h3>
-          <dl class="c5-dl c5-dl--rows c5-dl--grid">
-            <div class="c5-dl__row"><dt>Dostawa</dt><dd>Transport ciężarowy; koszt i termin potwierdzi opiekun</dd></div>
-            <div class="c5-dl__row"><dt>Adres</dt><dd>Gospodarstwo – ul. Przykładowa 1, 00-000 Miejscowość</dd></div>
-            <div class="c5-dl__row"><dt>Rozładunek</dt><dd>wózek widłowy</dd></div>
-            <div class="c5-dl__row"><dt>Potrzebuję do</dt><dd>20.10.2026</dd></div>
-            <div class="c5-dl__row"><dt>Płatność</dt><dd>przedpłata na pro formę</dd></div>
-            <div class="c5-dl__row"><dt>Źródło</dt><dd>platforma</dd></div>
-          </dl>
-      </div>
-    </div>
-    <div class="c5-box__foot" data-stan="duze" hidden>
-      <button type="button" class="c5-btn c5-btn--light c5-btn--sm" aria-disabled="true">Pro forma – po potwierdzeniu dostawy</button>
-      <button type="button" class="c5-btn c5-btn--light c5-btn--sm" aria-disabled="true">Faktura – po wysyłce</button>
-      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-zamow.html?stan=duze">Zamów ponownie<span class="wf-sr-only"> – B2B-0413</span></a>
-    </div>
-    <div class="c5-box__cols" data-stan="oferta" hidden>
-      <div class="c5-box__col">
-        <h3 class="c5-box__title">Kwoty</h3>
-          <dl class="c5-dl c5-dl--rows">
-            <div class="c5-dl__row"><dt>Produkty netto</dt><dd>53&nbsp;879,64&nbsp;zł</dd></div>
-            <div class="c5-dl__row"><dt>Dodatkowy rabat na całe zamówienie 5%</dt><dd>−2&nbsp;693,98&nbsp;zł</dd></div>
-            <div class="c5-dl__row"><dt>Po rabacie netto</dt><dd>51&nbsp;185,66&nbsp;zł</dd></div>
-            <div class="c5-dl__row"><dt>Dostawa netto – z oferty</dt><dd>2&nbsp;400,00&nbsp;zł</dd></div>
-            <div class="c5-dl__row"><dt>Razem netto</dt><dd>53&nbsp;585,66&nbsp;zł</dd></div>
-            <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>4&nbsp;094,85&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Produkty przed rabatem</dt><dd>53&nbsp;630,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Rabat handlowca 5%</dt><dd>−2&nbsp;681,50&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Produkty netto</dt><dd>50&nbsp;948,50&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>2&nbsp;400,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Razem netto</dt><dd>53&nbsp;348,50&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>4&nbsp;075,88&nbsp;zł</dd></div>
             <div class="c5-dl__row"><dt>VAT 23% – dostawa</dt><dd>552,00&nbsp;zł</dd></div>
-            <div class="c5-dl__row c5-dl__row--sum"><dt>Do zapłaty brutto</dt><dd>58&nbsp;232,51&nbsp;zł</dd></div>
+            <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto</dt><dd>57&nbsp;976,38&nbsp;zł</dd></div>
           </dl>
       </div>
       <div class="c5-box__col">
         <h3 class="c5-box__title">Dostawa i płatność</h3>
           <dl class="c5-dl c5-dl--rows c5-dl--grid">
-            <div class="c5-dl__row"><dt>Dostawa</dt><dd>Z oferty <a class="wf-link" href="b2b-oferta.html">OF-0127</a>: transport ciężarowy</dd></div>
+            <div class="c5-dl__row"><dt>Dostawa</dt><dd>Transport</dd></div>
             <div class="c5-dl__row"><dt>Adres</dt><dd>Gospodarstwo – ul. Przykładowa 1, 00-000 Miejscowość</dd></div>
             <div class="c5-dl__row"><dt>Rozładunek</dt><dd>wózek widłowy</dd></div>
-            <div class="c5-dl__row"><dt>Potrzebuję do</dt><dd>20.10.2026</dd></div>
-            <div class="c5-dl__row"><dt>Płatność</dt><dd>przedpłata na pro formę</dd></div>
-            <div class="c5-dl__row"><dt>Źródło</dt><dd>platforma</dd></div>
+            <div class="c5-dl__row"><dt>Płatność</dt><dd>przedpłata na pro formę, termin 14 dni</dd></div>
+            <div class="c5-dl__row"><dt>Pro forma</dt><dd>FP 36/11/2026 · 57&nbsp;976,38&nbsp;zł brutto · termin płatności 08.12.2026<br><button type="button" class="wf-link">Pobierz pro formę (PDF)<span class="wf-sr-only"> – FP 36/11/2026, otwiera się w nowym oknie</span></button></dd></div>
           </dl>
       </div>
     </div>
-    <div class="c5-box__foot" data-stan="oferta" hidden>
-      <button type="button" class="c5-btn c5-btn--dark c5-btn--sm">Pobierz pro formę (PDF)<span class="wf-sr-only"> – B2B-0413, otwiera się w nowym oknie</span></button>
-      <button type="button" class="c5-btn c5-btn--light c5-btn--sm" aria-disabled="true">Faktura – po wysyłce</button>
-      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-zamow.html?stan=duze">Zamów ponownie<span class="wf-sr-only"> – B2B-0413</span></a>
+    <div class="c5-box__foot" data-stan="2000000122" hidden>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-opiekun.html?temat=negocjacja&amp;zamowienie=2000000122#napisz">Napisz do opiekuna w sprawie zamówienia<span class="wf-sr-only"> 2000000122</span></a>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-opiekun.html?temat=anulowanie&amp;zamowienie=2000000122#napisz">Poproś o anulowanie<span class="wf-sr-only"> – zamówienie 2000000122</span></a>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-zamow.html?ponow=2000000122">Zamów ponownie<span class="wf-sr-only"> – 2000000122</span></a>
     </div>
+
+    
+    <div class="c5-box__cols" data-stan="2000000118" hidden>
+      <div class="c5-box__col">
+        <h3 class="c5-box__title">Kwoty</h3>
+          <dl class="c5-dl c5-dl--rows">
+            <div class="c5-dl__row"><dt>Produkty netto</dt><dd>3&nbsp;060,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>900,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Razem netto</dt><dd>3&nbsp;960,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>244,80&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>VAT 23% – dostawa</dt><dd>207,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto</dt><dd>4&nbsp;411,80&nbsp;zł</dd></div>
+          </dl>
+      </div>
+      <div class="c5-box__col">
+        <h3 class="c5-box__title">Dostawa i płatność</h3>
+          <dl class="c5-dl c5-dl--rows c5-dl--grid">
+            <div class="c5-dl__row"><dt>Dostawa</dt><dd>Paleta – 6 miejsc paletowych</dd></div>
+            <div class="c5-dl__row"><dt>Adres</dt><dd>Gospodarstwo – ul. Przykładowa 1, 00-000 Miejscowość</dd></div>
+            <div class="c5-dl__row"><dt>Rozładunek</dt><dd>wózek widłowy</dd></div>
+            <div class="c5-dl__row"><dt>Płatność</dt><dd>przedpłata na pro formę, termin 14 dni</dd></div>
+            <div class="c5-dl__row"><dt>Przewoźnik</dt><dd>SUUS</dd></div>
+            <div class="c5-dl__row"><dt>Nr przesyłki</dt><dd>SUUS-000123 (przykład)</dd></div>
+            <div class="c5-dl__row"><dt>Pro forma</dt><dd>FP 29/11/2026 · 4&nbsp;411,80&nbsp;zł brutto · termin płatności 28.11.2026<br><button type="button" class="wf-link">Pobierz pro formę (PDF)<span class="wf-sr-only"> – FP 29/11/2026, otwiera się w nowym oknie</span></button></dd></div>
+          </dl>
+      </div>
+    </div>
+    <div class="c5-box__foot" data-stan="2000000118" hidden>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-zamow.html?ponow=2000000118">Zamów ponownie<span class="wf-sr-only"> – 2000000118</span></a>
+    </div>
+
+    
+    <div class="c5-box__cols" data-stan="2000000109" hidden>
+      <div class="c5-box__col">
+        <h3 class="c5-box__title">Kwoty</h3>
+          <dl class="c5-dl c5-dl--rows">
+            <div class="c5-dl__row"><dt>Produkty netto</dt><dd>5&nbsp;980,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>300,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Razem netto</dt><dd>6&nbsp;280,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>478,40&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>VAT 23% – dostawa</dt><dd>69,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto</dt><dd>6&nbsp;827,40&nbsp;zł</dd></div>
+          </dl>
+      </div>
+      <div class="c5-box__col">
+        <h3 class="c5-box__title">Dostawa i płatność</h3>
+          <dl class="c5-dl c5-dl--rows c5-dl--grid">
+            <div class="c5-dl__row"><dt>Dostawa</dt><dd>Paleta – 2 miejsca paletowe</dd></div>
+            <div class="c5-dl__row"><dt>Adres</dt><dd>Gospodarstwo – ul. Przykładowa 1, 00-000 Miejscowość</dd></div>
+            <div class="c5-dl__row"><dt>Rozładunek</dt><dd>wózek widłowy</dd></div>
+            <div class="c5-dl__row"><dt>Płatność</dt><dd>przedpłata na pro formę, termin 14 dni</dd></div>
+            <div class="c5-dl__row"><dt>Przewoźnik</dt><dd>SUUS</dd></div>
+            <div class="c5-dl__row"><dt>Nr przesyłki</dt><dd>SUUS-000098 (przykład)</dd></div>
+            <div class="c5-dl__row"><dt>Pro forma</dt><dd>FP 24/11/2026 · 6&nbsp;827,40&nbsp;zł brutto · termin płatności 17.11.2026<br><button type="button" class="wf-link">Pobierz pro formę (PDF)<span class="wf-sr-only"> – FP 24/11/2026, otwiera się w nowym oknie</span></button></dd></div>
+          </dl>
+      </div>
+    </div>
+    <div class="c5-box__foot" data-stan="2000000109" hidden>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-zamow.html?ponow=2000000109">Zamów ponownie<span class="wf-sr-only"> – 2000000109</span></a>
+    </div>
+
+    
+    <div class="c5-box__cols" data-stan="2000000134 wycena" hidden>
+      <div class="c5-box__col">
+        <h3 class="c5-box__title">Kwoty</h3>
+          <dl class="c5-dl c5-dl--rows">
+            <div class="c5-dl__row"><dt>Produkty netto</dt><dd>29&nbsp;800,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>do wyceny</dd></div>
+            <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>2&nbsp;384,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto bez dostawy</dt><dd>32&nbsp;184,00&nbsp;zł</dd></div>
+          </dl>
+      </div>
+      <div class="c5-box__col">
+        <h3 class="c5-box__title">Dostawa i płatność</h3>
+          <dl class="c5-dl c5-dl--rows c5-dl--grid">
+            <div class="c5-dl__row"><dt>Dostawa</dt><dd>Transport do wyceny – 60 miejsc paletowych; koszt potwierdzi biuro</dd></div>
+            <div class="c5-dl__row"><dt>Adres</dt><dd>Gospodarstwo – ul. Przykładowa 1, 00-000 Miejscowość</dd></div>
+            <div class="c5-dl__row"><dt>Rozładunek</dt><dd>wózek widłowy</dd></div>
+            <div class="c5-dl__row"><dt>Dostarczyć najpóźniej do</dt><dd>15.01.2027</dd></div>
+            <div class="c5-dl__row"><dt>Płatność</dt><dd>przedpłata na pro formę, termin 14 dni</dd></div>
+            <div class="c5-dl__row"><dt>Pro forma</dt><dd>po wycenie transportu</dd></div>
+          </dl>
+      </div>
+    </div>
+    <div class="c5-box__foot" data-stan="2000000134 wycena" hidden>
+      <button type="button" class="c5-btn c5-btn--light c5-btn--sm" aria-disabled="true">Pro forma – po wycenie transportu</button>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-opiekun.html?temat=negocjacja&amp;zamowienie=2000000134#napisz">Napisz do opiekuna w sprawie zamówienia<span class="wf-sr-only"> 2000000134</span></a>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-opiekun.html?temat=anulowanie&amp;zamowienie=2000000134#napisz">Poproś o anulowanie<span class="wf-sr-only"> – zamówienie 2000000134</span></a>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-zamow.html?ponow=2000000134">Zamów ponownie<span class="wf-sr-only"> – 2000000134</span></a>
+    </div>
+
+    
+    <div class="c5-box__cols" data-stan="anulowane" hidden>
+      <div class="c5-box__col">
+        <h3 class="c5-box__title">Kwoty</h3>
+          <dl class="c5-dl c5-dl--rows">
+            <div class="c5-dl__row"><dt>Produkty netto</dt><dd>7&nbsp;790,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>160,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Razem netto</dt><dd>7&nbsp;950,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>623,20&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>VAT 23% – dostawa</dt><dd>36,80&nbsp;zł</dd></div>
+            <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto</dt><dd>8&nbsp;610,00&nbsp;zł</dd></div>
+          </dl>
+      </div>
+      <div class="c5-box__col">
+        <h3 class="c5-box__title">Dostawa i płatność</h3>
+          <dl class="c5-dl c5-dl--rows c5-dl--grid">
+            <div class="c5-dl__row"><dt>Dostawa</dt><dd>Paleta – 1 miejsce paletowe</dd></div>
+            <div class="c5-dl__row"><dt>Adres</dt><dd>Gospodarstwo – ul. Przykładowa 1, 00-000 Miejscowość</dd></div>
+            <div class="c5-dl__row"><dt>Rozładunek</dt><dd>wózek widłowy</dd></div>
+            <div class="c5-dl__row"><dt>Płatność</dt><dd>przedpłata na pro formę, termin 14 dni</dd></div>
+          </dl>
+      </div>
+    </div>
+    <div class="c5-box__foot" data-stan="anulowane" hidden>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-zamow.html?ponow=2000000127">Zamów ponownie<span class="wf-sr-only"> – 2000000127</span></a>
+    </div>
+
+    
+    <div class="c5-box__cols" data-stan="termin" hidden>
+      <div class="c5-box__col">
+        <h3 class="c5-box__title">Kwoty</h3>
+          <dl class="c5-dl c5-dl--rows">
+            <div class="c5-dl__row"><dt>Produkty netto</dt><dd>12&nbsp;890,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>1&nbsp;200,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>Razem netto</dt><dd>14&nbsp;090,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>1&nbsp;031,20&nbsp;zł</dd></div>
+            <div class="c5-dl__row"><dt>VAT 23% – dostawa</dt><dd>276,00&nbsp;zł</dd></div>
+            <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto</dt><dd>15&nbsp;397,20&nbsp;zł</dd></div>
+          </dl>
+      </div>
+      <div class="c5-box__col">
+        <h3 class="c5-box__title">Dostawa i płatność</h3>
+          <dl class="c5-dl c5-dl--rows c5-dl--grid">
+            <div class="c5-dl__row"><dt>Dostawa</dt><dd>Transport – 8 miejsc paletowych</dd></div>
+            <div class="c5-dl__row"><dt>Adres</dt><dd>Gospodarstwo – ul. Przykładowa 1, 00-000 Miejscowość</dd></div>
+            <div class="c5-dl__row"><dt>Rozładunek</dt><dd>wózek widłowy</dd></div>
+            <div class="c5-dl__row"><dt>Dostarczyć najpóźniej do</dt><dd>15.12.2026</dd></div>
+            <div class="c5-dl__row"><dt>Płatność</dt><dd>przelew z terminem 30 dni – faktura po wysyłce</dd></div>
+          </dl>
+      </div>
+    </div>
+    <div class="c5-box__foot" data-stan="termin" hidden>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-opiekun.html?temat=negocjacja&amp;zamowienie=2000000131#napisz">Napisz do opiekuna w sprawie zamówienia<span class="wf-sr-only"> 2000000131</span></a>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-opiekun.html?temat=anulowanie&amp;zamowienie=2000000131#napisz">Poproś o anulowanie<span class="wf-sr-only"> – zamówienie 2000000131</span></a>
+      <a class="c5-btn c5-btn--light c5-btn--sm" href="b2b-zamow.html?ponow=2000000131">Zamów ponownie<span class="wf-sr-only"> – 2000000131</span></a>
+    </div>
+
     <p class="c5-src">Kwoty, stawki VAT i terminy są przykładowe.</p>
+  </section>
+
+  
+  <section class="c5-tbl c5-tbl--danych" id="wersje" data-ce="CE-22" data-ce-wariant="danych" data-stan="2000000122" aria-labelledby="wersje-h" style="--c5-tbl-min:720px" hidden>
+    <h2 class="c5-h3 c5-tbl__h" id="wersje-h">Historia zmian</h2>
+    <div class="c5-tbl__scroll" role="region" tabindex="0" aria-label="Historia zmian zamówienia">
+      <table class="c5-table c5-table--num">
+        <caption class="wf-sr-only">Wersje zamówienia 2000000122 – kwoty brutto</caption>
+        <thead>
+          <tr>
+            <th scope="col">Wersja</th>
+            <th scope="col">Data</th>
+            <th scope="col">Zmiana</th>
+            <th scope="col" class="c5-table__num">Brutto</th>
+            <th scope="col">Pro forma</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">2</th>
+            <td>24.11.2026</td>
+            <td>zmienione przez opiekuna: rabat 5% na produkty</td>
+            <td class="c5-table__num">57&nbsp;976,38&nbsp;zł</td>
+            <td>FP 36/11/2026 (aktualna)</td>
+          </tr>
+          <tr>
+            <th scope="row">1</th>
+            <td>20.11.2026</td>
+            <td>złożone w panelu</td>
+            <td class="c5-table__num">60&nbsp;872,40&nbsp;zł</td>
+            <td>FP 33/11/2026 – zastąpiona</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
 </main>

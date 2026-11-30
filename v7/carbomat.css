@@ -62,3 +62,51 @@
    in P22 Mackinac Pro (variant c5-fx--naglowek-ramka of the module), which
    relies on the @font-face above. */
 
+
+/* --- 30.11.2026: client copy round --------------------------------------- */
+/* Parametry: the three documents have no files yet – the buttons carry no link
+   and do not react to the pointer. */
+#parametry .c5-plik-wkrotce{cursor:default;}
+#parametry .c5-plik-wkrotce:hover{filter:none;}
+/* Czym jest: a placeholder photo at the top of every fact pop-up. The pop-ups
+   move to the end of <body>, so the rule is keyed by their ids, not by the section. */
+[id^="czym-jest-wiecej-"] .c5-pop__img{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border-radius:var(--ch-radius-md);}
+/* FAQ: answers of several paragraphs and a list – a step between the blocks. */
+#faq .c5-faq__ain > * + *{margin-top:var(--ch-space-4);}
+#faq .c5-faq__ain ul{margin-block:var(--ch-space-4) 0;padding-left:1.25em;}
+#faq .c5-faq__ain li + li{margin-top:var(--ch-space-2);}
+/* Jak stosować (both products): every paragraph or list item of a description stands on
+   its own panel – the same glass as the illustration boxes of "Czym jest"
+   (ce/CE-12-scena-faktow.css, .c5-viz in c5-fx--glass: --ch-effect-glass-background,
+   blur --ch-effect-glass-blur, radius --ch-radius-xl, padding --ch-space-6, light and dark
+   inner edge). Panels are 12 px apart. Only in the pinned scene (white text on the photo);
+   the stacked layout below 900 px keeps dark text on the white page. CE-13 module unchanged. */
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+  .cx-js #jak-stosowac .c5-use__desc,
+  .cx-js #jak-stosowac .c5-use__list{gap:var(--ch-space-3);}
+  .cx-js #jak-stosowac .c5-use__desc > p,
+  .cx-js #jak-stosowac .c5-use__list > li{
+    box-sizing:border-box;margin:0;padding:var(--ch-space-6);list-style:none;
+    background:var(--ch-effect-glass-background);border-radius:var(--ch-radius-xl);
+    -webkit-backdrop-filter:blur(var(--ch-effect-glass-blur));backdrop-filter:blur(var(--ch-effect-glass-blur));
+    box-shadow:inset 0 1px 0 rgb(255 255 255 / .10),inset 0 -1px 0 rgb(0 0 0 / .12);
+    color:var(--ch-text-inverse-muted);}
+  .cx-js #jak-stosowac .c5-use__list{margin:0;padding:0;}
+  .cx-js #jak-stosowac .c5-use__desc .c5-label{margin-bottom:var(--ch-space-1);}
+}
+/* Ściółka, ground crops: six panels have to fit the pinned stage (720 px window: about 510 px
+   between the top edge and the dock) – a wider measure, tighter inner padding and 0.8125rem
+   text for this one card; the 12 px between panels stays. */
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+  #jak-stosowac-sciolka .c5-use__crop[data-use-crop="gruntowe"] .c5-use__box{width:min(840px,62vw);}
+  .cx-js #jak-stosowac-sciolka .c5-use__crop[data-use-crop="gruntowe"] .c5-use__desc > p{padding:var(--ch-space-3) var(--ch-space-5);font-size:0.8125rem;line-height:1.45;}
+  .cx-js #jak-stosowac-sciolka .c5-use__crop[data-use-crop="gruntowe"] .c5-use__desc .c5-label{display:inline;margin:0 .35em 0 0;font-size:inherit;line-height:inherit;font-weight:var(--ch-font-weight-semibold);}
+}
+/* Short windows (a 1366 × 768 or 1280 × 800 laptop leaves about 650 px for the page): the
+   panels take less inner room, so the longest cards still end on the bottom line of the
+   scene, above the dock (measured 30.11.2026 at 1366 × 657, 1280 × 650, 1024 × 700). */
+@media (min-width:900px) and (max-height:760px) and (prefers-reduced-motion:no-preference){
+  .cx-js #jak-stosowac .c5-use__desc > p,
+  .cx-js #jak-stosowac .c5-use__list > li{padding:var(--ch-space-4) var(--ch-space-5);}
+  .cx-js #jak-stosowac-sciolka .c5-use__crop[data-use-crop="gruntowe"] .c5-use__desc > p{padding:var(--ch-space-2) var(--ch-space-4);}
+}

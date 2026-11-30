@@ -103,6 +103,11 @@
   .c5-pro__media{margin-inline:auto;max-width:calc(100% - 2 * var(--c5-gutter,20px));}
 }
 
+/* A band a page script hides (product card in the professional account view)
+   stays hidden although the stage below gives the root display:grid. */
+.c5-pro[hidden],
+.cx-js .c5-pro[hidden]{display:none;}
+
 /* ===== scena (fluid.glass „showroom”) ===== */
 @media (min-width:900px) and (prefers-reduced-motion: no-preference){
   /* `clip`, not `hidden`: a hidden overflow is a scroll container and would stop the sticky layers */

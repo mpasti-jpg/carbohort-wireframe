@@ -160,8 +160,9 @@
      window): the frame then follows the column instead of hanging out of the
      section. */
   .c5-kk__side{margin-top:0;margin-right:calc(var(--c5-kk-bleed) * -1);}
-  .c5-kk__media{position:sticky;top:var(--c5-kk-top);aspect-ratio:auto;
-    height:calc(100svh - var(--c5-kk-top) - var(--c5-kk-bottom));max-height:100%;}
+  /* the top + the room of the scrolled header's buttons (CE-01, 30.11.2026) */
+  .c5-kk__media{position:sticky;top:max(var(--c5-kk-top), var(--cw-minibar-safe, 0px));aspect-ratio:auto;
+    height:calc(100svh - max(var(--c5-kk-top), var(--cw-minibar-safe, 0px)) - var(--c5-kk-bottom));max-height:100%;}
 }
 
 @media (prefers-reduced-motion: reduce){

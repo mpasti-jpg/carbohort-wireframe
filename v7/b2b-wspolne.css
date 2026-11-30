@@ -1,8 +1,7 @@
 /* =====================================================================
    b2b-wspolne.css – shared sheet of the B2B platform mock-ups.
    Spec: platforma-b2b-spec.md 16.1 and 16.6. Loaded last in <head>, after
-   the CE modules, by the panel pages, the sales desk pages, logowanie.html
-   and rejestracja.html.
+   the CE modules, by the panel pages, logowanie.html and rejestracja.html.
 
    Three parts and nothing else:
    1. EL-19 / EL-21 / EL-22 – one definition of three interface elements;
@@ -40,6 +39,13 @@
 .c5-seg__tab:has(input:focus-visible){z-index:1;outline:var(--w-focus-ring-width) solid var(--w-focus-ring);outline-offset:var(--w-focus-ring-offset);}
 @media (max-width:420px){
   .c5-seg__tab{padding-inline:var(--ch-space-3);}
+}
+
+/* Below 600 px a link or a button standing in a value of a definition list
+   in the panel (telephone, e-mail, pro forma PDF, order details) gets a
+   44 px touch target. */
+@media (max-width:599px){
+  .c5b-main .c5-dl dd > .wf-link{display:inline-flex;align-items:center;min-height:44px;}
 }
 @media (forced-colors:active){
   .c5-seg__tab[aria-pressed="true"],
@@ -93,7 +99,8 @@
 .c5-dl__row--sum{margin-top:var(--ch-space-1);padding-top:var(--ch-space-3);border-top:1px solid var(--ch-border-strong);}
 .c5-dl--rows .c5-dl__row--sum{margin-top:-1px;padding-top:10px;}
 .c5-dl .c5-dl__row--sum:first-child{margin-top:0;padding-top:0;border-top:0;}
-.c5-dl--rows:not(.c5-dl--grid) .c5-dl__row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;}
+/* the name column never drops below its longest word, so a long value wraps beside it instead of covering it */
+.c5-dl--rows:not(.c5-dl--grid) .c5-dl__row{display:grid;grid-template-columns:minmax(min-content,1fr) auto;align-items:start;}
 .c5-dl--grid .c5-dl__row{display:grid;grid-template-columns:minmax(0,1fr);gap:2px var(--w-space-5);}
 .c5-dl--grid dd{margin-left:0;text-align:left;}
 @media (min-width:600px){

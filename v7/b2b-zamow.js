@@ -7,13 +7,13 @@
       (event c5b:stan) the script writes one scenario from
       CWB2B.scenariusze into the quantity fields and sends "change" on
       each of them; the CE-92 module does all the counting. The address
-      parameter ponow=<order number> picks the quantities of a past
-      order for the first state shown. When that order is not the
-      regular scenario, no button of the mock-up state bar is pressed;
+      parameter ponow=<order number> (e.g. 2000000131) picks the
+      quantities of a past order for the first state shown; then no
+      button of the mock-up state bar is pressed;
    2. next step – after c5-order:zmiana it sets the target of the
-      "Dalej" button: the large-order scenario from the threshold up,
-      and state "ponow" of the delivery step (the example order with a
-      one-line notice) while the quantities of a past order are shown.
+      "Dalej" button: state "wycena" of the delivery step for the order
+      with transport to be quoted, state "ponow" while the quantities of
+      a past order are shown, the plain delivery step otherwise.
 
    Stands after ce/CE-92-tabela-zamowieniowa.js. Listeners are attached
    right away, because both events fire once at start. No globals.
@@ -70,23 +70,26 @@
 
   var ponow = parametr("ponow");
   var pierwszy = true;
-  /* true while the table shows a past order that is not the regular scenario */
+  /* true while the table shows the quantities of a past order */
   var przyklad = false;
+  /* current state of the mock-up (from c5b:stan) */
+  var stan = "";
 
-  tabela.addEventListener("c5-order:zmiana", function (e) {
+  tabela.addEventListener("c5-order:zmiana", function () {
     if (!dalej) { return; }
-    dalej.setAttribute("href", e.detail && e.detail.duze ? "b2b-dostawa.html?stan=duze"
-      : przyklad ? "b2b-dostawa.html?stan=ponow" : "b2b-dostawa.html");
+    dalej.setAttribute("href", przyklad ? "b2b-dostawa.html?stan=ponow"
+      : stan === "wycena" ? "b2b-dostawa.html?stan=wycena" : "b2b-dostawa.html");
   });
 
   document.addEventListener("c5b:stan", function (e) {
     var scenariusze = dane.scenariusze;
     var ilosci = null;
-    if (pierwszy && ponow) { ilosci = scenariusze.ponow[ponow.toUpperCase()] || null; }
+    stan = (e.detail && e.detail.stan) || "";
+    if (pierwszy && ponow) { ilosci = scenariusze.ponow[String(ponow).trim()] || null; }
     if (!pierwszy) { zdejmijPonow(); }
     pierwszy = false;
-    przyklad = !!ilosci && ilosci !== scenariusze.zwykle;
+    przyklad = !!ilosci;
     if (przyklad) { odznacz(); }
-    wpisz(ilosci || scenariusze[e.detail && e.detail.stan] || scenariusze.zwykle);
+    wpisz(ilosci || scenariusze[stan] || scenariusze.zwykle);
   });
 })();

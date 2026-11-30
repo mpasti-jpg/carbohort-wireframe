@@ -20,13 +20,22 @@
 <script src="b2b-wspolne.js"></script>
 <script src="chrome.js"></script>
 </head>
-<body>
+<body data-stan-domyslny="logowanie">
 <a class="wf-sr-only" href="#main">Przejdź do treści</a>
 
 <cw-icons></cw-icons>
 
 <cw-navbar data-current="logowanie"></cw-navbar>
 <noscript><p class="c5-wrap c5-wrap--wide wf-small">Nagłówek i stopka serwisu wymagają włączonej obsługi JavaScriptu.</p></noscript>
+
+
+<div class="c5b-stan c5b-stan--serwis" role="group" aria-label="Stan makiety">
+  <span class="c5b-stan__lbl">Stan makiety:</span>
+  <button type="button" data-stan-ustaw="logowanie" aria-pressed="true">logowanie</button>
+  <button type="button" data-stan-ustaw="oczekuje" aria-pressed="false">wniosek oczekuje</button>
+  <button type="button" data-stan-ustaw="odrzucony" aria-pressed="false">wniosek odrzucony</button>
+  <button type="button" data-stan-ustaw="bez-pro" aria-pressed="false">konto bez PRO</button>
+</div>
 
 <main id="main" class="c5b-main c5b-main--serwis" tabindex="-1">
 
@@ -64,6 +73,20 @@
         </div>
 
         <p class="c5-form__text">Jedno konto i jedno hasło. Konto PRO po zalogowaniu zawsze trafia do panelu.</p>
+
+        
+        <div class="c5-note" data-stan="oczekuje" role="status" hidden>
+          <svg class="wf-icon" aria-hidden="true"><use href="#ti-info-circle"></use></svg>
+          <p>Twój wniosek o konto PRO czeka na zatwierdzenie. Do tego czasu możesz kupować w sklepie. <a class="wf-link" href="sklep.html">Przejdź do sklepu</a></p>
+        </div>
+        <div class="c5-note" data-stan="odrzucony" role="status" hidden>
+          <svg class="wf-icon" aria-hidden="true"><use href="#ti-info-circle"></use></svg>
+          <p>Nie możemy teraz nadać statusu PRO. Skontaktuj się z nami. <a class="wf-link" href="kontakt.html">Kontakt</a></p>
+        </div>
+        <div class="c5-note" data-stan="bez-pro" role="status" hidden>
+          <svg class="wf-icon" aria-hidden="true"><use href="#ti-info-circle"></use></svg>
+          <p>To konto nie ma statusu PRO. <a class="wf-link" href="rejestracja.html">Złóż wniosek o status PRO</a></p>
+        </div>
 
         
         <div class="c5-form__actions logowanie__nowe">

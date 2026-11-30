@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zamów – platforma B2B CarboHort</title>
-<meta name="description" content="Tabela zamówieniowa platformy B2B: cena w sklepie i Twoja cena netto, ilości, wartość zamówienia i przejście do dostawy i płatności.">
+<meta name="description" content="Zamawianie w platformie B2B: lista produktów z miniaturami, wyszukiwarką i filtrami, Twoja cena netto, ilości i stały panel „Twoje zamówienie” z przejściem do dostawy i płatności.">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="wireframe.css">
 <link rel="stylesheet" href="cw.css">
@@ -31,7 +31,7 @@
 <div class="c5b-stan" role="group" aria-label="Stan makiety">
   <span class="c5b-stan__lbl">Stan makiety:</span>
   <button type="button" data-stan-ustaw="zwykle" aria-pressed="true">zwykłe zamówienie</button>
-  <button type="button" data-stan-ustaw="duze" aria-pressed="false">duże zamówienie</button>
+  <button type="button" data-stan-ustaw="wycena" aria-pressed="false">transport do wyceny</button>
 </div>
 
 <main id="main" class="c5b-main" tabindex="-1">
@@ -46,46 +46,79 @@
   </section>
 
   
-  <section class="c5-order" id="tabela" data-ce="CE-92" data-vat="8" data-prog-gr="4000000" aria-labelledby="tabela-h">
-    <h2 class="wf-sr-only" id="tabela-h">Tabela zamówieniowa</h2>
+  <section class="c5-order" id="tabela" data-ce="CE-92" data-vat="8" aria-labelledby="tabela-h">
+    <h2 class="wf-sr-only" id="tabela-h">Produkty do zamówienia</h2>
 
-    <div class="c5-order__tools">
-      <div class="c5-seg" role="group" aria-label="Zakres listy">
-        <button type="button" class="c5-seg__tab" data-zakres="moje" aria-pressed="true"><span class="c5-seg__lbl">Moje produkty</span></button>
-        <button type="button" class="c5-seg__tab" data-zakres="wszystkie" aria-pressed="false"><span class="c5-seg__lbl">Wszystkie</span></button>
-      </div>
-      <div class="c5-order__search">
-        <label class="wf-sr-only" for="tabela-szukaj">Szukaj produktu</label>
-        <svg class="wf-icon" aria-hidden="true"><use href="#ti-search"></use></svg>
-        <input class="wf-input" type="search" id="tabela-szukaj" name="szukaj" placeholder="Szukaj produktu…" autocomplete="off">
-      </div>
-    </div>
+    <div class="c5-order__layout">
+      <div class="c5-order__main">
+        <div class="c5-order__tools">
+          <div class="c5-seg" role="group" aria-label="Zakres listy">
+            <button type="button" class="c5-seg__tab" data-zakres="wszystkie" aria-pressed="true"><span class="c5-seg__lbl">Wszystkie</span></button>
+            <button type="button" class="c5-seg__tab" data-zakres="moje" aria-pressed="false"><span class="c5-seg__lbl">Wcześniej zamawiane</span></button>
+          </div>
+          <div class="c5-order__filters" role="group" aria-label="Filtry">
+            <div class="c5-order__filter">
+              <label class="c5-order__flbl" for="f-grupa">Grupa produktów</label>
+              <select class="wf-select" id="f-grupa" data-filtr="grupa">
+              <option value="">wszystkie</option>
+            <option value="carbomat-eco">Carbomat Eco</option>
+            <option value="carbohumic">Carbohumic</option>
+            <option value="vinassa">Vinassa</option>
+            <option value="pure-one">Pure One</option>
+            <option value="bio-algeen">Bio-Algeen</option>
+              </select>
+            </div>
+            <div class="c5-order__filter">
+              <label class="c5-order__flbl" for="f-producent">Producent</label>
+              <select class="wf-select" id="f-producent" data-filtr="producent">
+              <option value="">wszyscy</option>
+            <option value="carbohort">Carbohort</option>
+            <option value="partner">Inni producenci</option>
+              </select>
+            </div>
+            <p class="c5-order__found" aria-hidden="true">Na liście: <span class="c5-order__found-n">14 z 14</span></p>
+            <button type="button" class="wf-link c5-order__clear" hidden>Wyczyść filtry</button>
+          </div>
+        </div>
 
-    <p class="c5-order__note">Obie ceny netto, za sztukę opakowania. Cenę w sklepie przeliczono z brutto stawką VAT&nbsp;8%.</p>
+        <p class="c5-order__note">Ceny netto z Twojego cennika. Cena w sklepie – dla porównania. Najedź na zdjęcie, żeby je powiększyć.</p>
 
-    <table class="c5-order__table" role="table">
-      <caption class="wf-sr-only">Produkty: cena w sklepie, Twoja cena, ilość i wartość netto</caption>
-        <thead role="rowgroup">
-          <tr role="row">
-            <th class="c5-order__prod" role="columnheader" scope="col">Produkt</th>
-            <th class="c5-order__pack" role="columnheader" scope="col">Opakowanie</th>
-            <th class="c5-order__shop" role="columnheader" scope="col">Cena w sklepie (netto)</th>
-            <th class="c5-order__price" role="columnheader" scope="col">Twoja cena</th>
-            <th class="c5-order__qty" role="columnheader" scope="col">Ilość</th>
-            <th class="c5-order__val" role="columnheader" scope="col">Wartość netto</th>
+        <div class="c5-order__search">
+          <label class="wf-sr-only" for="tabela-szukaj">Szukaj produktu</label>
+          <svg class="wf-icon" aria-hidden="true"><use href="#ti-search"></use></svg>
+          <input class="wf-input" type="search" id="tabela-szukaj" name="szukaj" placeholder="Szukaj produktu po nazwie…" autocomplete="off">
+        </div>
+
+        <table class="c5-order__table" role="table">
+          <caption class="wf-sr-only">Produkty: Twoja cena netto i cena w sklepie, ilość i wartość netto</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th class="c5-order__prod" role="columnheader" scope="col">Produkt</th>
+              <th class="c5-order__pack" role="columnheader" scope="col">Opakowanie</th>
+              <th class="c5-order__price" role="columnheader" scope="col">Twoja cena (netto)</th>
+              <th class="c5-order__qty" role="columnheader" scope="col">Ilość</th>
+              <th class="c5-order__val" role="columnheader" scope="col">Wartość netto</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+          <tr class="c5-order__group" role="row" data-grupa="carbomat-eco">
+            <th role="columnheader" scope="colgroup" colspan="5">Carbomat Eco</th>
           </tr>
-        </thead>
-      <tbody role="rowgroup">
-          <tr class="c5-order__row is-active" role="row" id="w-carbomat-eco-6-bb1000" data-produkt="carbomat-eco-6" data-opakowanie="bb1000" data-cena-gr="51157" data-moje="1">
+          <tr class="c5-order__row is-active" role="row" id="w-carbomat-eco-6-bb1000" data-produkt="carbomat-eco-6" data-opakowanie="bb1000" data-cena-gr="51000" data-moje="1" data-grupa="carbomat-eco" data-producent="carbohort">
             <td class="c5-order__prod" role="cell" data-label="Produkt">
-              <span class="c5-order__name">Carbomat Eco pH 6,0–6,5</span>
-              <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbomat Eco pH 6,0–6,5, big bag 1000 l, otwiera się w nowym oknie</span></button>
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/worek_1000l_1500l-480.webp"><img src="img/opakowania/min/worek_1000l_1500l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Carbomat Eco pH 6,0–6,5</span>
+                  <span class="c5-order__avail">dostępny</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbomat Eco pH 6,0–6,5, big bag 1000 l, otwiera się w nowym oknie</span></button>
+                </div>
+              </div>
             </td>
-            <td class="c5-order__pack" role="cell" data-label="Opakowanie">big bag 1000 l</td>
-            <td class="c5-order__shop" role="cell" data-label="Cena w sklepie (netto)">601,85&nbsp;zł</td>
-            <td class="c5-order__price" role="cell" data-label="Twoja cena">
-              <span class="c5-order__mine">511,57&nbsp;zł</span>
-              <span class="c5-order__disc">rabat 15%</span>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">big bag 1000&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">510,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 601,85&nbsp;zł</span>
             </td>
             <td class="c5-order__qty" role="cell" data-label="Ilość">
               <div class="cws-qty">
@@ -95,102 +128,23 @@
                 <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbomat Eco pH 6,0–6,5, big bag 1000 l">+</button>
               </div>
             </td>
-            <td class="c5-order__val" role="cell" data-label="Wartość netto">3&nbsp;069,42&nbsp;zł</td>
+            <td class="c5-order__val" role="cell" data-label="Wartość netto">3&nbsp;060,00&nbsp;zł</td>
           </tr>
-          <tr class="c5-order__row is-active" role="row" id="w-carbohumic-187mesh-m1000" data-produkt="carbohumic-187mesh" data-opakowanie="m1000" data-cena-gr="749630" data-moje="1">
+          <tr class="c5-order__row" role="row" id="w-carbomat-eco-6-w20" data-produkt="carbomat-eco-6" data-opakowanie="w20" data-cena-gr="3400" data-moje="1" data-grupa="carbomat-eco" data-producent="carbohort">
             <td class="c5-order__prod" role="cell" data-label="Produkt">
-              <span class="c5-order__name">Carbohumic filtrowany (187 mesh)</span>
-              <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbohumic filtrowany (187 mesh), mauzer 1000 l, otwiera się w nowym oknie</span></button>
-            </td>
-            <td class="c5-order__pack" role="cell" data-label="Opakowanie">mauzer 1000 l</td>
-            <td class="c5-order__shop" role="cell" data-label="Cena w sklepie (netto)">8&nbsp;518,52&nbsp;zł</td>
-            <td class="c5-order__price" role="cell" data-label="Twoja cena">
-              <span class="c5-order__mine">7&nbsp;496,30&nbsp;zł</span>
-              <span class="c5-order__disc">rabat 12%</span>
-            </td>
-            <td class="c5-order__qty" role="cell" data-label="Ilość">
-              <div class="cws-qty">
-                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbohumic filtrowany (187 mesh), mauzer 1000 l">−</button>
-                <label class="wf-sr-only" for="q-carbohumic-187mesh-m1000">Ilość: Carbohumic filtrowany (187 mesh), mauzer 1000 l</label>
-                <input class="cws-qty__v" type="number" id="q-carbohumic-187mesh-m1000" name="q-carbohumic-187mesh-m1000" min="0" max="999" step="1" inputmode="numeric" value="1">
-                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbohumic filtrowany (187 mesh), mauzer 1000 l">+</button>
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/worek_20l-480.webp"><img src="img/opakowania/min/worek_20l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Carbomat Eco pH 6,0–6,5</span>
+                  <span class="c5-order__avail">dostępny</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbomat Eco pH 6,0–6,5, worek 20 l, otwiera się w nowym oknie</span></button>
+                </div>
               </div>
             </td>
-            <td class="c5-order__val" role="cell" data-label="Wartość netto">7&nbsp;496,30&nbsp;zł</td>
-          </tr>
-          <tr class="c5-order__row is-active" role="row" id="w-maxi-plus-k20" data-produkt="maxi-plus" data-opakowanie="k20" data-cena-gr="59500" data-moje="1">
-            <td class="c5-order__prod" role="cell" data-label="Produkt">
-              <span class="c5-order__name">Carbohumic Maxi Plus</span>
-              <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbohumic Maxi Plus, kanister 20 l, otwiera się w nowym oknie</span></button>
-            </td>
-            <td class="c5-order__pack" role="cell" data-label="Opakowanie">kanister 20 l</td>
-            <td class="c5-order__shop" role="cell" data-label="Cena w sklepie (netto)">787,04&nbsp;zł</td>
-            <td class="c5-order__price" role="cell" data-label="Twoja cena">
-              <span class="c5-order__mine">595,00&nbsp;zł</span>
-              <span class="c5-chip c5-order__tag">cena specjalna do 31.10.2026</span>
-            </td>
-            <td class="c5-order__qty" role="cell" data-label="Ilość">
-              <div class="cws-qty">
-                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbohumic Maxi Plus, kanister 20 l">−</button>
-                <label class="wf-sr-only" for="q-maxi-plus-k20">Ilość: Carbohumic Maxi Plus, kanister 20 l</label>
-                <input class="cws-qty__v" type="number" id="q-maxi-plus-k20" name="q-maxi-plus-k20" min="0" max="999" step="1" inputmode="numeric" value="4">
-                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbohumic Maxi Plus, kanister 20 l">+</button>
-              </div>
-            </td>
-            <td class="c5-order__val" role="cell" data-label="Wartość netto">2&nbsp;380,00&nbsp;zł</td>
-          </tr>
-          <tr class="c5-order__row" role="row" id="w-carbomat-eco-sciolka-bb1000" data-produkt="carbomat-eco-sciolka" data-opakowanie="bb1000" data-cena-gr="47223" data-moje="1">
-            <td class="c5-order__prod" role="cell" data-label="Produkt">
-              <span class="c5-order__name">Carbomat Eco Ściółka pH 4,5–5,0</span>
-              <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbomat Eco Ściółka pH 4,5–5,0, big bag 1000 l, otwiera się w nowym oknie</span></button>
-            </td>
-            <td class="c5-order__pack" role="cell" data-label="Opakowanie">big bag 1000 l</td>
-            <td class="c5-order__shop" role="cell" data-label="Cena w sklepie (netto)">555,56&nbsp;zł</td>
-            <td class="c5-order__price" role="cell" data-label="Twoja cena">
-              <span class="c5-order__mine">472,23&nbsp;zł</span>
-              <span class="c5-order__disc">rabat 15%</span>
-            </td>
-            <td class="c5-order__qty" role="cell" data-label="Ilość">
-              <div class="cws-qty">
-                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbomat Eco Ściółka pH 4,5–5,0, big bag 1000 l">−</button>
-                <label class="wf-sr-only" for="q-carbomat-eco-sciolka-bb1000">Ilość: Carbomat Eco Ściółka pH 4,5–5,0, big bag 1000 l</label>
-                <input class="cws-qty__v" type="number" id="q-carbomat-eco-sciolka-bb1000" name="q-carbomat-eco-sciolka-bb1000" min="0" max="999" step="1" inputmode="numeric" value="0">
-                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbomat Eco Ściółka pH 4,5–5,0, big bag 1000 l">+</button>
-              </div>
-            </td>
-            <td class="c5-order__val" role="cell" data-label="Wartość netto">–</td>
-          </tr>
-          <tr class="c5-order__row" role="row" id="w-vinassa-m1000" data-produkt="vinassa" data-opakowanie="m1000" data-cena-gr="316667" data-moje="0">
-            <td class="c5-order__prod" role="cell" data-label="Produkt">
-              <span class="c5-order__name">Vinassa nawóz organiczny</span>
-              <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Vinassa nawóz organiczny, mauzer 1000 l, otwiera się w nowym oknie</span></button>
-            </td>
-            <td class="c5-order__pack" role="cell" data-label="Opakowanie">mauzer 1000 l</td>
-            <td class="c5-order__shop" role="cell" data-label="Cena w sklepie (netto)">3&nbsp;518,52&nbsp;zł</td>
-            <td class="c5-order__price" role="cell" data-label="Twoja cena">
-              <span class="c5-order__mine">3&nbsp;166,67&nbsp;zł</span>
-              <span class="c5-order__disc">rabat 10%</span>
-            </td>
-            <td class="c5-order__qty" role="cell" data-label="Ilość">
-              <div class="cws-qty">
-                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Vinassa nawóz organiczny, mauzer 1000 l">−</button>
-                <label class="wf-sr-only" for="q-vinassa-m1000">Ilość: Vinassa nawóz organiczny, mauzer 1000 l</label>
-                <input class="cws-qty__v" type="number" id="q-vinassa-m1000" name="q-vinassa-m1000" min="0" max="999" step="1" inputmode="numeric" value="0">
-                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Vinassa nawóz organiczny, mauzer 1000 l">+</button>
-              </div>
-            </td>
-            <td class="c5-order__val" role="cell" data-label="Wartość netto">–</td>
-          </tr>
-          <tr class="c5-order__row" role="row" id="w-carbomat-eco-6-w20" data-produkt="carbomat-eco-6" data-opakowanie="w20" data-cena-gr="3384" data-moje="0">
-            <td class="c5-order__prod" role="cell" data-label="Produkt">
-              <span class="c5-order__name">Carbomat Eco pH 6,0–6,5</span>
-              <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbomat Eco pH 6,0–6,5, worek 20 l, otwiera się w nowym oknie</span></button>
-            </td>
-            <td class="c5-order__pack" role="cell" data-label="Opakowanie">worek 20 l</td>
-            <td class="c5-order__shop" role="cell" data-label="Cena w sklepie (netto)">39,81&nbsp;zł</td>
-            <td class="c5-order__price" role="cell" data-label="Twoja cena">
-              <span class="c5-order__mine">33,84&nbsp;zł</span>
-              <span class="c5-order__disc">rabat 15%</span>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">worek 20&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">34,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 39,81&nbsp;zł</span>
             </td>
             <td class="c5-order__qty" role="cell" data-label="Ilość">
               <div class="cws-qty">
@@ -202,58 +156,102 @@
             </td>
             <td class="c5-order__val" role="cell" data-label="Wartość netto">–</td>
           </tr>
-          <tr class="c5-order__row" role="row" id="w-carbomat-eco-6-bb1500" data-produkt="carbomat-eco-6" data-opakowanie="bb1500" data-cena-gr="66898" data-moje="0">
+          <tr class="c5-order__row" role="row" id="w-carbomat-eco-sciolka-bb1000" data-produkt="carbomat-eco-sciolka" data-opakowanie="bb1000" data-cena-gr="47000" data-moje="1" data-grupa="carbomat-eco" data-producent="carbohort">
             <td class="c5-order__prod" role="cell" data-label="Produkt">
-              <span class="c5-order__name">Carbomat Eco pH 6,0–6,5</span>
-              <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbomat Eco pH 6,0–6,5, big bag 1500 l, otwiera się w nowym oknie</span></button>
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/worek_1000l_1500l-480.webp"><img src="img/opakowania/min/worek_1000l_1500l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Carbomat Eco Ściółka pH 4,5–5,0</span>
+                  <span class="c5-order__avail">dostępny</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbomat Eco Ściółka pH 4,5–5,0, big bag 1000 l, otwiera się w nowym oknie</span></button>
+                </div>
+              </div>
             </td>
-            <td class="c5-order__pack" role="cell" data-label="Opakowanie">big bag 1500 l</td>
-            <td class="c5-order__shop" role="cell" data-label="Cena w sklepie (netto)">787,04&nbsp;zł</td>
-            <td class="c5-order__price" role="cell" data-label="Twoja cena">
-              <span class="c5-order__mine">668,98&nbsp;zł</span>
-              <span class="c5-order__disc">rabat 15%</span>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">big bag 1000&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">470,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 555,56&nbsp;zł</span>
             </td>
             <td class="c5-order__qty" role="cell" data-label="Ilość">
               <div class="cws-qty">
-                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbomat Eco pH 6,0–6,5, big bag 1500 l">−</button>
-                <label class="wf-sr-only" for="q-carbomat-eco-6-bb1500">Ilość: Carbomat Eco pH 6,0–6,5, big bag 1500 l</label>
-                <input class="cws-qty__v" type="number" id="q-carbomat-eco-6-bb1500" name="q-carbomat-eco-6-bb1500" min="0" max="999" step="1" inputmode="numeric" value="0">
-                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbomat Eco pH 6,0–6,5, big bag 1500 l">+</button>
+                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbomat Eco Ściółka pH 4,5–5,0, big bag 1000 l">−</button>
+                <label class="wf-sr-only" for="q-carbomat-eco-sciolka-bb1000">Ilość: Carbomat Eco Ściółka pH 4,5–5,0, big bag 1000 l</label>
+                <input class="cws-qty__v" type="number" id="q-carbomat-eco-sciolka-bb1000" name="q-carbomat-eco-sciolka-bb1000" min="0" max="999" step="1" inputmode="numeric" value="0">
+                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbomat Eco Ściółka pH 4,5–5,0, big bag 1000 l">+</button>
               </div>
             </td>
             <td class="c5-order__val" role="cell" data-label="Wartość netto">–</td>
           </tr>
-          <tr class="c5-order__row" role="row" id="w-carbohumic-20mesh-m1000" data-produkt="carbohumic-20mesh" data-opakowanie="m1000" data-cena-gr="488889" data-moje="0">
+          <tr class="c5-order__row" role="row" id="w-carbomat-eco-sciolka-w20" data-produkt="carbomat-eco-sciolka" data-opakowanie="w20" data-cena-gr="3100" data-moje="0" data-grupa="carbomat-eco" data-producent="carbohort">
             <td class="c5-order__prod" role="cell" data-label="Produkt">
-              <span class="c5-order__name">Carbohumic niefiltrowany (20 mesh)</span>
-              <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbohumic niefiltrowany (20 mesh), mauzer 1000 l, otwiera się w nowym oknie</span></button>
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/worek_20l-480.webp"><img src="img/opakowania/min/worek_20l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Carbomat Eco Ściółka pH 4,5–5,0</span>
+                  <span class="c5-order__avail">dostępny</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbomat Eco Ściółka pH 4,5–5,0, worek 20 l, otwiera się w nowym oknie</span></button>
+                </div>
+              </div>
             </td>
-            <td class="c5-order__pack" role="cell" data-label="Opakowanie">mauzer 1000 l</td>
-            <td class="c5-order__shop" role="cell" data-label="Cena w sklepie (netto)">5&nbsp;555,56&nbsp;zł</td>
-            <td class="c5-order__price" role="cell" data-label="Twoja cena">
-              <span class="c5-order__mine">4&nbsp;888,89&nbsp;zł</span>
-              <span class="c5-order__disc">rabat 12%</span>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">worek 20&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">31,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 39,81&nbsp;zł</span>
             </td>
             <td class="c5-order__qty" role="cell" data-label="Ilość">
               <div class="cws-qty">
-                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbohumic niefiltrowany (20 mesh), mauzer 1000 l">−</button>
-                <label class="wf-sr-only" for="q-carbohumic-20mesh-m1000">Ilość: Carbohumic niefiltrowany (20 mesh), mauzer 1000 l</label>
-                <input class="cws-qty__v" type="number" id="q-carbohumic-20mesh-m1000" name="q-carbohumic-20mesh-m1000" min="0" max="999" step="1" inputmode="numeric" value="0">
-                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbohumic niefiltrowany (20 mesh), mauzer 1000 l">+</button>
+                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbomat Eco Ściółka pH 4,5–5,0, worek 20 l">−</button>
+                <label class="wf-sr-only" for="q-carbomat-eco-sciolka-w20">Ilość: Carbomat Eco Ściółka pH 4,5–5,0, worek 20 l</label>
+                <input class="cws-qty__v" type="number" id="q-carbomat-eco-sciolka-w20" name="q-carbomat-eco-sciolka-w20" min="0" max="999" step="1" inputmode="numeric" value="0">
+                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbomat Eco Ściółka pH 4,5–5,0, worek 20 l">+</button>
               </div>
             </td>
             <td class="c5-order__val" role="cell" data-label="Wartość netto">–</td>
           </tr>
-          <tr class="c5-order__row" role="row" id="w-carbohumic-187mesh-k20" data-produkt="carbohumic-187mesh" data-opakowanie="k20" data-cena-gr="21185" data-moje="0">
+          <tr class="c5-order__group" role="row" data-grupa="carbohumic">
+            <th role="columnheader" scope="colgroup" colspan="5">Carbohumic</th>
+          </tr>
+          <tr class="c5-order__row is-active" role="row" id="w-carbohumic-187mesh-m1000" data-produkt="carbohumic-187mesh" data-opakowanie="m1000" data-cena-gr="745000" data-moje="1" data-grupa="carbohumic" data-producent="carbohort">
             <td class="c5-order__prod" role="cell" data-label="Produkt">
-              <span class="c5-order__name">Carbohumic filtrowany (187 mesh)</span>
-              <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbohumic filtrowany (187 mesh), kanister 20 l, otwiera się w nowym oknie</span></button>
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/mauzer_1000l_1500l-480.webp"><img src="img/opakowania/min/mauzer_1000l_1500l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Carbohumic filtrowany (187 mesh)</span>
+                  <span class="c5-order__avail">dostępny</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbohumic filtrowany (187 mesh), mauzer 1000 l, otwiera się w nowym oknie</span></button>
+                </div>
+              </div>
             </td>
-            <td class="c5-order__pack" role="cell" data-label="Opakowanie">kanister 20 l</td>
-            <td class="c5-order__shop" role="cell" data-label="Cena w sklepie (netto)">240,74&nbsp;zł</td>
-            <td class="c5-order__price" role="cell" data-label="Twoja cena">
-              <span class="c5-order__mine">211,85&nbsp;zł</span>
-              <span class="c5-order__disc">rabat 12%</span>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">mauzer 1000&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">7&nbsp;450,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 8&nbsp;518,52&nbsp;zł</span>
+            </td>
+            <td class="c5-order__qty" role="cell" data-label="Ilość">
+              <div class="cws-qty">
+                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbohumic filtrowany (187 mesh), mauzer 1000 l">−</button>
+                <label class="wf-sr-only" for="q-carbohumic-187mesh-m1000">Ilość: Carbohumic filtrowany (187 mesh), mauzer 1000 l</label>
+                <input class="cws-qty__v" type="number" id="q-carbohumic-187mesh-m1000" name="q-carbohumic-187mesh-m1000" min="0" max="999" step="1" inputmode="numeric" value="1">
+                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbohumic filtrowany (187 mesh), mauzer 1000 l">+</button>
+              </div>
+            </td>
+            <td class="c5-order__val" role="cell" data-label="Wartość netto">7&nbsp;450,00&nbsp;zł</td>
+          </tr>
+          <tr class="c5-order__row" role="row" id="w-carbohumic-187mesh-k20" data-produkt="carbohumic-187mesh" data-opakowanie="k20" data-cena-gr="21000" data-moje="0" data-grupa="carbohumic" data-producent="carbohort">
+            <td class="c5-order__prod" role="cell" data-label="Produkt">
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/kanister_20l-480.webp"><img src="img/opakowania/min/kanister_20l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Carbohumic filtrowany (187 mesh)</span>
+                  <span class="c5-order__avail">dostępny</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbohumic filtrowany (187 mesh), kanister 20 l, otwiera się w nowym oknie</span></button>
+                </div>
+              </div>
+            </td>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">kanister 20&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">210,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 240,74&nbsp;zł</span>
             </td>
             <td class="c5-order__qty" role="cell" data-label="Ilość">
               <div class="cws-qty">
@@ -265,50 +263,284 @@
             </td>
             <td class="c5-order__val" role="cell" data-label="Wartość netto">–</td>
           </tr>
-          <tr class="c5-order__row" role="row" id="w-calbor-k20" data-produkt="calbor" data-opakowanie="k20" data-cena-gr="81400" data-moje="0">
+          <tr class="c5-order__row" role="row" id="w-carbohumic-20mesh-m1000" data-produkt="carbohumic-20mesh" data-opakowanie="m1000" data-cena-gr="488000" data-moje="0" data-grupa="carbohumic" data-producent="carbohort">
             <td class="c5-order__prod" role="cell" data-label="Produkt">
-              <span class="c5-order__name">Carbohumic Calbor</span>
-              <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbohumic Calbor, kanister 20 l, otwiera się w nowym oknie</span></button>
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/mauzer_1000l_1500l-480.webp"><img src="img/opakowania/min/mauzer_1000l_1500l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Carbohumic niefiltrowany (20 mesh)</span>
+                  <span class="c5-order__avail c5-order__avail--zamowienie">na zamówienie – wysyłka ok. 10 dni roboczych</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbohumic niefiltrowany (20 mesh), mauzer 1000 l, otwiera się w nowym oknie</span></button>
+                </div>
+              </div>
             </td>
-            <td class="c5-order__pack" role="cell" data-label="Opakowanie">kanister 20 l</td>
-            <td class="c5-order__shop" role="cell" data-label="Cena w sklepie (netto)">925,00&nbsp;zł</td>
-            <td class="c5-order__price" role="cell" data-label="Twoja cena">
-              <span class="c5-order__mine">814,00&nbsp;zł</span>
-              <span class="c5-order__disc">rabat 12%</span>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">mauzer 1000&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">4&nbsp;880,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 5&nbsp;555,56&nbsp;zł</span>
             </td>
             <td class="c5-order__qty" role="cell" data-label="Ilość">
               <div class="cws-qty">
-                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbohumic Calbor, kanister 20 l">−</button>
-                <label class="wf-sr-only" for="q-calbor-k20">Ilość: Carbohumic Calbor, kanister 20 l</label>
-                <input class="cws-qty__v" type="number" id="q-calbor-k20" name="q-calbor-k20" min="0" max="999" step="1" inputmode="numeric" value="0">
-                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbohumic Calbor, kanister 20 l">+</button>
+                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbohumic niefiltrowany (20 mesh), mauzer 1000 l">−</button>
+                <label class="wf-sr-only" for="q-carbohumic-20mesh-m1000">Ilość: Carbohumic niefiltrowany (20 mesh), mauzer 1000 l</label>
+                <input class="cws-qty__v" type="number" id="q-carbohumic-20mesh-m1000" name="q-carbohumic-20mesh-m1000" min="0" max="999" step="1" inputmode="numeric" value="0">
+                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbohumic niefiltrowany (20 mesh), mauzer 1000 l">+</button>
               </div>
             </td>
             <td class="c5-order__val" role="cell" data-label="Wartość netto">–</td>
           </tr>
-      </tbody>
-    </table>
-    <p class="c5-order__none" hidden>Brak produktów pasujących do wyszukiwania.</p>
-
-    <p class="c5-order__prog c5-src">próg dużego zamówienia dla tego konta: 40&nbsp;000&nbsp;zł netto (przykład)</p>
-    <p class="c5-order__ship c5-src">dostawa: policzymy w następnym kroku</p>
-
-    
-    <div class="c5-order__dock">
-      <div class="c5-order__big" hidden>
-        <p><strong>To duże zamówienie.</strong> <span class="c5-order__bigmore">Możesz je uzgodnić z opiekunem.</span> <span class="c5-src">próg dla tego konta: 40&nbsp;000&nbsp;zł netto (przykład)</span></p>
-        <a class="c5-btn c5-btn--light" href="b2b-uzgodnienie.html"><span>Uzgodnij<span class="c5-order__bigword"> zamówienie</span> z opiekunem</span></a>
+          <tr class="c5-order__row" role="row" id="w-carbohumic-20mesh-k20" data-produkt="carbohumic-20mesh" data-opakowanie="k20" data-cena-gr="13500" data-moje="0" data-grupa="carbohumic" data-producent="carbohort">
+            <td class="c5-order__prod" role="cell" data-label="Produkt">
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/kanister_20l-480.webp"><img src="img/opakowania/min/kanister_20l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Carbohumic niefiltrowany (20 mesh)</span>
+                  <span class="c5-order__avail">dostępny</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbohumic niefiltrowany (20 mesh), kanister 20 l, otwiera się w nowym oknie</span></button>
+                </div>
+              </div>
+            </td>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">kanister 20&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">135,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 157,41&nbsp;zł</span>
+            </td>
+            <td class="c5-order__qty" role="cell" data-label="Ilość">
+              <div class="cws-qty">
+                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbohumic niefiltrowany (20 mesh), kanister 20 l">−</button>
+                <label class="wf-sr-only" for="q-carbohumic-20mesh-k20">Ilość: Carbohumic niefiltrowany (20 mesh), kanister 20 l</label>
+                <input class="cws-qty__v" type="number" id="q-carbohumic-20mesh-k20" name="q-carbohumic-20mesh-k20" min="0" max="999" step="1" inputmode="numeric" value="0">
+                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbohumic niefiltrowany (20 mesh), kanister 20 l">+</button>
+              </div>
+            </td>
+            <td class="c5-order__val" role="cell" data-label="Wartość netto">–</td>
+          </tr>
+          <tr class="c5-order__row is-active" role="row" id="w-maxi-plus-k20" data-produkt="maxi-plus" data-opakowanie="k20" data-cena-gr="59500" data-moje="1" data-grupa="carbohumic" data-producent="carbohort">
+            <td class="c5-order__prod" role="cell" data-label="Produkt">
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/kanister_20l-480.webp"><img src="img/opakowania/min/kanister_20l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Carbohumic Maxi Plus</span>
+                  <span class="c5-order__avail">dostępny</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbohumic Maxi Plus, kanister 20 l, otwiera się w nowym oknie</span></button>
+                </div>
+              </div>
+            </td>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">kanister 20&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">595,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 787,04&nbsp;zł</span>
+              <span class="c5-chip c5-order__tag">cena specjalna do 31.12.2026</span>
+            </td>
+            <td class="c5-order__qty" role="cell" data-label="Ilość">
+              <div class="cws-qty">
+                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbohumic Maxi Plus, kanister 20 l">−</button>
+                <label class="wf-sr-only" for="q-maxi-plus-k20">Ilość: Carbohumic Maxi Plus, kanister 20 l</label>
+                <input class="cws-qty__v" type="number" id="q-maxi-plus-k20" name="q-maxi-plus-k20" min="0" max="999" step="1" inputmode="numeric" value="4">
+                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbohumic Maxi Plus, kanister 20 l">+</button>
+              </div>
+            </td>
+            <td class="c5-order__val" role="cell" data-label="Wartość netto">2&nbsp;380,00&nbsp;zł</td>
+          </tr>
+          <tr class="c5-order__row" role="row" id="w-maxi-plus-k5" data-produkt="maxi-plus" data-opakowanie="k5" data-cena-gr="23500" data-moje="0" data-grupa="carbohumic" data-producent="carbohort">
+            <td class="c5-order__prod" role="cell" data-label="Produkt">
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/kanister_5l-480.webp"><img src="img/opakowania/min/kanister_5l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Carbohumic Maxi Plus</span>
+                  <span class="c5-order__avail">dostępny</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbohumic Maxi Plus, kanister 5 l, otwiera się w nowym oknie</span></button>
+                </div>
+              </div>
+            </td>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">kanister 5&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">235,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 273,15&nbsp;zł</span>
+            </td>
+            <td class="c5-order__qty" role="cell" data-label="Ilość">
+              <div class="cws-qty">
+                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbohumic Maxi Plus, kanister 5 l">−</button>
+                <label class="wf-sr-only" for="q-maxi-plus-k5">Ilość: Carbohumic Maxi Plus, kanister 5 l</label>
+                <input class="cws-qty__v" type="number" id="q-maxi-plus-k5" name="q-maxi-plus-k5" min="0" max="999" step="1" inputmode="numeric" value="0">
+                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbohumic Maxi Plus, kanister 5 l">+</button>
+              </div>
+            </td>
+            <td class="c5-order__val" role="cell" data-label="Wartość netto">–</td>
+          </tr>
+          <tr class="c5-order__row" role="row" id="w-calbor-k20" data-produkt="calbor" data-opakowanie="k20" data-cena-gr="81000" data-moje="0" data-grupa="carbohumic" data-producent="carbohort" data-dostepnosc="niedostepny">
+            <td class="c5-order__prod" role="cell" data-label="Produkt">
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/kanister_20l-480.webp"><img src="img/opakowania/min/kanister_20l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Carbohumic Calbor</span>
+                  <span class="c5-order__avail c5-order__avail--brak" id="d-calbor-k20">chwilowo niedostępny</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Carbohumic Calbor, kanister 20 l, otwiera się w nowym oknie</span></button>
+                </div>
+              </div>
+            </td>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">kanister 20&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">810,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 925,00&nbsp;zł</span>
+            </td>
+            <td class="c5-order__qty" role="cell" data-label="Ilość">
+              <div class="cws-qty">
+                <button type="button" class="cws-qty__b" data-krok="-1" aria-disabled="true" aria-label="Zmniejsz ilość: Carbohumic Calbor, kanister 20 l">−</button>
+                <label class="wf-sr-only" for="q-calbor-k20">Ilość: Carbohumic Calbor, kanister 20 l</label>
+                <input class="cws-qty__v" type="number" id="q-calbor-k20" name="q-calbor-k20" min="0" max="999" step="1" inputmode="numeric" value="0" readonly aria-disabled="true" aria-describedby="d-calbor-k20">
+                <button type="button" class="cws-qty__b" data-krok="1" aria-disabled="true" aria-label="Zwiększ ilość: Carbohumic Calbor, kanister 20 l">+</button>
+              </div>
+            </td>
+            <td class="c5-order__val" role="cell" data-label="Wartość netto">–</td>
+          </tr>
+          <tr class="c5-order__group" role="row" data-grupa="vinassa">
+            <th role="columnheader" scope="colgroup" colspan="5">Vinassa</th>
+          </tr>
+          <tr class="c5-order__row" role="row" id="w-vinassa-m1000" data-produkt="vinassa" data-opakowanie="m1000" data-cena-gr="299000" data-moje="1" data-grupa="vinassa" data-producent="partner">
+            <td class="c5-order__prod" role="cell" data-label="Produkt">
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/mauzer_1000l_1500l-480.webp"><img src="img/opakowania/min/mauzer_1000l_1500l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Vinassa nawóz organiczny</span>
+                  <span class="c5-order__avail">dostępny</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Vinassa nawóz organiczny, mauzer 1000 l, otwiera się w nowym oknie</span></button>
+                </div>
+              </div>
+            </td>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">mauzer 1000&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">2&nbsp;990,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 3&nbsp;518,52&nbsp;zł</span>
+              <span class="c5-chip c5-order__tag">cena specjalna</span>
+            </td>
+            <td class="c5-order__qty" role="cell" data-label="Ilość">
+              <div class="cws-qty">
+                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Vinassa nawóz organiczny, mauzer 1000 l">−</button>
+                <label class="wf-sr-only" for="q-vinassa-m1000">Ilość: Vinassa nawóz organiczny, mauzer 1000 l</label>
+                <input class="cws-qty__v" type="number" id="q-vinassa-m1000" name="q-vinassa-m1000" min="0" max="999" step="1" inputmode="numeric" value="0">
+                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Vinassa nawóz organiczny, mauzer 1000 l">+</button>
+              </div>
+            </td>
+            <td class="c5-order__val" role="cell" data-label="Wartość netto">–</td>
+          </tr>
+          <tr class="c5-order__group" role="row" data-grupa="pure-one">
+            <th role="columnheader" scope="colgroup" colspan="5">Pure One</th>
+          </tr>
+          <tr class="c5-order__row" role="row" id="w-pure-one-b1" data-produkt="pure-one" data-opakowanie="b1" data-cena-gr="12800" data-moje="0" data-grupa="pure-one" data-producent="partner">
+            <td class="c5-order__prod" role="cell" data-label="Produkt">
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/butelka_1l-480.webp"><img src="img/opakowania/min/butelka_1l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Pure One biostymulator mineralny</span>
+                  <span class="c5-order__avail">dostępny</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Pure One biostymulator mineralny, 1 l, otwiera się w nowym oknie</span></button>
+                </div>
+              </div>
+            </td>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">1&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">128,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 148,15&nbsp;zł</span>
+            </td>
+            <td class="c5-order__qty" role="cell" data-label="Ilość">
+              <div class="cws-qty">
+                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Pure One biostymulator mineralny, 1 l">−</button>
+                <label class="wf-sr-only" for="q-pure-one-b1">Ilość: Pure One biostymulator mineralny, 1 l</label>
+                <input class="cws-qty__v" type="number" id="q-pure-one-b1" name="q-pure-one-b1" min="0" max="999" step="1" inputmode="numeric" value="0">
+                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Pure One biostymulator mineralny, 1 l">+</button>
+              </div>
+            </td>
+            <td class="c5-order__val" role="cell" data-label="Wartość netto">–</td>
+          </tr>
+          <tr class="c5-order__group" role="row" data-grupa="bio-algeen">
+            <th role="columnheader" scope="colgroup" colspan="5">Bio-Algeen</th>
+          </tr>
+          <tr class="c5-order__row" role="row" id="w-bio-algeen-s90-z22" data-produkt="bio-algeen-s90" data-opakowanie="z22" data-cena-gr="9500" data-moje="0" data-grupa="bio-algeen" data-producent="partner">
+            <td class="c5-order__prod" role="cell" data-label="Produkt">
+              <div class="c5-order__item">
+                <span class="c5-order__thumb" data-zoom="img/opakowania/min/butelka_1l-480.webp"><img src="img/opakowania/min/butelka_1l-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <div class="c5-order__desc">
+                  <span class="c5-order__name">Bio-Algeen S90</span>
+                  <span class="c5-order__avail">dostępny</span>
+                  <button type="button" class="wf-link c5-order__pdf">Karta produktu (PDF)<span class="wf-sr-only"> – Bio-Algeen S90, 2 + 2 l, otwiera się w nowym oknie</span></button>
+                </div>
+              </div>
+            </td>
+            <td class="c5-order__pack" role="cell" data-label="Opakowanie">2 + 2&nbsp;l</td>
+            <td class="c5-order__price" role="cell" data-label="Twoja cena (netto)">
+              <span class="c5-order__mine">95,00&nbsp;zł</span>
+              <span class="c5-order__shop">w sklepie 103,70&nbsp;zł</span>
+            </td>
+            <td class="c5-order__qty" role="cell" data-label="Ilość">
+              <div class="cws-qty">
+                <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Bio-Algeen S90, 2 + 2 l">−</button>
+                <label class="wf-sr-only" for="q-bio-algeen-s90-z22">Ilość: Bio-Algeen S90, 2 + 2 l</label>
+                <input class="cws-qty__v" type="number" id="q-bio-algeen-s90-z22" name="q-bio-algeen-s90-z22" min="0" max="999" step="1" inputmode="numeric" value="0">
+                <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Bio-Algeen S90, 2 + 2 l">+</button>
+              </div>
+            </td>
+            <td class="c5-order__val" role="cell" data-label="Wartość netto">–</td>
+          </tr>
+          </tbody>
+        </table>
+        <p class="c5-order__none" hidden>Brak produktów pasujących do wyszukiwania i filtrów.</p>
       </div>
-      <div class="c5-order__bar">
-        <div>
-          <p class="c5-order__sum"><span class="c5-order__count">3&nbsp;pozycje</span> · <span class="c5-order__net">12&nbsp;945,72&nbsp;zł netto</span> <span class="c5-order__gross">(13&nbsp;981,38&nbsp;zł brutto)</span></p>
-          <p class="c5-order__empty" id="tabela-puste" hidden>Wpisz ilość przy co najmniej jednym produkcie.</p>
+
+      
+      <aside class="c5-order__dock" aria-labelledby="koszyk-h">
+        <h2 class="c5-order__cart-h" id="koszyk-h">Twoje zamówienie</h2>
+        <div class="c5-order__cart" id="koszyk">
+          <ul class="c5-order__lines">
+          <li class="c5-order__line" data-wiersz="w-carbomat-eco-6-bb1000">
+            <a class="c5-order__line-name" href="#w-carbomat-eco-6-bb1000">Carbomat Eco pH 6,0–6,5</a>
+            <span class="c5-order__line-pack">big bag 1000 l · 510,00&nbsp;zł</span>
+            <div class="cws-qty c5-order__line-qty">
+              <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbomat Eco pH 6,0–6,5, big bag 1000 l">−</button>
+              <input class="cws-qty__v" type="number" min="0" max="999" step="1" inputmode="numeric" value="6" aria-label="Ilość: Carbomat Eco pH 6,0–6,5, big bag 1000 l">
+              <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbomat Eco pH 6,0–6,5, big bag 1000 l">+</button>
+            </div>
+            <span class="c5-order__line-val">3&nbsp;060,00&nbsp;zł</span>
+            <button type="button" class="c5-order__line-del" aria-label="Usuń z zamówienia: Carbomat Eco pH 6,0–6,5, big bag 1000 l"><svg class="wf-icon" aria-hidden="true"><use href="#ti-x"></use></svg></button>
+          </li>
+          <li class="c5-order__line" data-wiersz="w-carbohumic-187mesh-m1000">
+            <a class="c5-order__line-name" href="#w-carbohumic-187mesh-m1000">Carbohumic filtrowany (187 mesh)</a>
+            <span class="c5-order__line-pack">mauzer 1000 l · 7&nbsp;450,00&nbsp;zł</span>
+            <div class="cws-qty c5-order__line-qty">
+              <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbohumic filtrowany (187 mesh), mauzer 1000 l">−</button>
+              <input class="cws-qty__v" type="number" min="0" max="999" step="1" inputmode="numeric" value="1" aria-label="Ilość: Carbohumic filtrowany (187 mesh), mauzer 1000 l">
+              <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbohumic filtrowany (187 mesh), mauzer 1000 l">+</button>
+            </div>
+            <span class="c5-order__line-val">7&nbsp;450,00&nbsp;zł</span>
+            <button type="button" class="c5-order__line-del" aria-label="Usuń z zamówienia: Carbohumic filtrowany (187 mesh), mauzer 1000 l"><svg class="wf-icon" aria-hidden="true"><use href="#ti-x"></use></svg></button>
+          </li>
+          <li class="c5-order__line" data-wiersz="w-maxi-plus-k20">
+            <a class="c5-order__line-name" href="#w-maxi-plus-k20">Carbohumic Maxi Plus</a>
+            <span class="c5-order__line-pack">kanister 20 l · 595,00&nbsp;zł</span>
+            <div class="cws-qty c5-order__line-qty">
+              <button type="button" class="cws-qty__b" data-krok="-1" aria-label="Zmniejsz ilość: Carbohumic Maxi Plus, kanister 20 l">−</button>
+              <input class="cws-qty__v" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" aria-label="Ilość: Carbohumic Maxi Plus, kanister 20 l">
+              <button type="button" class="cws-qty__b" data-krok="1" aria-label="Zwiększ ilość: Carbohumic Maxi Plus, kanister 20 l">+</button>
+            </div>
+            <span class="c5-order__line-val">2&nbsp;380,00&nbsp;zł</span>
+            <button type="button" class="c5-order__line-del" aria-label="Usuń z zamówienia: Carbohumic Maxi Plus, kanister 20 l"><svg class="wf-icon" aria-hidden="true"><use href="#ti-x"></use></svg></button>
+          </li>
+          </ul>
+          <p class="c5-order__cart-empty" hidden>Nic jeszcze nie dodano. Wpisz ilość przy produkcie na liście.</p>
+          <p class="c5-order__ship">Dostawę policzymy w następnym kroku.</p>
         </div>
-        <a class="c5-btn c5-btn--dark c5-order__next" href="b2b-dostawa.html">Dalej: dostawa i płatność</a>
-      </div>
+        <div class="c5-order__bar">
+          <div class="c5-order__sumwrap">
+            <p class="c5-order__sum"><span class="c5-order__count">3&nbsp;pozycje</span> · <span class="c5-order__net">12&nbsp;890,00&nbsp;zł netto</span> <span class="c5-order__gross">(13&nbsp;921,20&nbsp;zł brutto)</span></p>
+            <p class="c5-order__empty" id="tabela-puste" hidden>Wpisz ilość przy co najmniej jednym produkcie.</p>
+          </div>
+          <button type="button" class="wf-link c5-order__toggle" aria-expanded="false" aria-controls="koszyk">Pokaż listę</button>
+          <a class="c5-btn c5-btn--dark c5-order__next" href="b2b-dostawa.html">Dalej: dostawa i płatność</a>
+        </div>
+      </aside>
     </div>
 
-    <p class="c5-order__live wf-sr-only" aria-live="polite">3 pozycje, 12&nbsp;945,72&nbsp;zł netto</p>
+    <p class="c5-order__live wf-sr-only" aria-live="polite">3 pozycje, 12&nbsp;890,00&nbsp;zł netto</p>
   </section>
 
 </main>

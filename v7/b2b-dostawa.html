@@ -29,9 +29,9 @@
 
 <div class="c5b-stan" role="group" aria-label="Stan makiety">
   <span class="c5b-stan__lbl">Stan makiety:</span>
-  <button type="button" data-stan-ustaw="zwykle" aria-pressed="true">zwykłe zamówienie</button>
-  <button type="button" data-stan-ustaw="duze" aria-pressed="false">duże zamówienie</button>
-  <button type="button" data-stan-ustaw="oferta" aria-pressed="false">po przyjęciu oferty</button>
+  <button type="button" data-stan-ustaw="zwykle" aria-pressed="true">zwykłe</button>
+  <button type="button" data-stan-ustaw="wycena" aria-pressed="false">transport do wyceny</button>
+  <button type="button" data-stan-ustaw="termin" aria-pressed="false">konto z terminem</button>
 </div>
 
 <div data-stan="ponow" hidden>
@@ -43,9 +43,8 @@
   
   <section class="c5-titlebar c5-titlebar--z-akcja" id="naglowek" data-ce="CE-77" data-ce-wariant="z-akcja" aria-labelledby="naglowek-h">
     <div class="c5-titlebar__l">
-      <a class="c5-titlebar__back" href="b2b-zamow.html" data-stan="zwykle ponow">← Wróć do tabeli</a>
-      <a class="c5-titlebar__back" href="b2b-zamow.html?stan=duze" data-stan="duze" hidden>← Wróć do tabeli</a>
-      <a class="c5-titlebar__back" href="b2b-oferta.html" data-stan="oferta" hidden>← Wróć do oferty</a>
+      <a class="c5-titlebar__back" href="b2b-zamow.html" data-stan="zwykle termin ponow">← Wróć do tabeli</a>
+      <a class="c5-titlebar__back" href="b2b-zamow.html?stan=wycena" data-stan="wycena" hidden>← Wróć do tabeli</a>
       <div class="c5-titlebar__head">
         <h1 class="c5-titlebar__h1" id="naglowek-h">Dostawa i płatność</h1>
       </div>
@@ -85,72 +84,51 @@
           </div>
           <div class="c5-form__fields c5-form__fields--narrow">
             <div class="wf-field">
-              <label class="wf-label" for="ds-termin">Potrzebuję do</label>
-              <input class="wf-input" type="text" id="ds-termin" name="termin" value="20.10.2026">
+              <label class="wf-label" for="ds-termin">Dostarczyć najpóźniej do</label>
+              <input class="wf-input" type="text" id="ds-termin" name="termin" value="15.12.2026" aria-describedby="ds-termin-hint">
+              <p class="wf-hint" id="ds-termin-hint">Dzień, w którym towar musi już być u Ciebie. To informacja dla nas, a nie potwierdzony termin dostawy.</p>
             </div>
           </div>
         </fieldset>
 
         <fieldset class="c5-form__group">
           <legend class="c5-form__legend">Dostawa</legend>
-          <p class="c5-form__text" data-stan="zwykle ponow">Transport ciężarowy – 8 miejsc paletowych · <strong>1&nbsp;200,00&nbsp;zł netto</strong></p>
-          <p class="c5-form__text" data-stan="duze" hidden>Transport ciężarowy; <strong>koszt i termin potwierdzi opiekun</strong></p>
-          <p class="c5-form__text" data-stan="oferta" hidden>Z oferty OF-0127: transport ciężarowy · <strong>2&nbsp;400,00&nbsp;zł netto</strong></p>
-          <p class="c5-src" data-stan="zwykle ponow">Sposób dostawy dobiera kalkulator z wagi i objętości produktów: paczkomat, paczka kurierska, paleta (kurier, 1–2 palety), transport ciężarowy (od 3 palet).</p>
-          <p class="c5-src" data-stan="duze" hidden>Przy transporcie ciężarowym koszt i termin potwierdza opiekun.</p>
-          <p class="c5-src" data-stan="oferta" hidden>Koszt dostawy przyjęty z oferty opiekuna.</p>
+          <p class="c5-form__text" data-stan="zwykle termin ponow">Transport – 8 miejsc paletowych · <strong>1&nbsp;200,00&nbsp;zł netto</strong></p>
+          <p class="c5-form__text" data-stan="wycena" hidden>Transport do wyceny – 60 miejsc paletowych. <strong>Koszt potwierdzi biuro; pro formę wystawimy po wycenie.</strong></p>
+          <p class="c5-src">Sposób dostawy dobieramy z masy i liczby miejsc paletowych: paczkomat, kurier, paleta, transport; przy dużej liczbie palet – transport do wyceny.</p>
         </fieldset>
 
         <fieldset class="c5-form__group">
           <legend class="c5-form__legend">Płatność</legend>
-          <div class="c5-form__checks">
-            <label class="c5-form__check" for="ds-plat-proforma">
-              <input class="wf-radio" type="radio" id="ds-plat-proforma" name="platnosc" value="proforma" checked>
-              <span>Przedpłata na pro formę (domyślnie)</span>
-            </label>
-            <label class="c5-form__check" for="ds-plat-przelew">
-              <input class="wf-radio" type="radio" id="ds-plat-przelew" name="platnosc" value="przelew">
-              <span>Przelew z terminem – dla klientów, którzy go mają</span>
-            </label>
-          </div>
+          <p class="c5-form__text" data-stan="zwykle wycena ponow"><strong>Warunki konta:</strong> Przedpłata na pro formę – termin płatności 14 dni. Pro formę znajdziesz w zamówieniu, opiekun wyśle ją też e-mailem.</p>
+          <p class="c5-form__text" data-stan="termin" hidden><strong>Warunki konta:</strong> Przelew z terminem 30 dni – fakturę wystawimy po wysyłce. Pro formy nie wystawiamy.</p>
         </fieldset>
       </div>
 
       <aside class="c5-form__panel" aria-labelledby="dostawa-suma-h">
         <h3 class="c5-form__ptitle" id="dostawa-suma-h">Podsumowanie</h3>
 
-        <dl class="c5-dl c5-dl--rows" data-stan="zwykle ponow">
-          <div class="c5-dl__row"><dt>3 pozycje netto</dt><dd>12&nbsp;945,72&nbsp;zł</dd></div>
+        <dl class="c5-dl c5-dl--rows" data-stan="zwykle termin ponow">
+          <div class="c5-dl__row"><dt>3 pozycje netto</dt><dd>12&nbsp;890,00&nbsp;zł</dd></div>
           <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>1&nbsp;200,00&nbsp;zł</dd></div>
-          <div class="c5-dl__row"><dt>Razem netto</dt><dd>14&nbsp;145,72&nbsp;zł</dd></div>
-          <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>1&nbsp;035,66&nbsp;zł</dd></div>
+          <div class="c5-dl__row"><dt>Razem netto</dt><dd>14&nbsp;090,00&nbsp;zł</dd></div>
+          <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>1&nbsp;031,20&nbsp;zł</dd></div>
           <div class="c5-dl__row"><dt>VAT 23% – dostawa</dt><dd>276,00&nbsp;zł</dd></div>
-          <div class="c5-dl__row"><dt>VAT razem</dt><dd>1&nbsp;311,66&nbsp;zł</dd></div>
-          <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto</dt><dd>15&nbsp;457,38&nbsp;zł</dd></div>
+          <div class="c5-dl__row"><dt>VAT razem</dt><dd>1&nbsp;307,20&nbsp;zł</dd></div>
+          <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto</dt><dd>15&nbsp;397,20&nbsp;zł</dd></div>
         </dl>
-        <dl class="c5-dl c5-dl--rows" data-stan="duze" hidden>
-          <div class="c5-dl__row"><dt>4 pozycje netto</dt><dd>53&nbsp;879,64&nbsp;zł</dd></div>
-          <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>potwierdzi opiekun</dd></div>
-          <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>4&nbsp;310,37&nbsp;zł</dd></div>
-          <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto bez dostawy</dt><dd>58&nbsp;190,01&nbsp;zł</dd></div>
-        </dl>
-        <dl class="c5-dl c5-dl--rows" data-stan="oferta" hidden>
-          <div class="c5-dl__row"><dt>4 pozycje netto</dt><dd>53&nbsp;879,64&nbsp;zł</dd></div>
-          <div class="c5-dl__row"><dt>Dodatkowy rabat na całe zamówienie 5%</dt><dd>−2&nbsp;693,98&nbsp;zł</dd></div>
-          <div class="c5-dl__row"><dt>Po rabacie netto</dt><dd>51&nbsp;185,66&nbsp;zł</dd></div>
-          <div class="c5-dl__row"><dt>Dostawa netto – z oferty</dt><dd>2&nbsp;400,00&nbsp;zł</dd></div>
-          <div class="c5-dl__row"><dt>Razem netto</dt><dd>53&nbsp;585,66&nbsp;zł</dd></div>
-          <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>4&nbsp;094,85&nbsp;zł</dd></div>
-          <div class="c5-dl__row"><dt>VAT 23% – dostawa</dt><dd>552,00&nbsp;zł</dd></div>
-          <div class="c5-dl__row"><dt>VAT razem</dt><dd>4&nbsp;646,85&nbsp;zł</dd></div>
-          <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto</dt><dd>58&nbsp;232,51&nbsp;zł</dd></div>
+        <dl class="c5-dl c5-dl--rows" data-stan="wycena" hidden>
+          <div class="c5-dl__row"><dt>2 pozycje netto</dt><dd>29&nbsp;800,00&nbsp;zł</dd></div>
+          <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>do wyceny</dd></div>
+          <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>2&nbsp;384,00&nbsp;zł</dd></div>
+          <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto bez dostawy</dt><dd>32&nbsp;184,00&nbsp;zł</dd></div>
         </dl>
 
         <p class="c5-src">Kwoty, stawki VAT i terminy są przykładowe.</p>
 
         <a class="c5-btn c5-btn--dark" href="potwierdzenie-b2b.html" data-stan="zwykle ponow">Zamawiam</a>
-        <a class="c5-btn c5-btn--dark" href="potwierdzenie-b2b.html?stan=duze" data-stan="duze" hidden>Zamawiam</a>
-        <a class="c5-btn c5-btn--dark" href="potwierdzenie-b2b.html?stan=oferta" data-stan="oferta" hidden>Zamawiam</a>
+        <a class="c5-btn c5-btn--dark" href="potwierdzenie-b2b.html?nr=2000000134" data-stan="wycena" hidden>Zamawiam</a>
+        <a class="c5-btn c5-btn--dark" href="potwierdzenie-b2b.html?stan=termin" data-stan="termin" hidden>Zamawiam</a>
       </aside>
 
     </form>

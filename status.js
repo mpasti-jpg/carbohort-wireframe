@@ -3,7 +3,7 @@
 window.CW_STATUS = {
   "meta": {
     "wersja": "0.2.0",
-    "zaktualizowano": "2026-11-28",
+    "zaktualizowano": "2026-11-30",
     "projektAC": 837,
     "bazaAC": "https://pm.bizwebstudio.pl/projects/837/tasks/",
     "live": "https://mpasti-jpg.github.io/carbohort-wireframe/v7/",
@@ -214,7 +214,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31223,
-      "data": "22.11"
+      "data": "30.11"
     },
     "carbomat-mata.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -573,7 +573,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31512,
-      "data": "12.11"
+      "data": "30.11"
     },
     "pdp-kwasny.html": {
       "sekcja": "9. Sklep",
@@ -587,7 +587,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31865,
-      "data": "12.11"
+      "data": "30.11"
     },
     "koszyk.html": {
       "sekcja": "9. Sklep",
@@ -643,7 +643,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "07.11"
+      "data": "30.11"
     },
     "rejestracja.html": {
       "sekcja": "10. Platforma B2B",
@@ -657,7 +657,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "05.10"
+      "data": "30.11"
     },
     "platforma-b2b.html": {
       "sekcja": "10. Platforma B2B",
@@ -671,7 +671,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31514,
-      "data": "18.10"
+      "data": "30.11"
     },
     "b2b-zamow.html": {
       "sekcja": "10. Platforma B2B",
@@ -685,7 +685,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "18.10"
+      "data": "30.11"
     },
     "b2b-dostawa.html": {
       "sekcja": "10. Platforma B2B",
@@ -699,7 +699,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "05.10"
+      "data": "30.11"
     },
     "potwierdzenie-b2b.html": {
       "sekcja": "10. Platforma B2B",
@@ -713,7 +713,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "18.10"
+      "data": "30.11"
     },
     "b2b-zamowienia.html": {
       "sekcja": "10. Platforma B2B",
@@ -727,7 +727,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "04.10"
+      "data": "30.11"
     },
     "b2b-uzgodnienie.html": {
       "sekcja": "10. Platforma B2B",
@@ -741,6 +741,8 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
+      "wTabeli": false,
+      "archiwum": "archiwum-wersji/b2b-stanowisko-handlowca-i-uzgodnienie-v7-2026-11-30.zip",
       "data": "18.10"
     },
     "b2b-oferta.html": {
@@ -755,6 +757,8 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
+      "wTabeli": false,
+      "archiwum": "archiwum-wersji/b2b-stanowisko-handlowca-i-uzgodnienie-v7-2026-11-30.zip",
       "data": "18.10"
     },
     "b2b-dokumenty.html": {
@@ -769,7 +773,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "04.10"
+      "data": "30.11"
     },
     "b2b-opiekun.html": {
       "sekcja": "10. Platforma B2B",
@@ -783,7 +787,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "05.10"
+      "data": "30.11"
     },
     "admin.html": {
       "sekcja": "10. Platforma B2B",
@@ -797,6 +801,8 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
+      "wTabeli": false,
+      "archiwum": "archiwum-wersji/b2b-stanowisko-handlowca-i-uzgodnienie-v7-2026-11-30.zip",
       "data": "04.10"
     },
     "handlowiec-zamowienie.html": {
@@ -811,6 +817,8 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
+      "wTabeli": false,
+      "archiwum": "archiwum-wersji/b2b-stanowisko-handlowca-i-uzgodnienie-v7-2026-11-30.zip",
       "data": "18.10"
     },
     "handlowiec-klient.html": {
@@ -825,6 +833,8 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
+      "wTabeli": false,
+      "archiwum": "archiwum-wersji/b2b-stanowisko-handlowca-i-uzgodnienie-v7-2026-11-30.zip",
       "data": "18.10"
     },
     "handlowiec-uzgodnienie.html": {
@@ -839,6 +849,8 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
+      "wTabeli": false,
+      "archiwum": "archiwum-wersji/b2b-stanowisko-handlowca-i-uzgodnienie-v7-2026-11-30.zip",
       "data": "18.10"
     },
     "zalecenia.html": {

@@ -313,16 +313,24 @@
     }
     var tops = cols.map(function () { return gap; });
     var lastY = window.pageYOffset || 0;
+    /* the scrolled header's buttons (CE-01, 30.11.2026): while they are in, the
+       columns stop under them – their bottom + 12 px (offsetTop / offsetHeight
+       leave out the slide-in transform) */
+    function headTop() {
+      var btns = document.querySelector(".cw-minibar__right"), bar = btns && btns.offsetParent;
+      if (!bar || !document.documentElement.classList.contains("cw-minibar-on")) return gap;
+      return Math.max(gap, bar.offsetTop + btns.offsetTop + btns.offsetHeight + 12);
+    }
 
     function update(dy) {
       if (!MQ.matches) {
         cols.forEach(function (c) { c.style.top = ""; });
         return;
       }
-      var vh = window.innerHeight;
+      var vh = window.innerHeight, top = headTop();
       cols.forEach(function (c, i) {
-        var lo = Math.min(gap, vh - c.offsetHeight - gap);
-        tops[i] = Math.max(lo, Math.min(gap, tops[i] - dy));
+        var lo = Math.min(top, vh - c.offsetHeight - gap);
+        tops[i] = Math.max(lo, Math.min(top, tops[i] - dy));
         c.style.top = tops[i] + "px";
       });
     }
@@ -337,6 +345,12 @@
     }, { passive: true });
     window.addEventListener("resize", function () { update(0); });
     window.addEventListener("load", function () { update(0); });
+    /* the buttons come in after the scroll that brought them (an observer in
+       chrome.js) – the columns follow at once, not on the next scroll */
+    if (window.MutationObserver) {
+      new MutationObserver(function () { update(0); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    }
     if (MQ.addEventListener) MQ.addEventListener("change", function () { update(0); });
     if (window.ResizeObserver) {
       var ro = new ResizeObserver(function () { update(0); });

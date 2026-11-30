@@ -1,12 +1,12 @@
 window.CE_DANE = {
  "meta": {
-  "wygenerowano": "23.11.2026",
+  "wygenerowano": "30.11.2026",
   "wersja": "0.1.0",
   "projekt": "CarboHort",
   "aktywnych": 81,
   "wycofanych": 24,
-  "wystapien": 299,
-  "stron": 34,
+  "wystapien": 279,
+  "stron": 28,
   "bazaStron": "v7/"
  },
  "projekt": {
@@ -401,7 +401,7 @@ window.CE_DANE = {
     }
    ],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (48)",
+   "wspolny": "strony ładujące chrome.js (42)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-naglowek"
@@ -507,7 +507,7 @@ window.CE_DANE = {
     }
    ],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (48)",
+   "wspolny": "strony ładujące chrome.js (42)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "mega-produkty"
@@ -565,7 +565,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (48)",
+   "wspolny": "strony ładujące chrome.js (42)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "mobilenav"
@@ -637,7 +637,7 @@ window.CE_DANE = {
     }
    ],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (48)",
+   "wspolny": "strony ładujące chrome.js (42)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-stopka"
@@ -695,7 +695,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (48)",
+   "wspolny": "strony ładujące chrome.js (42)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-dok"
@@ -753,7 +753,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (48)",
+   "wspolny": "strony ładujące chrome.js (42)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-status"
@@ -2029,7 +2029,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-16.webp",
     "pelny": "ce-indeks/img/p/CE-16.webp",
     "w": 1280,
-    "h": 800
+    "h": 799
    },
    "warianty": [
     {
@@ -2103,7 +2103,7 @@ window.CE_DANE = {
      "plik": "carbomat.html",
      "strona": "CARBOMAT ECO",
      "id": "uprawy-profesjonalne",
-     "naglowek": "Prowadzisz uprawę profesjonalną?",
+     "naglowek": "Prowadzisz profesjonalną uprawę?",
      "wariant": "pozny-wzrost"
     },
     {
@@ -2264,7 +2264,7 @@ window.CE_DANE = {
      "plik": "carbomat.html",
      "strona": "CARBOMAT ECO",
      "id": "faq",
-     "naglowek": "Najczęstsze pytania o Carbomat Eco",
+     "naglowek": "Najczęściej zadawane pytania o CARBOMAT ECO",
      "wariant": null
     },
     {
@@ -3070,27 +3070,6 @@ window.CE_DANE = {
      "wariant": null
     },
     {
-     "plik": "admin.html",
-     "strona": "Handlowiec – Zamówienia klientów PRO",
-     "id": "lista",
-     "naglowek": "Lista zamówień i próśb o uzgodnienie",
-     "wariant": "z-akcja"
-    },
-    {
-     "plik": "b2b-oferta.html",
-     "strona": "Panel – Oferta od opiekuna",
-     "id": "pozycje",
-     "naglowek": "Pozycje",
-     "wariant": "danych"
-    },
-    {
-     "plik": "b2b-uzgodnienie.html",
-     "strona": "Panel – Uzgodnienie z opiekunem",
-     "id": "pozycje",
-     "naglowek": "Pozycje zamówienia",
-     "wariant": "danych"
-    },
-    {
      "plik": "b2b-zamowienia.html",
      "strona": "Panel – Zamówienia",
      "id": "lista",
@@ -3140,27 +3119,6 @@ window.CE_DANE = {
      "wariant": "danych"
     },
     {
-     "plik": "handlowiec-klient.html",
-     "strona": "Handlowiec – Karta klienta",
-     "id": "zamowienia",
-     "naglowek": "Ostatnie zamówienia",
-     "wariant": "danych"
-    },
-    {
-     "plik": "handlowiec-klient.html",
-     "strona": "Handlowiec – Karta klienta",
-     "id": "ceny-specjalne",
-     "naglowek": "Ceny specjalne",
-     "wariant": "z-akcja"
-    },
-    {
-     "plik": "handlowiec-uzgodnienie.html",
-     "strona": "Handlowiec – Odpowiedź na prośbę",
-     "id": "pozycje",
-     "naglowek": "Pozycje klienta",
-     "wariant": "danych"
-    },
-    {
      "plik": "kukurydza.html",
      "strona": "Kukurydza",
      "id": "u-mieszaniny-tabela",
@@ -3172,6 +3130,13 @@ window.CE_DANE = {
      "strona": "Panel – Zamówienie",
      "id": "pozycje",
      "naglowek": "Pozycje zamówienia",
+     "wariant": "danych"
+    },
+    {
+     "plik": "potwierdzenie-b2b.html",
+     "strona": "Panel – Zamówienie",
+     "id": "wersje",
+     "naglowek": "Historia zmian",
      "wariant": "danych"
     }
    ],
@@ -3816,7 +3781,7 @@ window.CE_DANE = {
     },
     {
      "slug": "z-rozpiska",
-     "opis": "nazwa i akapit | rozpiska dl (dziś jedyny wariant z wystąpieniami: strony platformy B2B – oferta, opiekun, uzgodnienie, potwierdzenie; wcześniej Carbohumic)",
+     "opis": "nazwa i akapit | rozpiska dl (dziś jedyny wariant z wystąpieniami: strony platformy B2B – opiekun i potwierdzenie; do 30.11.2026 także oferta i uzgodnienie, dziś w archiwum; wcześniej Carbohumic)",
      "skrot": "Nazwa i akapit po lewej, rozpiska parametrów po prawej",
      "zrzut": null
     },
@@ -3835,17 +3800,10 @@ window.CE_DANE = {
    ],
    "wystapienia": [
     {
-     "plik": "b2b-oferta.html",
-     "strona": "Panel – Oferta od opiekuna",
-     "id": "rozmowa",
-     "naglowek": "Historia rozmowy",
-     "wariant": "z-rozpiska"
-    },
-    {
-     "plik": "b2b-oferta.html",
-     "strona": "Panel – Oferta od opiekuna",
-     "id": "podsumowanie",
-     "naglowek": "Podsumowanie oferty Podsumowanie uzgodnienia",
+     "plik": "potwierdzenie-b2b.html",
+     "strona": "Panel – Zamówienie",
+     "id": "szczegoly",
+     "naglowek": "Szczegóły zamówienia",
      "wariant": "z-rozpiska"
     },
     {
@@ -3854,26 +3812,12 @@ window.CE_DANE = {
      "id": "wizytowka",
      "naglowek": "Wizytówka opiekuna",
      "wariant": "z-rozpiska"
-    },
-    {
-     "plik": "handlowiec-uzgodnienie.html",
-     "strona": "Handlowiec – Odpowiedź na prośbę",
-     "id": "rozmowa",
-     "naglowek": "Wiadomość klienta",
-     "wariant": "z-rozpiska"
-    },
-    {
-     "plik": "potwierdzenie-b2b.html",
-     "strona": "Panel – Zamówienie",
-     "id": "szczegoly",
-     "naglowek": "Szczegóły zamówienia",
-     "wariant": "z-rozpiska"
     }
    ],
    "wspolny": null,
    "baza": {
-    "plik": "v7/b2b-oferta.html",
-    "kotwica": "rozmowa"
+    "plik": "v7/potwierdzenie-b2b.html",
+    "kotwica": "szczegoly"
    },
    "opis": "Obramowany boks (1 px) z tytułem i akapitem; wnętrze w jednej lub dwóch kolumnach, opcjonalnie rozpiska dl, lista opakowań, przypis i przyciski.",
    "mechanika": "Statyczne; poniżej 900 px jedna kolumna. W module c5-box proporcje dwóch kolumn ustawia pokrętło --c5-box-cols wpisane w style na korzeniu wystąpienia (domyślnie dwie równe kolumny).",
@@ -4120,13 +4064,6 @@ window.CE_DANE = {
      "wariant": null
     },
     {
-     "plik": "b2b-oferta.html",
-     "strona": "Panel – Oferta od opiekuna",
-     "id": "rezygnacja",
-     "naglowek": "Rezygnacja z oferty",
-     "wariant": null
-    },
-    {
      "plik": "borowka.html",
      "strona": "Borówka",
      "id": "b-stoper-wazne",
@@ -4165,14 +4102,14 @@ window.CE_DANE = {
      "plik": "platforma-b2b.html",
      "strona": "Panel – Pulpit",
      "id": "cena-specjalna",
-     "naglowek": "Cena specjalna dla Ciebie",
+     "naglowek": "Ceny specjalne dla Ciebie",
      "wariant": "z-przyciskiem"
     },
     {
      "plik": "potwierdzenie-b2b.html",
      "strona": "Panel – Zamówienie",
      "id": "przyjete",
-     "naglowek": "Potwierdzenie przyjęcia zamówienia",
+     "naglowek": "Informacja o zamówieniu",
      "wariant": null
     }
    ],
@@ -4591,7 +4528,7 @@ window.CE_DANE = {
      "plik": "home.html",
      "strona": "Strona główna",
      "id": "prochnica-plus",
-     "naglowek": "Wspólnie z polskimi producentami odbudowujemy polskie gleby",
+     "naglowek": "Wspólnie z producentami odbudowujemy polskie gleby",
      "wariant": null
     },
     {
@@ -4794,22 +4731,36 @@ window.CE_DANE = {
     {
      "plik": "carbomat.html",
      "strona": "CARBOMAT ECO",
+     "id": "czym-jest-wiecej-1",
+     "naglowek": "Węgiel, który nie musi być paliwem",
+     "wariant": null
+    },
+    {
+     "plik": "carbomat.html",
+     "strona": "CARBOMAT ECO",
      "id": "czym-jest-wiecej-2",
-     "naglowek": "Najbardziej zasobna substancja organiczna w kwasy humusowe i fulwowe",
+     "naglowek": "Jedno z najbogatszych naturalnych źródeł substancji humusowych",
      "wariant": null
     },
     {
      "plik": "carbomat.html",
      "strona": "CARBOMAT ECO",
      "id": "czym-jest-wiecej-3",
-     "naglowek": "Lignit to najbardziej dojrzała i stabilna forma materii organicznej",
+     "naglowek": "Lignit – materia organiczna o wyjątkowej trwałości",
+     "wariant": null
+    },
+    {
+     "plik": "carbomat.html",
+     "strona": "CARBOMAT ECO",
+     "id": "czym-jest-wiecej-4",
+     "naglowek": "Nie każdy lignit nadaje się do zastosowań glebowych",
      "wariant": null
     },
     {
      "plik": "carbomat.html",
      "strona": "CARBOMAT ECO",
      "id": "czym-jest-wiecej-5",
-     "naglowek": "Każda gruzełka Carbomatu Eco to ogromny mikrokosmos",
+     "naglowek": "Każda gruzełka CARBOMATU ECO to mały mikrokosmos",
      "wariant": null
     },
     {
@@ -5616,34 +5567,6 @@ window.CE_DANE = {
      "wariant": null
     },
     {
-     "plik": "b2b-uzgodnienie.html",
-     "strona": "Panel – Uzgodnienie z opiekunem",
-     "id": "wiadomosc",
-     "naglowek": "Wiadomość do opiekuna i wysyłka",
-     "wariant": "z-podsumowaniem"
-    },
-    {
-     "plik": "handlowiec-klient.html",
-     "strona": "Handlowiec – Karta klienta",
-     "id": "konto",
-     "naglowek": "Konto klienta",
-     "wariant": null
-    },
-    {
-     "plik": "handlowiec-uzgodnienie.html",
-     "strona": "Handlowiec – Odpowiedź na prośbę",
-     "id": "odpowiedz",
-     "naglowek": "Odpowiedź dla klienta",
-     "wariant": "z-podsumowaniem"
-    },
-    {
-     "plik": "handlowiec-zamowienie.html",
-     "strona": "Handlowiec – Zamówienie z telefonu",
-     "id": "warunki",
-     "naglowek": "Warunki zamówienia",
-     "wariant": "z-podsumowaniem"
-    },
-    {
      "plik": "logowanie.html",
      "strona": "Logowanie",
      "id": "logowanie",
@@ -5803,20 +5726,6 @@ window.CE_DANE = {
      "id": "lista",
      "naglowek": "Lista dokumentów",
      "wariant": "dokumenty"
-    },
-    {
-     "plik": "b2b-oferta.html",
-     "strona": "Panel – Oferta od opiekuna",
-     "id": "oferty",
-     "naglowek": "Wszystkie oferty",
-     "wariant": null
-    },
-    {
-     "plik": "b2b-opiekun.html",
-     "strona": "Panel – Opiekun",
-     "id": "sprawy",
-     "naglowek": "Twoje sprawy",
-     "wariant": null
     },
     {
      "plik": "centrum-wiedzy-kategoria.html",
@@ -6193,7 +6102,7 @@ window.CE_DANE = {
      "plik": "home.html",
      "strona": "Strona główna",
      "id": "wiedza",
-     "naglowek": "Wiedza o glebie, bez uproszczeń",
+     "naglowek": "Praktyczna wiedza dla tych, którzy oczekują więcej",
      "wariant": "miniatury"
     }
    ],
@@ -7194,7 +7103,7 @@ window.CE_DANE = {
    "warianty": [
     {
      "slug": "sama-os",
-     "opis": "sama oś bez horyzontu (klasa c5-st--sama-os; potwierdzenie-b2b.html#stan): pięć węzłów, linia wypełniona na stałe do bieżącego kroku, pod węzłem nazwa i data; bez sterowania przewijaniem",
+     "opis": "sama oś bez horyzontu (klasa c5-st--sama-os; potwierdzenie-b2b.html#stan): cztery węzły (od 30.11.2026; liczbę zmienia pokrętło --c5-st-n), linia wypełniona na stałe do bieżącego kroku, pod węzłem nazwa i data; bez sterowania przewijaniem",
      "skrot": "Sama oś z wypełnieniem do bieżącego kroku, bez horyzontu.",
      "zrzut": {
       "mini": "ce-indeks/img/m/CE-73--wariant-sama-os.webp",
@@ -7446,13 +7355,6 @@ window.CE_DANE = {
      "wariant": null
     },
     {
-     "plik": "admin.html",
-     "strona": "Handlowiec – Zamówienia klientów PRO",
-     "id": "naglowek",
-     "naglowek": "Zamówienia klientów PRO",
-     "wariant": "z-akcja"
-    },
-    {
      "plik": "b2b-dokumenty.html",
      "strona": "Panel – Dokumenty",
      "id": "naglowek",
@@ -7467,24 +7369,10 @@ window.CE_DANE = {
      "wariant": "z-akcja"
     },
     {
-     "plik": "b2b-oferta.html",
-     "strona": "Panel – Oferta od opiekuna",
-     "id": "naglowek",
-     "naglowek": "Oferta OF-0127 (przykład) Uzgodnienie UZG-0031 (przykład)",
-     "wariant": "z-akcja"
-    },
-    {
      "plik": "b2b-opiekun.html",
      "strona": "Panel – Opiekun",
      "id": "naglowek",
      "naglowek": "Twój opiekun",
-     "wariant": "z-akcja"
-    },
-    {
-     "plik": "b2b-uzgodnienie.html",
-     "strona": "Panel – Uzgodnienie z opiekunem",
-     "id": "naglowek",
-     "naglowek": "Uzgodnij zamówienie z opiekunem",
      "wariant": "z-akcja"
     },
     {
@@ -7499,27 +7387,6 @@ window.CE_DANE = {
      "strona": "Panel – Zamówienia",
      "id": "naglowek",
      "naglowek": "Zamówienia",
-     "wariant": "z-akcja"
-    },
-    {
-     "plik": "handlowiec-klient.html",
-     "strona": "Handlowiec – Karta klienta",
-     "id": "naglowek",
-     "naglowek": "Gospodarstwo Sadownicze Zielony Jar (przykład)",
-     "wariant": "z-akcja"
-    },
-    {
-     "plik": "handlowiec-uzgodnienie.html",
-     "strona": "Handlowiec – Odpowiedź na prośbę",
-     "id": "naglowek",
-     "naglowek": "Prośba UZG-0031",
-     "wariant": "z-akcja"
-    },
-    {
-     "plik": "handlowiec-zamowienie.html",
-     "strona": "Handlowiec – Zamówienie z telefonu",
-     "id": "naglowek",
-     "naglowek": "Nowe zamówienie z telefonu",
      "wariant": "z-akcja"
     },
     {
@@ -7540,7 +7407,7 @@ window.CE_DANE = {
      "plik": "potwierdzenie-b2b.html",
      "strona": "Panel – Zamówienie",
      "id": "naglowek",
-     "naglowek": "Zamówienie B2B-0412 B2B-0388 B2B-0351 B2B-0413 (przykład)",
+     "naglowek": "Zamówienie 2000000131 2000000127 2000000122 2000000118 2000000109 2000000134 (przykład)",
      "wariant": "z-akcja"
     },
     {
@@ -7872,7 +7739,7 @@ window.CE_DANE = {
      "plik": "home.html",
      "strona": "Strona główna",
      "id": "asystent",
-     "naglowek": "Masz problem z glebą?",
+     "naglowek": "Nie wiesz, od czego zacząć?",
      "wariant": null
     }
    ],
@@ -8435,21 +8302,9 @@ window.CE_DANE = {
     "w": 1280,
     "h": 108
    },
-   "warianty": [
-    {
-     "slug": "handlowiec",
-     "opis": "stanowisko pracownika (klasa c5-panelbar--handlowiec): etykieta „Stanowisko handlowca”, nazwisko pracownika, „Wyloguj” i jedna zakładka „Zamówienia klientów” (admin.html i strony handlowiec-*)",
-     "skrot": "Etykieta „Stanowisko handlowca”, nazwisko pracownika i jedna zakładka.",
-     "zrzut": {
-      "mini": "ce-indeks/img/m/CE-91--wariant-handlowiec.webp",
-      "pelny": "ce-indeks/img/p/CE-91--wariant-handlowiec.webp",
-      "w": 1280,
-      "h": 108
-     }
-    }
-   ],
+   "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (48)",
+   "wspolny": "strony ładujące chrome.js (42)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "panel-naglowek"
@@ -8472,7 +8327,7 @@ window.CE_DANE = {
   {
    "kod": "CE-92",
    "nazwa": "Tabela zamówieniowa",
-   "skrot": "Lista produktów i koszyk w jednej tabeli: dwie ceny, krokomierz, wartość i przyklejony pasek sumy z przyciskiem.",
+   "skrot": "Lista produktów z miniaturami, wyszukiwarką i filtrami obok stałego panelu „Twoje zamówienie” z sumą i przyciskiem.",
    "status": "aktywny",
    "projekt": null,
    "tagi": {
@@ -8507,35 +8362,16 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-92.webp",
     "pelny": "ce-indeks/img/p/CE-92.webp",
     "w": 1280,
-    "h": 624
+    "h": 800
    },
-   "warianty": [
-    {
-     "slug": "handlowiec",
-     "opis": "zamówienie wpisywane przez pracownika (klasa c5-order--handlowiec; handlowiec-zamowienie.html): pole wyboru klienta w pasku narzędzi, kolumna „Cena klienta”, bez karty PDF, bez bloku dużego zamówienia i bez przyklejonego paska – sumę niesie panel formularza obok (CE-50 z-podsumowaniem), wypełniany ze zdarzenia c5-order:zmiana",
-     "skrot": "Z polem wyboru klienta i kolumną „Cena klienta”, bez paska sumy.",
-     "zrzut": {
-      "mini": "ce-indeks/img/m/CE-92--wariant-handlowiec.webp",
-      "pelny": "ce-indeks/img/p/CE-92--wariant-handlowiec.webp",
-      "w": 1280,
-      "h": 648
-     }
-    }
-   ],
+   "warianty": [],
    "wystapienia": [
     {
      "plik": "b2b-zamow.html",
      "strona": "Panel – Zamów",
      "id": "tabela",
-     "naglowek": "Tabela zamówieniowa",
+     "naglowek": "Produkty do zamówienia",
      "wariant": null
-    },
-    {
-     "plik": "handlowiec-zamowienie.html",
-     "strona": "Handlowiec – Zamówienie z telefonu",
-     "id": "pozycje",
-     "naglowek": "Pozycje zamówienia",
-     "wariant": "handlowiec"
     }
    ],
    "wspolny": null,
@@ -8543,16 +8379,17 @@ window.CE_DANE = {
     "plik": "v7/b2b-zamow.html",
     "kotwica": "tabela"
    },
-   "opis": "Tabela w szerokim kontenerze: produkt z odnośnikiem „Karta produktu (PDF)”, opakowanie, cena w sklepie netto, cena klienta z rabatem zapisanym słownie albo ze znacznikiem ceny specjalnej, krokomierz ilości i wartość netto. Nad tabelą pasek narzędzi – przełącznik „Moje produkty / Wszystkie” i wyszukiwarka – oraz zdanie o cenach; pod tabelą blok dużego zamówienia i pasek sumy przyklejony do dołu okna: liczba pozycji, wartość netto, małym drukiem brutto i przycisk następnego kroku. Blok dużego zamówienia stoi bezpośrednio nad paskiem sumy i przykleja się razem z nim – oba tworzą jeden dok w ramce (c5-order__dock).",
-   "mechanika": "Wiersze i ceny stoją w HTML (data-cena-gr w groszach); moduł czyta wyłącznie DOM. Krokomierz 0–999 przelicza wartość wiersza i pasek sumy, a zmianę ogłasza osobny region aria-live i zdarzenie c5-order:zmiana (pozycje, nettoGr, bruttoGr, duze). Przełącznik zawęża listę do produktów klienta, wyszukiwarka filtruje po nazwie. Od progu z data-prog-gr pojawia się blok dużego zamówienia z przyciskiem uzgodnienia – w przyklejonym doku, nad paskiem sumy, więc jest widoczny od razu i nie przesuwa tabeli; wysokość całego doku niesie zmienna --c5-order-bar-h (scroll-padding strony), a kontrolka z fokusem nie chowa się pod dokiem; przy pustym zamówieniu przycisk następnego kroku ma aria-disabled. Poniżej 900 px wiersz składa się w kartę z etykietami kolumn (role tabeli zostają); poniżej 600 px pasek sumy ma dwa wiersze. Bez JS tabela stoi z ilościami wpisanymi w HTML.",
+   "opis": "Dwie kolumny w szerokim kontenerze. Po lewej lista produktów: nad nią przełącznik „Wszystkie / Wcześniej zamawiane”, dwa filtry (grupa produktów, producent) z licznikiem „Na liście: N z M” i „Wyczyść filtry”, zdanie o cenach i tuż nad listą wyszukiwarka; w tabeli grupy produktów jako wiersze nagłówkowe, opakowania jednego produktu pod sobą od największego, a w wierszu miniatura zdjęcia (po najechaniu powiększenie w pływającym okienku), nazwa z linią dostępności (dostępny / na zamówienie z czasem wysyłki / chwilowo niedostępny) i „Karta produktu (PDF)”, opakowanie, cena klienta netto z ceną w sklepie małym drukiem pod spodem i opcjonalnym znacznikiem ceny specjalnej, krokomierz i wartość netto. Po prawej panel „Twoje zamówienie” (c5-order__dock): suma (liczba pozycji, netto, małym drukiem brutto), przycisk następnego kroku i lista wszystkich dodanych pozycji – z ilością, wartością i usuwaniem – niezależnie od tego, co pokazują filtry; pod listą zdanie o dostawie.",
+   "mechanika": "Wiersze i ceny stoją w HTML (data-cena-gr w groszach); moduł czyta wyłącznie DOM. Krokomierz 0–999 przelicza wartość wiersza i sumę, a zmianę ogłasza osobny region aria-live i zdarzenie c5-order:zmiana (pozycje, nettoGr, bruttoGr). Wiersz niedostępny (pole ilości z aria-disabled albo data-dostepnosc=\"niedostepny\") zostaje przy ilości 0 i nie liczy się do sumy. Przełącznik zawęża listę do produktów wcześniej zamawianych (wiersz z ilością zostaje), wyszukiwarka szuka po nazwie i opakowaniu, a każdy select z data-filtr=\"x\" porównuje swoją wartość z data-x wiersza; wiersz grupy chowa się, gdy nie ma pod nim widocznego produktu. Panel zamówienia buduje jedną linię na wiersz z ilością, w kolejności dodawania; krokomierz linii zmienia ilość w wierszu, krzyżyk ją zeruje, nazwa przewija do wiersza (zdejmując filtry, które go ukrywają) i ustawia fokus w polu ilości. Od 1200 px panel stoi obok listy i trzyma się górnej krawędzi okna (suma i przycisk nad listą pozycji); poniżej jest dokiem przyklejonym do dołu okna z przyciskiem „Pokaż listę / Zwiń listę”, a jego wysokość niesie zmienna --c5-order-bar-h (scroll-padding), żeby kontrolka z fokusem nie chowała się pod nim. Miniatura (c5-order__thumb z data-zoom) pokazuje powiększenie po najechaniu myszą, a na ekranie dotykowym po stuknięciu. Przy pustym zamówieniu przycisk następnego kroku ma aria-disabled. Poniżej 900 px wiersz składa się w kartę z etykietami kolumn (role tabeli zostają). Bez JS tabela i panel stoją z ilościami wpisanymi w HTML, lista panelu jest rozwinięta.",
    "czesci": [
-    "pasek narzędzi: przełącznik zakresu, wyszukiwarka",
+    "pasek narzędzi: przełącznik zakresu i filtry; wyszukiwarka tuż nad listą",
+    "filtry: grupa produktów, producent; licznik „Na liście” i „Wyczyść filtry”",
     "zdanie o cenach",
-    "wiersz: produkt z kartą PDF, opakowanie, dwie ceny, rabat albo znacznik ceny specjalnej, krokomierz, wartość",
-    "zdanie o progu dużego zamówienia w biegu strony",
-    "blok dużego zamówienia",
-    "przyklejony pasek sumy z przyciskiem",
-    "przyklejony dok: blok dużego zamówienia nad paskiem sumy, przyklejane razem"
+    "wiersz grupy produktów (c5-order__group)",
+    "wiersz: miniatura z powiększeniem (c5-order__thumb, c5-order__zoom), produkt z kartą PDF, opakowanie, cena klienta z ceną w sklepie pod spodem, znacznik ceny specjalnej (opcjonalnie), krokomierz, wartość",
+    "linia dostępności pod nazwą produktu (c5-order__avail; modyfikatory --zamowienie i --brak)",
+    "wiersz produktu niedostępnego: wyłączony krokomierz",
+    "panel „Twoje zamówienie” (c5-order__dock): suma, przycisk następnego kroku, lista pozycji z krokomierzem, wartością i usuwaniem, zdanie o dostawie; poniżej 1200 px dok na dole z przyciskiem „Pokaż listę”"
    ],
    "kod_zrodlowy": {
     "css": "ce/CE-92-tabela-zamowieniowa.css (c5-order) + sklep-wspolne.css (cws-qty)",
@@ -8773,7 +8610,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (48)",
+   "wspolny": "strony ładujące chrome.js (42)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-promocja"
@@ -9252,7 +9089,7 @@ window.CE_DANE = {
      "plik": "home.html",
      "strona": "Strona główna",
      "id": "rozwiazanie",
-     "naglowek": "Od diagnozy do próchnicy na lata",
+     "naglowek": "W kierunku żyznej gleby",
      "wariant": null
     }
    ],

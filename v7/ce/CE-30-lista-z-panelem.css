@@ -257,8 +257,11 @@
   /* the script holds the list at the height of its tallest open row (min-height), so the
      rows flow from the top of a box that never grows upward (03.11.2026) */
   .c5-acc30--kadr[data-kadr] .c5-acc30__list{grid-column:1;grid-row:1;align-self:end;margin-bottom:60px;}
-  .c5-acc30--kadr[data-kadr] .c5-acc30__kadr{display:block;grid-column:2;grid-row:1;align-self:start;position:sticky;top:20px;
-    height:calc(100svh - 40px);min-height:520px;overflow:hidden;border-radius:var(--ch-radius-control-l);background:var(--ch-color-grey-200);}
+  /* top: + the room of the scrolled header's buttons (CE-01, 30.11.2026); the frame is
+     that much lower and the bottom margin takes the difference, so the section keeps
+     its height when the buttons come in (no jump of the page below) */
+  .c5-acc30--kadr[data-kadr] .c5-acc30__kadr{display:block;grid-column:2;grid-row:1;align-self:start;position:sticky;top:max(20px, var(--cw-minibar-safe, 0px));
+    height:calc(100svh - 20px - max(20px, var(--cw-minibar-safe, 0px)));margin-bottom:calc(max(20px, var(--cw-minibar-safe, 0px)) - 20px);min-height:520px;overflow:hidden;border-radius:var(--ch-radius-control-l);background:var(--ch-color-grey-200);}
   .c5-acc30--kadr[data-kadr] .c5-acc30__kadr .c5-acc30__media{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
     opacity:0;visibility:hidden;}
   .c5-acc30--kadr[data-kadr] .c5-acc30__kadr .c5-acc30__media[data-on]{opacity:1;visibility:visible;}

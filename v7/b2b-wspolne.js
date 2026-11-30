@@ -8,9 +8,8 @@
    CWB2B is NOT a pricing engine: it holds no catalogue, orders, documents
    or cases. Rows, prices and amounts stand in the HTML of each page. What
    lives here: the two VAT rates, the two display names for the headers,
-   the quantities of the order scenarios, the thresholds and discounts of
-   the three account levels, one sum function, one formatter and the
-   state switch of the mock-up (stan / pokaz).
+   the quantities of the order scenarios, one sum function, one formatter
+   and the state switch of the mock-up (stan / pokaz).
    All amounts are integers in grosze.
    ===================================================================== */
 (function (window, document) {
@@ -26,23 +25,20 @@
   }
 
   /* Sum of an order. `pozycjeGr` – total of the lines in grosze (or an array
-     of line values). Every step is rounded to one grosz; percentages are
-     applied as integer * percent / 100, never as a decimal fraction. */
+     of line values); `opcje.dostawaGr` – net delivery. Every step is rounded
+     to one grosz; VAT is applied as integer * rate / 100. */
   function suma(pozycjeGr, opcje) {
     var o = opcje || {};
     var pozycje = Array.isArray(pozycjeGr)
       ? pozycjeGr.reduce(function (s, v) { return s + Math.round(num(v)); }, 0)
       : Math.round(num(pozycjeGr));
-    var rabatProc = Math.max(0, num(o.rabatProc));
     var dostawa = Math.max(0, Math.round(num(o.dostawaGr)));
-    var rabat = Math.round(pozycje * rabatProc / 100);
-    var poRabacie = pozycje - rabat;
-    var vat8 = Math.round(poRabacie * CWB2B.VAT.produkty / 100);
+    var vat8 = Math.round(pozycje * CWB2B.VAT.produkty / 100);
     var vat23 = Math.round(dostawa * CWB2B.VAT.dostawa / 100);
-    var netto = poRabacie + dostawa;
+    var netto = pozycje + dostawa;
     var vat = vat8 + vat23;
     return {
-      pozycje: pozycje, rabat: rabat, poRabacie: poRabacie, dostawa: dostawa,
+      pozycje: pozycje, dostawa: dostawa,
       netto: netto, vat8: vat8, vat23: vat23, vat: vat, brutto: netto + vat
     };
   }
@@ -148,21 +144,19 @@
     opiekun: { nazwa: "Anna Przykładowa (przykład)" },
     /* quantities for the order table; key = row id without the "w-" prefix */
     scenariusze: {
+      /* regular order (2000000131) */
       zwykle: ZWYKLE,
-      duze: { "carbomat-eco-6-bb1000": 24, "carbohumic-187mesh-m1000": 4, "maxi-plus-k20": 10, "carbomat-eco-sciolka-bb1000": 12 },
+      /* order with transport to be quoted (2000000134) */
+      wycena: { "carbomat-eco-6-bb1000": 40, "carbomat-eco-sciolka-bb1000": 20 },
+      /* "order again": key = order number */
       ponow: {
-        "B2B-0412": ZWYKLE,
-        "B2B-0388": { "carbohumic-187mesh-m1000": 1 },
-        "B2B-0351": { "carbomat-eco-6-bb1000": 6 }
+        "2000000134": { "carbomat-eco-6-bb1000": 40, "carbomat-eco-sciolka-bb1000": 20 },
+        "2000000131": ZWYKLE,
+        "2000000127": { "carbohumic-187mesh-m1000": 1, "carbomat-eco-6-w20": 10 },
+        "2000000122": { "carbomat-eco-6-bb1000": 24, "carbohumic-187mesh-m1000": 4, "maxi-plus-k20": 10, "carbomat-eco-sciolka-bb1000": 12 },
+        "2000000118": { "carbomat-eco-6-bb1000": 6 },
+        "2000000109": { "vinassa-m1000": 2 }
       }
-    },
-    /* large-order threshold per account level, net, in grosze */
-    progi: { bronze: 2000000, silver: 4000000, gold: 8000000 },
-    /* discount per account level and product group, in percent */
-    rabaty: {
-      bronze: { carbomat: 10, carbohumic: 8, pozostale: 5 },
-      silver: { carbomat: 15, carbohumic: 12, pozostale: 10 },
-      gold: { carbomat: 20, carbohumic: 16, pozostale: 15 }
     },
     suma: suma,
     fmt: fmt,
