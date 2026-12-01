@@ -30,7 +30,6 @@
 <div class="c5b-stan" role="group" aria-label="Stan makiety">
   <span class="c5b-stan__lbl">Stan makiety:</span>
   <button type="button" data-stan-ustaw="zwykle" aria-pressed="true">zwykłe</button>
-  <button type="button" data-stan-ustaw="wycena" aria-pressed="false">transport do wyceny</button>
   <button type="button" data-stan-ustaw="termin" aria-pressed="false">konto z terminem</button>
 </div>
 
@@ -44,7 +43,6 @@
   <section class="c5-titlebar c5-titlebar--z-akcja" id="naglowek" data-ce="CE-77" data-ce-wariant="z-akcja" aria-labelledby="naglowek-h">
     <div class="c5-titlebar__l">
       <a class="c5-titlebar__back" href="b2b-zamow.html" data-stan="zwykle termin ponow">← Wróć do tabeli</a>
-      <a class="c5-titlebar__back" href="b2b-zamow.html?stan=wycena" data-stan="wycena" hidden>← Wróć do tabeli</a>
       <div class="c5-titlebar__head">
         <h1 class="c5-titlebar__h1" id="naglowek-h">Dostawa i płatność</h1>
       </div>
@@ -93,14 +91,13 @@
 
         <fieldset class="c5-form__group">
           <legend class="c5-form__legend">Dostawa</legend>
-          <p class="c5-form__text" data-stan="zwykle termin ponow">Transport – 8 miejsc paletowych · <strong>1&nbsp;200,00&nbsp;zł netto</strong></p>
-          <p class="c5-form__text" data-stan="wycena" hidden>Transport do wyceny – 60 miejsc paletowych. <strong>Koszt potwierdzi biuro; pro formę wystawimy po wycenie.</strong></p>
-          <p class="c5-src">Sposób dostawy dobieramy z masy i liczby miejsc paletowych: paczkomat, kurier, paleta, transport; przy dużej liczbie palet – transport do wyceny.</p>
+          <p class="c5-form__text">Transport – strefa żółta (kod 00-000) · 8 miejsc paletowych · <strong>1&nbsp;200,00&nbsp;zł netto</strong></p>
+          <p class="c5-src">Strefę wyznacza kod pocztowy adresu dostawy. Stawki przykładowe – strefy i progi poda Carbohort.</p>
         </fieldset>
 
         <fieldset class="c5-form__group">
           <legend class="c5-form__legend">Płatność</legend>
-          <p class="c5-form__text" data-stan="zwykle wycena ponow"><strong>Warunki konta:</strong> Przedpłata na pro formę – termin płatności 14 dni. Pro formę znajdziesz w zamówieniu, opiekun wyśle ją też e-mailem.</p>
+          <p class="c5-form__text" data-stan="zwykle ponow"><strong>Warunki konta:</strong> Przedpłata na pro formę – termin płatności 14 dni. Pro formę znajdziesz w zamówieniu, opiekun wyśle ją też e-mailem.</p>
           <p class="c5-form__text" data-stan="termin" hidden><strong>Warunki konta:</strong> Przelew z terminem 30 dni – fakturę wystawimy po wysyłce. Pro formy nie wystawiamy.</p>
         </fieldset>
       </div>
@@ -108,7 +105,7 @@
       <aside class="c5-form__panel" aria-labelledby="dostawa-suma-h">
         <h3 class="c5-form__ptitle" id="dostawa-suma-h">Podsumowanie</h3>
 
-        <dl class="c5-dl c5-dl--rows" data-stan="zwykle termin ponow">
+        <dl class="c5-dl c5-dl--rows">
           <div class="c5-dl__row"><dt>3 pozycje netto</dt><dd>12&nbsp;890,00&nbsp;zł</dd></div>
           <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>1&nbsp;200,00&nbsp;zł</dd></div>
           <div class="c5-dl__row"><dt>Razem netto</dt><dd>14&nbsp;090,00&nbsp;zł</dd></div>
@@ -117,17 +114,10 @@
           <div class="c5-dl__row"><dt>VAT razem</dt><dd>1&nbsp;307,20&nbsp;zł</dd></div>
           <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto</dt><dd>15&nbsp;397,20&nbsp;zł</dd></div>
         </dl>
-        <dl class="c5-dl c5-dl--rows" data-stan="wycena" hidden>
-          <div class="c5-dl__row"><dt>2 pozycje netto</dt><dd>29&nbsp;800,00&nbsp;zł</dd></div>
-          <div class="c5-dl__row"><dt>Dostawa netto</dt><dd>do wyceny</dd></div>
-          <div class="c5-dl__row"><dt>VAT 8% – produkty</dt><dd>2&nbsp;384,00&nbsp;zł</dd></div>
-          <div class="c5-dl__row c5-dl__row--sum"><dt>Brutto bez dostawy</dt><dd>32&nbsp;184,00&nbsp;zł</dd></div>
-        </dl>
 
         <p class="c5-src">Kwoty, stawki VAT i terminy są przykładowe.</p>
 
         <a class="c5-btn c5-btn--dark" href="potwierdzenie-b2b.html" data-stan="zwykle ponow">Zamawiam</a>
-        <a class="c5-btn c5-btn--dark" href="potwierdzenie-b2b.html?nr=2000000134" data-stan="wycena" hidden>Zamawiam</a>
         <a class="c5-btn c5-btn--dark" href="potwierdzenie-b2b.html?stan=termin" data-stan="termin" hidden>Zamawiam</a>
       </aside>
 

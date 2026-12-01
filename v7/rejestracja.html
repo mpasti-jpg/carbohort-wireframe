@@ -57,10 +57,22 @@
               <label class="wf-label" for="wn-nazwa">Nazwa</label>
               <input class="wf-input" type="text" id="wn-nazwa" name="nazwa" autocomplete="organization">
             </div>
+            <div class="wf-field c5-form__span">
+              <label class="wf-label" for="wn-rodzaj">Rodzaj działalności</label>
+              <select class="wf-select" id="wn-rodzaj" name="rodzaj" required aria-required="true" aria-describedby="wn-rodzaj-hint">
+                <option value="" selected>Wybierz</option>
+                <option value="rolnik-ryczalt">Rolnik – gospodarstwo bez firmy, bez VAT (ryczałt)</option>
+                <option value="rolnik-vat">Rolnik – czynny podatnik VAT</option>
+                <option value="firma">Firma albo rolnik z działalnością gospodarczą</option>
+                <option value="spolka">Spółka, spółdzielnia, grupa producentów</option>
+                <option value="inna">Inna organizacja (np. gmina, szkoła, ogród botaniczny)</option>
+              </select>
+              <p class="wf-hint" id="wn-rodzaj-hint">Kupujesz prywatnie, nie dla gospodarstwa ani firmy? Zapraszamy do <a class="wf-link" href="sklep.html">sklepu</a>.</p>
+            </div>
             <div class="wf-field">
-              <label class="wf-label" for="wn-nip">NIP (wymagany)</label>
-              <input class="wf-input" type="text" id="wn-nip" name="nip" inputmode="numeric" required aria-required="true" aria-describedby="wn-nip-hint">
-              <p class="wf-hint" id="wn-nip-hint">10 cyfr</p>
+              <label class="wf-label" for="wn-nip">NIP (jeśli masz)</label>
+              <input class="wf-input" type="text" id="wn-nip" name="nip" inputmode="numeric" aria-describedby="wn-nip-hint">
+              <p class="wf-hint" id="wn-nip-hint">10 cyfr. Rolnik bez firmy i bez VAT może pominąć.</p>
             </div>
             <div class="wf-field">
               <label class="wf-label" for="wn-adres">Adres</label>

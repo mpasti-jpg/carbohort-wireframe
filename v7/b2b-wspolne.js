@@ -146,8 +146,6 @@
     scenariusze: {
       /* regular order (2000000131) */
       zwykle: ZWYKLE,
-      /* order with transport to be quoted (2000000134) */
-      wycena: { "carbomat-eco-6-bb1000": 40, "carbomat-eco-sciolka-bb1000": 20 },
       /* "order again": key = order number */
       ponow: {
         "2000000134": { "carbomat-eco-6-bb1000": 40, "carbomat-eco-sciolka-bb1000": 20 },

@@ -3,7 +3,7 @@
 window.CW_STATUS = {
   "meta": {
     "wersja": "0.2.0",
-    "zaktualizowano": "2026-11-30",
+    "zaktualizowano": "2026-12-01",
     "projektAC": 837,
     "bazaAC": "https://pm.bizwebstudio.pl/projects/837/tasks/",
     "live": "https://mpasti-jpg.github.io/carbohort-wireframe/v7/",
@@ -171,7 +171,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31562,
-      "data": "28.11"
+      "data": "01.12"
     },
     "produkty.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -185,7 +185,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31789,
-      "data": "28.11"
+      "data": "01.12"
     },
     "produkty-katalog.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -228,7 +228,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31563,
-      "data": "10.11"
+      "data": "01.12"
     },
     "carbohumic-doglebowy.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -517,7 +517,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31863,
-      "data": "08.11"
+      "data": "01.12"
     },
     "kontakt.html": {
       "sekcja": "7. Kontakt",
@@ -559,7 +559,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31864,
-      "data": "28.11"
+      "data": "01.12"
     },
     "pdp.html": {
       "sekcja": "9. Sklep",
@@ -573,7 +573,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31512,
-      "data": "30.11"
+      "data": "01.12"
     },
     "pdp-kwasny.html": {
       "sekcja": "9. Sklep",
@@ -587,7 +587,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31865,
-      "data": "30.11"
+      "data": "01.12"
     },
     "koszyk.html": {
       "sekcja": "9. Sklep",
@@ -657,7 +657,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "30.11"
+      "data": "01.12"
     },
     "platforma-b2b.html": {
       "sekcja": "10. Platforma B2B",
@@ -671,7 +671,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31514,
-      "data": "30.11"
+      "data": "01.12"
     },
     "b2b-zamow.html": {
       "sekcja": "10. Platforma B2B",
@@ -685,7 +685,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "30.11"
+      "data": "01.12"
     },
     "b2b-dostawa.html": {
       "sekcja": "10. Platforma B2B",
@@ -699,7 +699,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "30.11"
+      "data": "01.12"
     },
     "potwierdzenie-b2b.html": {
       "sekcja": "10. Platforma B2B",
@@ -713,7 +713,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "30.11"
+      "data": "01.12"
     },
     "b2b-zamowienia.html": {
       "sekcja": "10. Platforma B2B",
@@ -727,7 +727,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "30.11"
+      "data": "01.12"
     },
     "b2b-uzgodnienie.html": {
       "sekcja": "10. Platforma B2B",
@@ -773,7 +773,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "30.11"
+      "data": "01.12"
     },
     "b2b-opiekun.html": {
       "sekcja": "10. Platforma B2B",

@@ -11,9 +11,11 @@
       quantities of a past order for the first state shown; then no
       button of the mock-up state bar is pressed;
    2. next step – after c5-order:zmiana it sets the target of the
-      "Dalej" button: state "wycena" of the delivery step for the order
-      with transport to be quoted, state "ponow" while the quantities of
-      a past order are shown, the plain delivery step otherwise.
+      "Dalej" button: state "ponow" of the delivery step while the
+      quantities of a past order are shown, the plain delivery step
+      otherwise.
+   Prices (quantity tiers, "price for you") stand in the rows; the CE-92
+   module counts them – this script never touches a price.
 
    Stands after ce/CE-92-tabela-zamowieniowa.js. Listeners are attached
    right away, because both events fire once at start. No globals.
@@ -72,19 +74,16 @@
   var pierwszy = true;
   /* true while the table shows the quantities of a past order */
   var przyklad = false;
-  /* current state of the mock-up (from c5b:stan) */
-  var stan = "";
 
   tabela.addEventListener("c5-order:zmiana", function () {
     if (!dalej) { return; }
-    dalej.setAttribute("href", przyklad ? "b2b-dostawa.html?stan=ponow"
-      : stan === "wycena" ? "b2b-dostawa.html?stan=wycena" : "b2b-dostawa.html");
+    dalej.setAttribute("href", przyklad ? "b2b-dostawa.html?stan=ponow" : "b2b-dostawa.html");
   });
 
   document.addEventListener("c5b:stan", function (e) {
     var scenariusze = dane.scenariusze;
     var ilosci = null;
-    stan = (e.detail && e.detail.stan) || "";
+    var stan = (e.detail && e.detail.stan) || "";
     if (pierwszy && ponow) { ilosci = scenariusze.ponow[String(ponow).trim()] || null; }
     if (!pierwszy) { zdejmijPonow(); }
     pierwszy = false;

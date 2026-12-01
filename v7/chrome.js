@@ -2341,6 +2341,39 @@
     startComments();
   }
 
+  /* ===== Text proposals for the client (01.12.2026) ==========================
+     Our texts that differ from what the client sent are red, with a note and
+     "Akceptuj propozycję" / "Skomentuj" (propozycje.js, data in
+     propozycje-dane.js). Same rule as the comment bar: on the pages of a
+     version folder on GitHub Pages and the local preview, off under
+     automation; ?propozycje=1 / ?propozycje=0 switch it on / off (remembered).
+     The actions go to the comment bar's worker (UWAGI). */
+  function proposalsWanted() {
+    var m = /[?&]propozycje=([01])(?:&|$)/.exec(location.search || "");
+    if (m) lsSet("cw-propozycje", m[1]);
+    var v = lsGet("cw-propozycje");
+    if (v === "1") return true;
+    if (v === "0") return false;
+    return !navigator.webdriver &&
+      /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) &&
+      /\/v\d+\/(?:[\w-]+\.html)?$/.test(location.pathname);
+  }
+  function startProposals() {
+    if (!proposalsWanted()) return;
+    window.CW_UWAGI_CFG = { adres: lsGet("cw-uwagi-adres") || UWAGI.adres, projekt: UWAGI.projekt };
+    ["propozycje-dane.js", "propozycje.js"].forEach(function (f) {
+      var s = document.createElement("script");
+      s.src = HERE + f;
+      s.async = false;
+      document.head.appendChild(s);
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startProposals);
+  } else {
+    startProposals();
+  }
+
   define("cw-icons",  function (el) { el.innerHTML = ICONS; });
   /* ===== CE-01, state "przewiniety" (23.11.2026) ============================
      The header is not sticky (18.10.2026), so when its white bar has left the

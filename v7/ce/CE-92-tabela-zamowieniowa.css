@@ -4,7 +4,9 @@
    picture on hover, name, availability, product sheet, packaging, own price
    with the shop price under it, a quantity stepper and the row value; above
    it the list scope, search and three filters; product groups as header
-   rows. The panel "Twoje zamówienie": every item already in the order,
+   rows. The price cell: the unit price, the quantity tiers in one small line
+   (the reached tier marked) or the "price for you" chip, then the shop
+   price; under the stepper the hint to the next tier. The panel "Twoje zamówienie": every item already in the order,
    whatever the filters show, with quantity, value, removal, the totals and
    the next-step button.
    Layout: from 1200 px the panel stands beside the list and sticks to the
@@ -75,6 +77,21 @@ td.c5-order__val { font-weight: var(--ch-font-weight-medium); }
 .c5-order__mine { display: block; font-weight: var(--ch-font-weight-medium); color: var(--ch-text-primary); }
 .c5-order__shop { display: block; font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); }
 .c5-order__tag { margin-top: 4px; white-space: normal; text-align: left; }
+/* Quantity tiers: one small line, it breaks only between tiers */
+.c5-order__tiers { display: block; margin-top: 2px; font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); white-space: normal; }
+.c5-order__tier { white-space: nowrap; }
+.c5-order__tier.is-on { padding: 0 4px; color: var(--ch-text-primary); font-weight: var(--ch-font-weight-medium); background: var(--ch-surface-warm-strong); border-radius: 4px; }
+.c5-order__tiers--off { margin-top: 4px; }
+/* Hint to the next tier, under the stepper; in the table it takes the width
+   of the stepper and never widens the quantity column */
+.c5-order__hint { width: 0; min-width: 100%; margin: 6px 0 0; font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-primary); white-space: normal; }
+.c5-order__hint[hidden] { display: none; }
+.c5-order__hint b { font-weight: var(--ch-font-weight-medium); }
+/* Below 1200 px the list has no room to spare: the tiers break into two
+   lines, so the product names keep their room */
+@media (min-width:900px) and (max-width:1199px) {
+  .c5-order__tiers { max-width: 10.5rem; margin-left: auto; }
+}
 /* Availability under the product name: available / to order / unavailable */
 .c5-order__avail { display: block; margin-top: 2px; font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); }
 .c5-order__avail--zamowienie,
@@ -115,7 +132,7 @@ td.c5-order__val { font-weight: var(--ch-font-weight-medium); }
 .c5-order__cart-h:focus { outline: none; }
 
 .c5-order__lines { margin: 0; padding: 0; list-style: none; }
-.c5-order__line { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "name name del" "pack pack pack" "qty val val"; align-items: center; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--ch-border-subtle); font-size: var(--ch-type-small-size); line-height: var(--ch-type-small-lh); font-variant-numeric: tabular-nums; }
+.c5-order__line { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "name name del" "pack pack pack" "qty val val" "hint hint hint"; align-items: center; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--ch-border-subtle); font-size: var(--ch-type-small-size); line-height: var(--ch-type-small-lh); font-variant-numeric: tabular-nums; }
 .c5-order__line:last-child { border-bottom: 0; }
 .c5-order__line-name { grid-area: name; font-weight: var(--ch-font-weight-medium); color: var(--ch-text-primary); text-decoration: none; }
 .c5-order__line-name:hover { text-decoration: underline; }
@@ -124,6 +141,8 @@ td.c5-order__val { font-weight: var(--ch-font-weight-medium); }
 .c5-order__line-qty { grid-area: qty; justify-self: start; margin-top: 6px; }
 .c5-order .c5-order__line-qty .cws-qty__b { width: 32px; min-height: 32px; }
 .c5-order .c5-order__line-qty .cws-qty__v { width: 3rem; min-height: 32px; }
+.c5-order__line-hint { grid-area: hint; margin-top: 4px; font-size: var(--ch-type-caption-size); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); }
+.c5-order__line-hint[hidden] { display: none; }
 .c5-order__line-val { grid-area: val; justify-self: end; margin-top: 6px; font-weight: var(--ch-font-weight-medium); white-space: nowrap; }
 .c5-order__line-del { grid-area: del; display: grid; place-items: center; width: 32px; height: 32px; margin: -6px -8px -6px 0; padding: 0; color: var(--ch-text-secondary); background: none; border: 0; border-radius: var(--ch-radius-sm, 8px); cursor: pointer; }
 .c5-order__line-del:hover { color: var(--ch-text-primary); background: var(--ch-surface-warm); }
@@ -186,6 +205,7 @@ td.c5-order__val { font-weight: var(--ch-font-weight-medium); }
   .c5-order__table .c5-order__pack { grid-column: 1 / -1; }
   .c5-order__table .c5-order__price { text-align: left; white-space: normal; }
   .c5-order__table .c5-order__qty { width: auto; }
+  .c5-order__hint { width: auto; min-width: 0; }
   .c5-order__table .c5-order__val { align-self: end; }
   .c5-order__table td[data-label]::before { content: attr(data-label); content: attr(data-label) / ""; display: block; margin-bottom: 2px; font-size: var(--ch-type-caption-size); font-weight: var(--ch-font-weight-regular); line-height: var(--ch-type-caption-lh); color: var(--ch-text-secondary); white-space: normal; }
   .c5-order__table td.c5-order__prod[data-label]::before { content: none; }

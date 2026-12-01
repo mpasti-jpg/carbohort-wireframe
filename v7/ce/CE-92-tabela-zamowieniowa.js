@@ -1,13 +1,29 @@
 /* ==========================================================================
    CE-92 – Order table (c5-order)
-   General module: reads the DOM only. Rows, prices (data-cena-gr, in grosze)
-   and quantities stand in the HTML; without this script the table and the
-   order panel still show the quantities and amounts written there.
+   General module: reads the DOM only. Rows, prices and quantities stand in
+   the HTML; without this script the table and the order panel still show the
+   quantities and amounts written there.
+
+   Prices of a row (net, in grosze)
+   - data-progi="1:51000;20:48000;50:45000" – quantity tiers "from:price";
+     the unit price is the price of the highest tier the quantity reaches
+     (quantity 0 shows the first tier); every row is counted on its own,
+   - data-cena-dla-ciebie-gr (+ data-dla-ciebie-do, ISO date, information
+     only) – "price for you": beats the tiers whatever the quantity; the page
+     carries it only while it is valid,
+   - data-cena-gr – the old single price; used only when data-progi is
+     missing (then it is the one tier from 1 pc.).
 
    What it does
    - quantity stepper 0–999 (cws-qty gives the look, the handling lives here),
+   - unit price in .c5-order__mine, the reached tier marked (.c5-order__tier
+     [data-od] gets is-on; not on an unavailable row) and the hint to the next tier in .c5-order__hint
+     ("Dobierz N szt. – zapłacisz X zł za szt."; none with "price for you",
+     for an unavailable row or at quantity 0); while the hint shows, the
+     quantity field is described by it (aria-describedby),
    - row value, number of items, net and gross total – integers in grosze,
-     gross = net + VAT from data-vat rounded to one grosz,
+     from the unit prices above; gross = net + VAT from data-vat rounded to
+     one grosz,
    - unavailable rows: a row whose quantity field carries aria-disabled="true"
      or whose root carries data-dostepnosc="niedostepny" keeps quantity 0 – the
      stepper does nothing – and counts neither in the total nor in the items,
@@ -18,7 +34,8 @@
      "clear filters" button,
    - order panel: one line per row with a quantity (.c5-order__lines), in the
      order the rows were added; each line has its own stepper bound to the
-     row, the value and a remove button; the line name brings the row into
+     row, the unit price, the value, the short hint to the next tier
+     (.c5-order__line-hint) and a remove button; the line name brings the row into
      view (clears filters if they hide it) and focuses its quantity,
    - below 1200 px the panel is a dock at the bottom: the toggle button opens
      and closes the item list,
@@ -40,7 +57,7 @@
 
   var MAX = 999;
   var LIVE_DELAY = 400;
-  var NBSP = " ";
+  var NBSP = "\u00a0";
   var WIDE = "(min-width: 1200px)";
 
   /* 1294572 -> "12 945,72 zł" (non-breaking spaces) */
@@ -77,6 +94,45 @@
 
   function wide() { return window.matchMedia ? window.matchMedia(WIDE).matches : true; }
 
+  /* "1:51000;20:48000;50:45000" -> [{od: 1, gr: 51000}, …] sorted by quantity;
+     without usable tiers: one tier from 1 pc. at the fallback price */
+  function parseTiers(attr, fallback) {
+    var list = String(attr || "").split(";").map(function (part) {
+      var p = part.split(":");
+      return { od: parseInt(p[0], 10), gr: parseInt(p[1], 10) };
+    }).filter(function (t) { return isFinite(t.od) && t.od >= 1 && isFinite(t.gr) && t.gr >= 0; });
+    list.sort(function (a, b) { return a.od - b.od; });
+    if (!list.length) list = [{ od: 1, gr: fallback }];
+    if (list[0].od > 1) list.unshift({ od: 1, gr: list[0].gr });
+    return list;
+  }
+
+  /* Tier reached by the quantity (0 counts as 1) */
+  function tierOf(r, q) {
+    var t = r.tiers[0];
+    for (var i = 1; i < r.tiers.length; i++) if (Math.max(q, 1) >= r.tiers[i].od) t = r.tiers[i];
+    return t;
+  }
+
+  /* Unit price of a row for a quantity: "price for you" first, then the tier */
+  function unitOf(r, q) { return r.own > 0 ? r.own : tierOf(r, q).gr; }
+
+  /* The next tier above the quantity: { brak: pieces to add, gr: price } */
+  function nextOf(r, q) {
+    if (r.own > 0 || r.off || q <= 0) return null;
+    for (var i = 0; i < r.tiers.length; i++) {
+      if (r.tiers[i].od > q) return { brak: r.tiers[i].od - q, gr: r.tiers[i].gr };
+    }
+    return null;
+  }
+
+  /* Adds or removes one id in an id-list attribute (aria-describedby) */
+  function idList(el, attr, id, on) {
+    var ids = (el.getAttribute(attr) || "").split(/\s+/).filter(Boolean).filter(function (x) { return x !== id; });
+    if (on) ids.push(id);
+    if (ids.length) el.setAttribute(attr, ids.join(" ")); else el.removeAttribute(attr);
+  }
+
   function init(root) {
     var vat = parseInt(root.getAttribute("data-vat"), 10) || 0;
     var dock = root.querySelector(".c5-order__dock");
@@ -102,6 +158,16 @@
       var pack = el.querySelector(".c5-order__pack");
       var btns = el.querySelectorAll(".cws-qty__b");
       var input = el.querySelector(".cws-qty__v");
+      var cena = parseInt(el.getAttribute("data-cena-gr"), 10) || 0;
+      var hint = el.querySelector(".c5-order__hint");
+      /* a hint box is part of the contract, but a row without one gets it */
+      if (!hint && input) {
+        hint = document.createElement("p");
+        hint.className = "c5-order__hint";
+        hint.hidden = true;
+        (el.querySelector("td.c5-order__qty") || input.parentNode).appendChild(hint);
+      }
+      if (hint && !hint.id && el.id) hint.id = "h-" + el.id.replace(/^w-/, "");
       return {
         el: el,
         id: el.id,
@@ -112,7 +178,12 @@
         val: el.querySelector(".c5-order__val"),
         minus: el.querySelector('.cws-qty__b[data-krok="-1"]') || btns[0] || null,
         plus: el.querySelector('.cws-qty__b[data-krok="1"]') || btns[1] || null,
-        cena: parseInt(el.getAttribute("data-cena-gr"), 10) || 0,
+        tiers: parseTiers(el.getAttribute("data-progi"), cena),
+        own: parseInt(el.getAttribute("data-cena-dla-ciebie-gr"), 10) || 0,
+        mine: el.querySelector(".c5-order__mine"),
+        tierEls: Array.prototype.slice.call(el.querySelectorAll(".c5-order__tier[data-od]")),
+        hint: hint,
+        hintText: "",
         moje: el.getAttribute("data-moje") === "1",
         name: txt(name),
         pack: txt(pack),
@@ -151,7 +222,15 @@
       var plus = li.querySelector('.cws-qty__b[data-krok="1"]');
       var del = li.querySelector(".c5-order__line-del");
       var link = li.querySelector(".c5-order__line-name");
-      r.line = { el: li, input: inp, val: li.querySelector(".c5-order__line-val") };
+      var lh = li.querySelector(".c5-order__line-hint");
+      if (!lh) {
+        lh = document.createElement("span");
+        lh.className = "c5-order__line-hint";
+        lh.hidden = true;
+        li.insertBefore(lh, del || null);
+      }
+      r.line = { el: li, input: inp, val: li.querySelector(".c5-order__line-val"),
+        pack: li.querySelector(".c5-order__line-pack"), hint: lh };
       if (minus) minus.addEventListener("click", function () { setQty(r, qtyOf(r.input) - 1); });
       if (plus) plus.addEventListener("click", function () { setQty(r, qtyOf(r.input) + 1); });
       if (inp) {
@@ -206,9 +285,9 @@
           '<button type="button" class="cws-qty__b" data-krok="1">+</button>' +
         "</div>" +
         '<span class="c5-order__line-val"></span>' +
+        '<span class="c5-order__line-hint" hidden></span>' +
         '<button type="button" class="c5-order__line-del"><svg class="wf-icon" aria-hidden="true"><use href="#ti-x"></use></svg></button>';
       li.querySelector(".c5-order__line-name").textContent = r.name;
-      li.querySelector(".c5-order__line-pack").textContent = r.pack + " · " + fmt(r.cena);
       li.querySelector('[data-krok="-1"]').setAttribute("aria-label", "Zmniejsz ilość: " + full);
       li.querySelector('[data-krok="1"]').setAttribute("aria-label", "Zwiększ ilość: " + full);
       li.querySelector(".cws-qty__v").setAttribute("aria-label", "Ilość: " + full);
@@ -230,7 +309,13 @@
       if (q > 0 && !r.off) {
         if (!r.line) lines.appendChild(makeLine(r));
         if (r.line.input && document.activeElement !== r.line.input) r.line.input.value = String(q);
-        if (r.line.val) r.line.val.textContent = fmt(q * r.cena);
+        var u = unitOf(r, q), nx = nextOf(r, q);
+        if (r.line.val) r.line.val.textContent = fmt(q * u);
+        if (r.line.pack) r.line.pack.textContent = r.pack + " · " + fmt(u) + (r.own > 0 ? " · cena dla Ciebie" : "");
+        if (r.line.hint) {
+          r.line.hint.textContent = nx ? "Dobierz " + nx.brak + NBSP + "szt. – " + fmt(nx.gr) + " za" + NBSP + "szt." : "";
+          r.line.hint.hidden = !nx;
+        }
         var lm = r.line.el.querySelector('[data-krok="-1"]');
         var lp = r.line.el.querySelector('[data-krok="1"]');
         if (lm) lm.removeAttribute("aria-disabled");
@@ -238,9 +323,32 @@
       } else if (r.line && !r.line.el.contains(document.activeElement)) {
         r.line.el.remove();
         r.line = null;
-      } else if (r.line && r.line.val) {
-        r.line.val.textContent = fmt(0);
+      } else if (r.line) {
+        if (r.line.val) r.line.val.textContent = fmt(0);
+        if (r.line.hint) { r.line.hint.textContent = ""; r.line.hint.hidden = true; }
       }
+    }
+
+    /* --- Unit price, reached tier and hint of a row ----------------------- */
+    function showPrice(r, q) {
+      var u = unitOf(r, q), t = tierOf(r, q), nx = nextOf(r, q);
+      if (r.mine) r.mine.textContent = fmt(u);
+      r.tierEls.forEach(function (el) {
+        el.classList.toggle("is-on", !(r.own > 0) && !r.off && parseInt(el.getAttribute("data-od"), 10) === t.od);
+      });
+      if (!r.hint) return;
+      var text = nx ? "Dobierz " + nx.brak + NBSP + "szt. – zapłacisz " + fmt(nx.gr) + " za" + NBSP + "szt." : "";
+      if (text !== r.hintText || r.hint.hidden === !!nx) {
+        r.hintText = text;
+        if (nx) {
+          r.hint.innerHTML = "<b></b> – zapłacisz " + fmt(nx.gr) + " za" + NBSP + "szt.";
+          r.hint.firstChild.textContent = "Dobierz " + nx.brak + NBSP + "szt.";
+        } else {
+          r.hint.textContent = "";
+        }
+        r.hint.hidden = !nx;
+      }
+      if (r.hint.id) idList(r.input, "aria-describedby", r.hint.id, !!nx);
     }
 
     /* --- Totals --------------------------------------------------------- */
@@ -253,11 +361,13 @@
           r.el.classList.remove("is-active");
           if (r.minus) r.minus.setAttribute("aria-disabled", "true");
           if (r.plus) r.plus.setAttribute("aria-disabled", "true");
+          showPrice(r, 0);
           syncLine(r, 0);
           return;
         }
         var q = qtyOf(r.input);
-        var line = q * r.cena;
+        var line = q * unitOf(r, q);
+        showPrice(r, q);
         if (q > 0) { pozycje += 1; netto += line; }
         if (r.val) r.val.textContent = q > 0 ? fmt(line) : "–";
         r.el.classList.toggle("is-active", q > 0);
