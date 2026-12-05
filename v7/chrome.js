@@ -1626,8 +1626,18 @@
        mode its labels let clicks through to the page element under them,
        and its "CE: wł./wył." switch still switches (it is marked as toolbar
        UI, which Agentation ignores) – a comment never belongs to the overlay.
+     - the thread of a comment (04.12.2026, uwagi-watek.js): a click on a
+       marker, or a link …#U-12, opens our own note with the comment, what we
+       did about it, the replies and a field for a reply; a comment we marked
+       as put in (_narzedzia/uwagi.py wdrozone) has a dark green marker and
+       waits for its author, who closes it with "Akceptuję" or sends it back
+       with "Do poprawki". The author is the name kept in this browser, as
+       with editing and removing. Editing the text of one's own comment is
+       one step further: "Popraw treść albo usuń uwagę" in the note opens
+       Agentation's form.
      Touch screens get a one-line note instead, once per visit: Agentation is
-     desktop only.
+     desktop only. A link …#U-12 still opens the thread there (no toolbar, no
+     markers): reading, replying and accepting need no mouse.
      For a local test, localStorage "cw-uwagi-adres" overrides UWAGI.adres
      (node _narzedzia/uwagi-worker-test.mjs --serwer 8740). */
   var UWAGI = {
@@ -1735,6 +1745,7 @@
         /* the worker answers with the number of the comment (U-N) */
         r.json().catch(function () { return {}; }).then(function (res) {
           if (res && res.nr) numbers[item.d.id] = res.nr;
+          noteSaved(item.d, res && res.nr);
           toast(SAVED[item.d.typ] + (res && res.nr ? " U-" + res.nr : ""));
           flush();
         });
@@ -1862,11 +1873,36 @@
      element is not found stays where Agentation put it when it scrolls with
      the page, and is hidden when it is pinned to the window. */
   var UWAGI_ANCHORS = "cw-uwagi-kotwice";
-  var OUR_UI = "agentation-toolbar, [data-feedback-toolbar], #cw-uwagi-pasek, .cw-uwagi, .cw-uwagi-toast, .cw-ce-layer, .cw-ce-fx, .cw-ce-switch";
+  var OUR_UI = "agentation-toolbar, [data-feedback-toolbar], #cw-uwagi-pasek, .cw-uwagi, .cw-uwagi-toast, .cw-watek, .cw-ce-layer, .cw-ce-fx, .cw-ce-switch";
   var anchors = {}, savedAnchors = null;
   /* comment id → its number (U-N); every comment of the page from the
      worker, done ones included (links to a done comment still find it) */
   var numbers = {}, pageComments = [];
+  /* ids of other people's comments, as read when the toolbar mounted */
+  var foreignIds = {};
+
+  function commentById(id) {
+    for (var i = 0; i < pageComments.length; i++) if (pageComments[i].id === id) return pageComments[i];
+    return null;
+  }
+  /* "otwarta" | "wdrozona" (in, waits for its author) | "zrobiona"; a worker
+     from before 04.12.2026 gives only the flag */
+  function stateOf(u) { return u.stan || (u.zrobiona ? "zrobiona" : "otwarta"); }
+  /* a comment this reader has just saved, edited or removed */
+  function noteSaved(d, nr) {
+    var u = commentById(d.id);
+    if (d.typ === "nowa" && !u && nr) {
+      pageComments.push({
+        nr: nr, id: d.id, kto: d.kto, komentarz: d.komentarz, element: d.element, sciezka: d.sciezka,
+        zaznaczenie: d.zaznaczenie, x: d.x, y: d.y, fixed: d.fixed, szer: d.szer, przewiniecie: d.przewiniecie,
+        czas: new Date().toISOString(), zrobiona: false, stan: "otwarta", watek: []
+      });
+    } else if (d.typ === "poprawka" && u) {
+      u.komentarz = d.komentarz;
+    } else if (d.typ === "usunieta" && u) {
+      pageComments = pageComments.filter(function (x) { return x !== u; });
+    }
+  }
 
   function readAnchors() {
     if (!savedAnchors) {
@@ -2091,6 +2127,39 @@
     node.style.pointerEvents = on ? "" : "none";
   }
 
+  /* The state of a comment on its marker: dark green while it waits for its
+     author (React sets the colour inline, so it is set again on every pass),
+     and the number of entries in its thread in a small badge. Returns the
+     state, "" for a comment the worker does not know yet. */
+  var WAITING = "#14692c";
+  function paintMarker(node, a) {
+    var u = commentById(a.id), stan = u ? stateOf(u) : "";
+    if (stan === "wdrozona") {
+      node.style.backgroundColor = WAITING;
+    } else if (node.__cwStan === "wdrozona") {
+      node.style.backgroundColor = a.isMultiSelect ? "var(--agentation-color-green)" : "var(--agentation-color-accent)";
+    }
+    node.__cwStan = stan;
+    var n = u ? (u.watek || []).filter(function (w) { return w.typ !== "zrobiona" && w.typ !== "otwarta"; }).length : 0;
+    var b = node.__cwBadge;
+    if (!n) {
+      if (b) { b.remove(); node.__cwBadge = null; }
+    } else {
+      if (!b || !b.isConnected) {
+        b = document.createElement("span");
+        b.className = "cw-uwagi-ile";
+        b.setAttribute("aria-hidden", "true");
+        b.style.cssText = "position:absolute;top:-6px;right:-7px;min-width:13px;height:13px;padding:0 3px;" +
+          "box-sizing:border-box;border-radius:7px;background:#1a1a1a;color:#fff;font:600 9px/13px system-ui,sans-serif;" +
+          "text-align:center;pointer-events:none;box-shadow:0 0 0 1.5px #fff";
+        node.appendChild(b);
+        node.__cwBadge = b;
+      }
+      if (b.textContent !== String(n)) b.textContent = String(n);
+    }
+    return stan;
+  }
+
   var followFrame = 0;
   function followMarkers() {
     followFrame = 0;
@@ -2111,6 +2180,8 @@
     for (var i = 0; i < nodes.length; i++) {
       var node = nodes[i], a = annotationOf(node);
       if (!a) continue;
+      /* accepted a moment ago: no marker, as after the next page load */
+      if (paintMarker(node, a) === "zrobiona") { showMarker(node, false); continue; }
       var an = anchorFor(a);
       if (!an) {
         showMarker(node, window.getComputedStyle(node.parentElement).position !== "fixed");
@@ -2137,12 +2208,9 @@
     window.setInterval(askFollow, 120);
   }
 
-  /* Replaces Agentation's stored annotations of this page with the worker's
-     open comments (plus this reader's comments still waiting to be sent);
-     comments marked done (_narzedzia/uwagi.py zrobione) get no marker.
-     Returns the ids of other people's comments; null when the list could not
-     be read, and then the stored annotations stay as they are. */
-  function loadEarlier(A, kto) {
+  /* The comments of this page from the worker, in every state, into
+     pageComments and numbers; null when they could not be read. */
+  function readComments() {
     var adres = lsGet("cw-uwagi-adres") || UWAGI.adres;
     if (!adres || !window.fetch) return Promise.resolve(null);
     var ctl = window.AbortController ? new AbortController() : null;
@@ -2153,31 +2221,173 @@
       .then(function (res) {
         clearTimeout(timer);
         if (!res || !res.uwagi) return null;
-        var path = location.pathname, local = {}, waiting = {}, foreign = {};
-        A.loadAnnotations(path).forEach(function (a) { local[a.id] = a; });
-        readQueue().forEach(function (x) { waiting[x.d.id] = true; });
         pageComments = res.uwagi;
+        threadRead = Date.now();
         res.uwagi.forEach(function (u) { if (u.nr) numbers[u.id] = u.nr; });
-        var list = res.uwagi.filter(function (u) { return !u.zrobiona; }).map(function (u) {
-          if (waiting[u.id] && local[u.id]) return local[u.id];
-          var own = u.kto === kto;
-          if (!own) foreign[u.id] = u.kto;
-          return placeAt({
-            id: u.id, comment: own ? u.komentarz : u.kto + ": " + u.komentarz,
-            element: u.element, elementPath: u.sciezka, selectedText: u.zaznaczenie || undefined,
-            x: u.x == null ? 50 : u.x, y: u.y == null ? 0 : u.y, isFixed: !!u.fixed,
-            timestamp: Date.now()
-          });
-        });
-        var seen = {};
-        list.forEach(function (a) { seen[a.id] = true; });
-        Object.keys(local).forEach(function (id) {
-          if (waiting[id] && !seen[id]) list.push(local[id]);
-        });
-        A.saveAnnotations(path, list);
-        return foreign;
+        return res.uwagi;
       })
       .catch(function () { clearTimeout(timer); return null; });
+  }
+
+  /* Replaces Agentation's stored annotations of this page with the worker's
+     open comments (plus this reader's comments still waiting to be sent);
+     comments marked done (_narzedzia/uwagi.py zrobione, or accepted by their
+     author) get no marker, comments that wait for their author do.
+     Returns the ids of other people's comments; null when the list could not
+     be read, and then the stored annotations stay as they are. */
+  function loadEarlier(A, kto) {
+    return readComments().then(function (uwagi) {
+      if (!uwagi) return null;
+      var path = location.pathname, local = {}, waiting = {}, foreign = {};
+      A.loadAnnotations(path).forEach(function (a) { local[a.id] = a; });
+      readQueue().forEach(function (x) { waiting[x.d.id] = true; });
+      var list = uwagi.filter(function (u) { return stateOf(u) !== "zrobiona"; }).map(function (u) {
+        if (waiting[u.id] && local[u.id]) return local[u.id];
+        var own = u.kto === kto;
+        if (!own) foreign[u.id] = u.kto;
+        return placeAt({
+          id: u.id, comment: own ? u.komentarz : u.kto + ": " + u.komentarz,
+          element: u.element, elementPath: u.sciezka, selectedText: u.zaznaczenie || undefined,
+          x: u.x == null ? 50 : u.x, y: u.y == null ? 0 : u.y, isFixed: !!u.fixed,
+          timestamp: Date.now()
+        });
+      });
+      var seen = {};
+      list.forEach(function (a) { seen[a.id] = true; });
+      Object.keys(local).forEach(function (id) {
+        if (waiting[id] && !seen[id]) list.push(local[id]);
+      });
+      A.saveAnnotations(path, list);
+      return foreign;
+    }).catch(function () { return null; });
+  }
+
+  /* ===== The thread of a comment (04.12.2026) ================================
+     uwagi-watek.js draws the note; the data and the sending are here. A click
+     on a marker opens the thread of its comment instead of Agentation's edit
+     form (which the author still reaches from the note: "Popraw treść albo
+     usuń uwagę"); a marker of a comment the worker does not know yet (still
+     being sent) keeps Agentation's form. The reader's replies and decisions
+     go to the worker one POST each, not through the queue: the note shows at
+     once whether the worker took them. */
+  var threadUi = null;
+  function loadThreadUi() {
+    if (window.CW_WATEK) return Promise.resolve(true);
+    if (!threadUi) {
+      threadUi = new Promise(function (ok) {
+        var sc = document.createElement("script");
+        sc.src = HERE + "uwagi-watek.js";
+        sc.onload = function () { ok(!!window.CW_WATEK); };
+        sc.onerror = function () { ok(false); };
+        document.head.appendChild(sc);
+      });
+    }
+    return threadUi;
+  }
+
+  function markerOf(id) {
+    var host = document.querySelector("agentation-toolbar"), root = host && host.shadowRoot;
+    var nodes = root ? root.querySelectorAll("[data-annotation-marker]") : [];
+    for (var i = 0; i < nodes.length; i++) {
+      var a = annotationOf(nodes[i]);
+      if (a && a.id === id) return nodes[i];
+    }
+    return null;
+  }
+
+  /* one click on a marker goes through to Agentation (the author's edit) */
+  var passClick = false;
+  function openThread(u, anchor) {
+    if (!window.CW_WATEK) return;
+    window.CW_WATEK.open({
+      u: u,
+      anchor: anchor || null,
+      kto: readerName,
+      setKto: function (k) {
+        lsSet(UWAGI_WHO, k);
+        var box = document.querySelector(".cw-uwagi");
+        if (box) box.remove();
+      },
+      send: function (typ, tekst) { return sendThread(u.id, typ, tekst); },
+      /* only where this browser may change the comment: its own, with a marker */
+      edit: foreignIds[u.id] || !markerOf(u.id) ? null : function () {
+        var m = markerOf(u.id);
+        if (!m) return;
+        passClick = true;
+        m.click();
+        passClick = false;
+      }
+    });
+    refreshThread(u.id);
+  }
+
+  function onMarkerClick(e) {
+    if (passClick || !window.CW_WATEK) return;
+    var path = e.composedPath ? e.composedPath() : [], node = null;
+    for (var i = 0; i < path.length && !node; i++) {
+      if (path[i].nodeType === 1 && path[i].hasAttribute("data-annotation-marker")) node = path[i];
+    }
+    var a = node && annotationOf(node), u = a && commentById(a.id);
+    if (!u) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var shown = window.CW_WATEK.showing();
+    if (shown && shown.id === u.id) window.CW_WATEK.close();
+    else openThread(u, node);
+  }
+
+  /* threadSeq counts the sends: a list read before one of them does not know
+     its entry and must not replace what the note shows */
+  var threadSends = 0, threadSeq = 0, threadRead = 0;
+  function sendThread(id, typ, tekst) {
+    var adres = lsGet("cw-uwagi-adres") || UWAGI.adres, kto = readerName();
+    if (!adres || !window.fetch) return Promise.resolve("Zapis na serwerze nie jest ustawiony.");
+    threadSends++;
+    threadSeq++;
+    return fetch(adres, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify({ projekt: UWAGI.projekt, typ: typ, id: id, kto: kto, strona: location.pathname, komentarz: tekst })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (res) {
+        threadSends--;
+        if (r.ok) {
+          var u = commentById(id);
+          if (u) {
+            (u.watek = u.watek || []).push({ typ: typ, kto: kto, tekst: tekst, czas: new Date().toISOString() });
+            if (typ === "akceptacja") { u.stan = "zrobiona"; u.zrobiona = true; }
+            if (typ === "do_poprawki") u.stan = "otwarta";
+          }
+          askFollow();
+          return null;
+        }
+        /* the comment changed meanwhile (accepted elsewhere, removed…): show how it stands now */
+        refreshThread(id, true);
+        return res && res.blad ? "Nie zapisano: " + res.blad + "." : "Serwer nie przyjął zapisu (" + r.status + ").";
+      });
+    }).catch(function () {
+      threadSends--;
+      return "Nie udało się zapisać. Spróbuj jeszcze raz.";
+    });
+  }
+
+  /* The thread as the worker has it now – somebody may have replied since the
+     page loaded. At most once in 20 s unless forced; a note whose comment did
+     not change is left alone (the reader may be typing in it). */
+  function threadPrint(u) { return u ? JSON.stringify([stateOf(u), u.komentarz, u.watek || []]) : ""; }
+  function refreshThread(id, force) {
+    if (!force && Date.now() - threadRead < 20000) return;
+    var before = threadPrint(commentById(id)), old = pageComments, seq = threadSeq;
+    readComments().then(function (uwagi) {
+      if (!uwagi) return;
+      /* an answer older than a reply sent meanwhile would undo it on screen */
+      if (threadSends || seq !== threadSeq) { pageComments = old; threadRead = 0; return; }
+      var u = commentById(id);
+      /* the open note takes the fresh copy; it is drawn again only when
+         something changed */
+      if (u && window.CW_WATEK) window.CW_WATEK.update(u, threadPrint(u) !== before);
+      askFollow();
+    });
   }
 
   /* ===== A link to a comment: …/v7/kukurydza.html#U-12 (22.10.2026) =========
@@ -2186,8 +2396,9 @@
      saved scroll position when the window is about as wide as it was, else
      the element – and, in a pinned or switching scene, steps up and down
      from there until the element can be seen; then it circles the element
-     for 4 s and opens the comment's card. A done comment gets the circle and
-     a note, no marker. */
+     for 4 s and opens the thread of the comment (04.12.2026; before: the
+     card of Agentation), at its marker or, for a done comment, which has no
+     marker, at the element. Works without the toolbar too (touch screens). */
   function openFromHash() {
     var m = /^#U-?(\d+)$/i.exec(location.hash || "");
     if (!m) return;
@@ -2195,20 +2406,28 @@
     if (!u) { toast("Na tej stronie nie ma uwagi U-" + nr + ".", true, 6000); return; }
     var host = document.querySelector("agentation-toolbar"), root = host && host.shadowRoot;
     var start = root && root.querySelector('[aria-label="Start feedback mode"]');
-    if (start && !u.zrobiona) start.click();
+    var done = stateOf(u) === "zrobiona";
+    if (start && !done) start.click();
     var el = (anchors[u.id] && anchors[u.id].el) || findElement(u.sciezka, u.element);
     var from = u.przewiniecie != null && Math.abs(window.innerWidth - (u.szer || 0)) < 80 ? u.przewiniecie :
       el ? el.getBoundingClientRect().top + window.scrollY - window.innerHeight / 3 : u.przewiniecie;
-    var note = "U-" + nr + (u.zrobiona ? " (zrobiona)" : "") + " · " + u.kto + ": " + u.komentarz;
+    var note = "U-" + nr + (done ? " (zrobiona)" : "") + " · " + u.kto + ": " + u.komentarz;
+    /* the latest state of the comment: the link may be days old */
+    function show(anchor) {
+      var now = commentById(u.id) || u;
+      openThread(now, (stateOf(now) !== "zrobiona" && markerOf(u.id)) || anchor);
+    }
     if (!el) {
       if (from != null) window.scrollTo({ top: Math.max(0, from), behavior: "instant" });
-      toast(note + " – tego elementu już nie ma na stronie, pokazuję zapisane miejsce.", true, 9000);
+      toast("U-" + nr + " – tego elementu już nie ma na stronie, pokazuję zapisane miejsce.", true, 9000);
+      window.setTimeout(function () { show(null); }, 350);
       return;
     }
     seekElement(el, from, function (found) {
       ringAround(el);
-      if (!u.zrobiona) window.setTimeout(function () { openCard(u.id); }, 350);
-      toast(found ? note : note + " – element jest teraz niewidoczny w tym miejscu.", !found, 9000);
+      window.setTimeout(function () { show(el); }, 350);
+      /* the thread shows the comment; the toast only when something is off */
+      if (!found) toast(note + " – element jest teraz niewidoczny w tym miejscu.", true, 9000);
     });
   }
 
@@ -2259,19 +2478,6 @@
     })();
   }
 
-  /* hovering the marker is what opens Agentation's card */
-  function openCard(id) {
-    var host = document.querySelector("agentation-toolbar"), root = host && host.shadowRoot;
-    var nodes = root ? root.querySelectorAll("[data-annotation-marker]") : [];
-    for (var i = 0; i < nodes.length; i++) {
-      var a = annotationOf(nodes[i]);
-      if (a && a.id === id) {
-        nodes[i].dispatchEvent(new MouseEvent("mouseover", { bubbles: true, composed: true }));
-        return;
-      }
-    }
-  }
-
   /* Markers are placed from element positions, so wait for images and fonts. */
   function pageLoaded() {
     return new Promise(function (ok) {
@@ -2281,15 +2487,19 @@
   }
 
   function mountToolbar() {
-    Promise.all([import(UWAGI.react), import(UWAGI.reactDom), import(UWAGI.agentation), pageLoaded()]).then(function (m) {
+    Promise.all([import(UWAGI.react), import(UWAGI.reactDom), import(UWAGI.agentation), pageLoaded(), loadThreadUi()]).then(function (m) {
       return loadEarlier(m[2], readerName()).then(function (foreign) {
-        foreign = foreign || {};
+        foreignIds = foreign = foreign || {};
         function change(typ) {
           return function (a) {
             if (foreign[a.id]) {
               toast("To uwaga od: " + foreign[a.id] + ". Zmienić albo usunąć może ją tylko autor – po odświeżeniu strony wróci.", true, 7000);
               return;
             }
+            /* accepted in this visit: its marker is hidden, but the bar still
+               holds it until the next load ("clear all" would remove it) */
+            var known = commentById(a.id);
+            if (typ !== "nowa" && known && stateOf(known) === "zrobiona") return;
             if (typ === "nowa") rememberAnchor(a);
             if (typ === "usunieta") forgetAnchor(a.id);
             sendComment(readerName() || "bez imienia", typ, a);
@@ -2305,6 +2515,8 @@
         }));
         startFollowing();
         flush();
+        /* before React and before Agentation's own listeners */
+        window.addEventListener("click", onMarkerClick, true);
         window.setTimeout(openFromHash, 600);
         window.addEventListener("hashchange", openFromHash);
       });
@@ -2320,6 +2532,14 @@
     st.textContent = UWAGI_CSS;
     document.head.appendChild(st);
     if (!(window.matchMedia && window.matchMedia("(pointer: fine)").matches)) {
+      /* a link to a comment opens its thread without the toolbar */
+      if (/^#U-?\d+$/i.test(location.hash || "")) {
+        Promise.all([readComments(), loadThreadUi(), pageLoaded()]).then(function () {
+          window.setTimeout(openFromHash, 400);
+          window.addEventListener("hashchange", openFromHash);
+        });
+        return;
+      }
       var seen = false;
       try { seen = window.sessionStorage.getItem("cw-uwagi-dotyk") === "1"; window.sessionStorage.setItem("cw-uwagi-dotyk", "1"); } catch (e) {}
       if (!seen) toast("Uwagi do makiety dodasz na komputerze.", false, 4000);

@@ -67,6 +67,29 @@
     media.addEventListener("loadedmetadata", syncVideo);
   }
 
+  /* --- przycisk „Dokumenty”: lista plików pod rzędem przycisków ------------- */
+  /* The same block stands in both CE-10 scripts. No button on the page -> no-op.
+     The list is open in the markup (the state without JS); it is closed here. */
+  var docsBtn = $("[data-params-docs]", sec);
+  var docsList = docsBtn && document.getElementById(docsBtn.getAttribute("aria-controls"));
+  if (docsBtn && docsList) {
+    var setDocs = function (open) {
+      docsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      docsList.hidden = !open;
+    };
+    setDocs(false);
+    docsBtn.addEventListener("click", function () { setDocs(docsList.hidden); });
+    document.addEventListener("click", function (e) {
+      if (!docsList.hidden && !docsBtn.contains(e.target) && !docsList.contains(e.target)) setDocs(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || docsList.hidden) return;
+      var inside = docsBtn.contains(document.activeElement) || docsList.contains(document.activeElement);
+      setDocs(false);
+      if (inside) docsBtn.focus();
+    });
+  }
+
   /* --- more rows than the sheet numbers ------------------------------------ */
   var rows = CX5.$$(".c5-params__row", sec);
   if (rows.length > 8) {

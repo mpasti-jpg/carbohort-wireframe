@@ -6,15 +6,6 @@
    (40-strona-www/porownanie-tresci-darka-2026-12-01.md). */
 window.CW_PROPOZYCJE = [
  {
-  "id": "P-01",
-  "strona": "home.html",
-  "kto": "Darek",
-  "tekst": "Preparaty do stymulacji nalistnej",
-  "gdzie": "#produkty-rosliny",
-  "darek": "Preparaty do stymulacji dolistnej, które wspierają metabolizm",
-  "dlaczego": "Zmieniłem na „nalistnej”, bo tak ustaliliśmy nazywać tę grupę na całej stronie."
- },
- {
   "id": "P-03",
   "strona": "home.html",
   "kto": "Darek",
@@ -22,33 +13,6 @@ window.CW_PROPOZYCJE = [
   "gdzie": "footer",
   "darek": "– autorstwo nieustalone, popularnie przypisywane tradycji rdzennych mieszkańców Ameryki",
   "dlaczego": "Dopisek stoi w stopce w osobnym wierszu pod cytatem, więc zapisałem go jako osobne zdanie."
- },
- {
-  "id": "P-04",
-  "strona": "produkty.html",
-  "kto": "Darek",
-  "tekst": "Wariant niefiltrowany dostarcza glebie pełniejszą frakcję materii organicznej, natomiast filtrowany umożliwia precyzyjną aplikację przez opryskiwacze, zraszacze i systemy fertygacyjne.",
-  "gdzie": "",
-  "darek": "Ten tekst do usunięcia",
-  "dlaczego": "Zostawiłem ten akapit, bo uwaga była przypięta do całej sekcji – jeśli dotyczyła właśnie jego, usunę go."
- },
- {
-  "id": "P-05",
-  "strona": "produkty.html",
-  "kto": "Darek",
-  "tekst": "CARBOHUMIC MAXI PLUS przeznaczony jest do wspierania wigoru, metabolizmu i aktywności fotosyntetycznej roślin, szczególnie w okresach intensywnego wzrostu oraz po wystąpieniu stresów abiotycznych, takich jak chłód, susza czy upały.",
-  "gdzie": "#gama-panel-nalistny",
-  "darek": "CARBOHUMIC MAXI PLUS przeznaczony jest do wspierania wigoru, metabolizmu i aktywności fotosyntetycznej roślin, szczególnie w okresach intensywnego wzrostu oraz po wystąpieniu stresów abiotycznych, takich jak chłód, susza czy upały.",
-  "dlaczego": "Postawiłem ten tekst pod „Warianty”, bo opisuje, czym różnią się MAXI PLUS i CALBOR – jeśli miał być pod „Dla kogo”, zamienię."
- },
- {
-  "id": "P-06",
-  "strona": "produkty.html",
-  "kto": "Darek",
-  "tekst": "CARBOHUMIC MAXI PLUS znajduje zastosowanie w szerokim zakresie upraw: od zbóż, rzepaku i kukurydzy, przez warzywa, po uprawy sadownicze, jagodowe i rośliny ozdobne.",
-  "gdzie": "#gama-panel-nalistny",
-  "darek": "CARBOHUMIC MAXI PLUS znajduje zastosowanie w szerokim zakresie upraw: od zbóż, rzepaku i kukurydzy, przez warzywa, po uprawy sadownicze, jagodowe i rośliny ozdobne.",
-  "dlaczego": "Postawiłem ten tekst pod „Dla kogo”, bo mówi o uprawach, jak w pozostałych grupach – jeśli miał być pod „Warianty”, zamienię."
  },
  {
   "id": "P-07",
@@ -187,112 +151,13 @@ window.CW_PROPOZYCJE = [
   "dlaczego": "Dopisałem „Carbohumic”, bo na stronie podajemy pełne nazwy produktów."
  },
  {
-  "id": "P-22",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Mata przychodzi bez otworów na rośliny i bez nacięć drenażowych.",
-  "gdzie": "#inwestycja",
-  "darek": "W drenażu dodać informację, że mata nie ma otworów na rośliny, ani nacięć drenażowych.",
-  "dlaczego": "Z Twojej wskazówki ułożyłem pełne zdanie i dopisałem, kiedy wykonać otwory."
- },
- {
-  "id": "P-23",
-  "strona": "carbomat-mata.html",
-  "kto": "Sylwia",
-  "tekst": "Minimum 5 sezonów na jednej macie",
-  "gdzie": "#zalety",
-  "darek": "",
-  "dlaczego": "Zostawiłem przewijany pas, a zamiast listy upraw wpisałem pięć faktów o macie z karty produktu – do akceptacji albo podmiany."
- },
- {
   "id": "P-24",
   "strona": "carbomat-mata.html",
   "kto": "Sylwia",
   "tekst": "Badania prowadzimy m.in. z Instytutem Ogrodniczym w Skierniewicach i SGGW, a technologię sprawdzamy w warunkach komercyjnych – w uprawie pomidora, ogórka i truskawki.",
   "gdzie": "#dowod-cta",
   "darek": "Sekcja: \"Doświadczenia i próby w gospodarstwach\" - zmiana na Publikacje naukowe. I przenosimy to pod ciemnozielone \"Co potwierdzają badania\". Tu usuwamy przycisk Kontakt z agronomem.",
-  "dlaczego": "Zostawiłem to zdanie, bo listy publikacji jeszcze od Was nie mam – podmienię je na tytuły, gdy je prześlecie."
- },
- {
-  "id": "P-25",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Mata uprawowa nowej generacji.",
-  "gdzie": "#hero",
-  "darek": "Nowa generacja mat uprawowych dla profesjonalistów",
-  "dlaczego": "Skróciłem tytuł, bo przy porządkowaniu projektu ograniczyłem nagłówki na górze stron do dwóch linii."
- },
- {
-  "id": "P-26",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Naturalne podłoże z młodego węgla brunatnego i włókna kokosowego, które aktywnie współtworzy środowisko wzrostu korzeni. Do upraw hydroponicznych i kontenerowych pod osłonami, sprzedaż od palety w górę.",
-  "gdzie": "#hero",
-  "darek": "Naturalne podłoże nowej generacji, oparte na młodym węglu brunatnym i włóknie kokosowym. Dzięki wysokiej zawartości substancji organicznych i humusowych nie jest jedynie podporą dla korzeni, lecz aktywnie współtworzy środowisko ich wzrostu. … zachowuje swoje właściwości przez wiele sezonów uprawowych.",
-  "dlaczego": "Skróciłem do dwóch zdań, bo pełny opis był za długi na pierwszy ekran – całość jest niżej na stronie."
- },
- {
-  "id": "P-27",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Parametry podłoża",
-  "gdzie": "#parametry",
-  "darek": "Standardowe parametry maty",
-  "dlaczego": "Zmieniłem nagłówek, bo tabela mówi już tylko o podłożu – worek i wymiary przeniosłem do modelu rękawa, jak prosiłeś."
- },
- {
-  "id": "P-28",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Worek rękawa odporny na promieniowanie UV – utrzymuje kształt i objętość podłoża przez cały, wieloletni cykl uprawy.",
-  "gdzie": "#inwestycja",
-  "darek": "",
-  "dlaczego": "Dopisałem krótkie objaśnienia, bo model rękawa pokazuje przy każdym elemencie tytuł i zdanie opisu – do akceptacji albo podmiany."
- },
- {
-  "id": "P-29",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Matę projektujemy na co najmniej 5 sezonów uprawy – bez straty w plonie i bez oznak chorób odglebowych. Część producentów prowadzi uprawę dłużej.",
-  "gdzie": "#inwestycja-karty",
-  "darek": "nawet 6 lat użytkowania … Doświadczenia u naszych producentów dowodzą skuteczną uprawę przez 6-8 kolejnych cykli uprawowych bez straty w plonie i bez oznak chorób odglebowych.",
-  "dlaczego": "Napisałem „minimum 5 sezonów”, bo tak ustaliłeś w lipcu – bez obietnicy „6 lat” i „6–8 cykli”."
- },
- {
-  "id": "P-30",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Podłoże, które aktywnie wspiera roślinę.",
-  "gdzie": "#czym-jest-scena",
-  "darek": "Podłoże, które aktywnie wspiera roślinę – nie tylko utrzymuje jej korzenie.",
-  "dlaczego": "Skróciłem nagłówek do dwóch linii, tak jak pozostałe nagłówki sekcji w projekcie."
- },
- {
-  "id": "P-31",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Większość podłoży bezglebowych jest chemicznie obojętna – utrzymuje korzenie, a składniki pokarmowe dostarcza dopiero pożywka. Mata Carbomat dzięki naturalnemu lignitowi tworzy aktywne biologicznie środowisko wzrostu.",
-  "gdzie": "#czym-jest-scena",
-  "darek": "Większość podłoży stosowanych w uprawach bezglebowych jest chemicznie obojętna. Ich zadaniem jest jedynie utrzymanie systemu korzeniowego, a wszystkie składniki pokarmowe muszą być dostarczane wraz z pożywką. Mata Carbomat, dzięki zawartości naturalnego lignitu, tworzy aktywne biologicznie środowisko wzrostu. Odkryj pięć właściwości, które wyróżniają go na tle tradycyjnych podłoży.",
-  "dlaczego": "Skróciłem do dwóch zdań, bo wprowadzenia pod nagłówkami sekcji mają w projekcie najwyżej dwa zdania."
- },
- {
-  "id": "P-32",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Substancje te wspierają odżywianie roślin, poprawiają warunki w strefie korzeniowej i tworzą korzystne środowisko dla zbilansowanej mikroflory wokół korzeni.",
-  "gdzie": "#czym-jest-scena",
-  "darek": "Substancje te wspierają procesy odżywiania roślin, poprawiają warunki w strefie korzeniowej i zwiększają efektywność wykorzystania składników pokarmowych. Tworzą również korzystne środowisko dla rozwoju zbilansowanej mikroflory wokół korzeni.",
-  "dlaczego": "Skróciłem, żeby tekst zmieścił się obok schematu – Twoja pełna wersja jest w oknie „więcej”."
- },
- {
-  "id": "P-33",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "pozwala kontrolować pH i EC oraz pracować w różnych systemach nawadniania. Dzięki wysokiej pojemności sorpcyjnej działa też jak naturalny bufor, który ogranicza stres roślin przy chwilowych zaburzeniach, takich jak przegrzanie maty czy przerwa w dostawie wody.",
-  "gdzie": "#czym-jest-scena",
-  "darek": "umożliwia kontrolę parametrów takich jak pH i EC oraz pracę w różnych systemach nawadniania i technologiach uprawowych. Jednocześnie, dzięki wysokiej pojemności sorpcyjnej, działa jak naturalny bufor ograniczający stres roślin w okresach chwilowych zaburzeń, takich jak przegrzanie lub wychłodzenie maty, przerwy w dostawie wody czy krótkotrwałe acz skokowe wahania chemiczne w strefie korzeniowej.",
-  "dlaczego": "Skróciłem, żeby tekst zmieścił się obok schematu – Twoja pełna wersja jest w oknie „więcej”."
+  "dlaczego": "Lista trzech publikacji stoi już pod spodem. To zdanie zostawiłem jako wprowadzenie do listy – jeśli wolicie samą listę, usunę je."
  },
  {
   "id": "P-34",
@@ -302,33 +167,6 @@ window.CW_PROPOZYCJE = [
   "gdzie": "#zastepujesz-panel-welna",
   "darek": "Wg obliczeń LCA producenta 109 vs 3934 kg CO₂/t",
   "dlaczego": "Napisałem „naszych”, bo na całej stronie mówicie o obliczeniach LCA w pierwszej osobie – producentem jest Carbohort."
- },
- {
-  "id": "P-35",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Minimum 5 sezonów wobec 1–2 cykli kokosu; wg naszych opracowań kolejne cykle bywają wydajniejsze.",
-  "gdzie": "#zastepujesz-panel-kokos",
-  "darek": "5+ sezonów wobec 1-2 cykli kokosu; wg opracowania producenta kolejne cykle bywają wydajniejsze.",
-  "dlaczego": "Napisałem „minimum 5 sezonów”, jak ustaliłeś w lipcu, i „naszych”, bo na stronie mówicie o sobie w pierwszej osobie."
- },
- {
-  "id": "P-36",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "odporna na ekstrema temperatury – temperatura podłoża utrzymywana do 28°C",
-  "gdzie": "#co-zastepujesz-tabela",
-  "darek": "",
-  "dlaczego": "Dopisałem 28°C z karty technicznej maty – tę samą wartość podaję w parametrach podłoża."
- },
- {
-  "id": "P-37",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Ślad węglowy gotowego produktu",
-  "gdzie": "#co-zastepujesz-tabela",
-  "darek": "",
-  "dlaczego": "Dopisałem ten wiersz z Waszej analizy LCA, bo ślad węglowy to jedna z głównych przewag maty – do akceptacji albo usunięcia."
  },
  {
   "id": "P-38",
@@ -349,24 +187,6 @@ window.CW_PROPOZYCJE = [
   "dlaczego": "Zostawiłem Twoje tytuły i główne liczby, a opisy streściłem w jednym zdaniu, żeby okno dało się przeczytać na raz."
  },
  {
-  "id": "P-40",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Zalej matę czystą wodą, bez nawozów i kwasów, do pełnego nasycenia, aż woda przykryje powierzchnię podłoża (około 8 dm³). Nie wykonuj wcześniej otworów drenażowych ani na nasadzenia roślin, ponieważ podłoże może wypływać wierzchem.",
-  "gdzie": "#przygotowanie-01",
-  "darek": "Prawidłowe nawodnienie początkowe ma absolutnie kluczowe znaczenie dla utrzymania optymalnej wilgotności przez cały cykl uprawowy. Pierwsze nawodnienie wykonaj czystą wodą, bez dodatku nawozów czy kwasów. Matę należy zalać do pełnego nasycenia, tak aby woda równomiernie wypełniła całe podłoże i przykryła jego powierzchnię. Mata przyjmuje około 8 dm³ wody.",
-  "dlaczego": "Skróciłem do dwóch zdań, bo na slajdzie kroku obok zdjęcia mieszczą się dwa zdania."
- },
- {
-  "id": "P-41",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Dopiero po 72 godzinach wykonaj 2 skośne nacięcia po 2–3 cm na dłuższych bokach rękawa.",
-  "gdzie": "#przygotowanie-03",
-  "darek": "Dopiero po 72 h wykonaj 2 skośne otwory drenażowe. Nacięcia po 2-3 cm na dłuższych bokach rękawa.",
-  "dlaczego": "Połączyłem w jedno zdanie, bo na slajdzie mieszczą się dwa, a pierwsze to Twoja informacja o braku otworów w macie."
- },
- {
   "id": "P-42",
   "strona": "carbomat-mata.html",
   "kto": "Darek",
@@ -376,49 +196,13 @@ window.CW_PROPOZYCJE = [
   "dlaczego": "Dopisałem krótki nagłówek, bo w tym miejscu nie było Twojego tytułu – do akceptacji albo podmiany."
  },
  {
-  "id": "P-43",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Cena zakupu to tylko część kosztów. O oszczędnościach decyduje cały cykl życia podłoża.",
-  "gdzie": "#sezon",
-  "darek": "Cena zakupu to tylko część kosztów prowadzenia uprawy. O rzeczywistych oszczędnościach decyduje cały cykl życia podłoża.",
-  "dlaczego": "Skróciłem przy przebudowie sekcji na jedną listę sześciu kroków, żeby wprowadzenie było krótsze."
- },
- {
-  "id": "P-44",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Program nawożenia na ten czas układa nasz agronom – to moment, w którym warto z nim pracować najbliżej.",
-  "gdzie": "#sezon-01-panel",
-  "darek": "Pierwszy rok jest tak naprawdę okresem stabilizacji maty. Carbomat zachowuje swoje właściwości użytkowe przez okres co najmniej 5 lat, ograniczając konieczność częstej wymiany podłoża. W trakcie eksploatacji lignit utrzymuje swoje właściwości chemiczno-fizyczne, co korzystnie wpływa na warunki prowadzenia kolejnych cykli uprawowych.",
-  "dlaczego": "„Co najmniej 5 lat” przeniosłem do kroku „Płacisz raz”, żeby się nie powtarzało, a dopisałem, kiedy warto pracować z agronomem."
- },
- {
   "id": "P-45",
   "strona": "carbomat-mata.html",
   "kto": "Darek",
   "tekst": "Mata Carbomat może być użytkowana przez co najmniej 5 lat. Oznacza to jeden zakup zamiast corocznej wymiany podłoża oraz znacznie niższe koszty transportu.",
   "gdzie": "#sezon-02-panel",
   "darek": "Płacisz raz – korzystasz przez lata … Mata Carbomat może być użytkowana przez co najmniej 5 lat (i więcej cykli uprawowych). Oznacza to jeden zakup zamiast corocznej wymiany podłoża oraz znacznie niższe koszty transportu w całym okresie użytkowania.",
-  "dlaczego": "Skróciłem przy łączeniu powtarzających się kroków sekcji, a pod spodem dopisałem odesłanie do badań SGGW o ponownym użyciu mat."
- },
- {
-  "id": "P-46",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Po zakończeniu użytkowania mata nie staje się odpadem. Podłoże może zostać wykorzystane jako kondycjoner gleby lub podłoży – tak samo jak sypki CARBOMAT ECO, który jest tym samym surowcem w wersji doglebowej – albo odsprzedane producentom rolnym, szkółkom roślin ozdobnych, firmom zakładającym tereny zieleni, sadownikom czy bezpośrednio nam.",
-  "gdzie": "#sezon-06-panel",
-  "darek": "Po zakończeniu użytkowania mata nie staje się odpadem. Skoro palić węglem już nie można, podłoże może zostać wykorzystane jako wartościowy polepszacz gleby lub odsprzedana producentom rolnym, szkółkom roślin ozdobnych, firmom zakładającym tereny zieleni, sadownikom czy… bezpośrednio nam 😊",
-  "dlaczego": "Połączyłem ten krok z powtarzającym się „Po zakończeniu użytkowania” i dopisałem CARBOMAT ECO, bo to ten sam surowiec w wersji doglebowej."
- },
- {
-  "id": "P-47",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Mata Carbomat powstała do upraw hydroponicznych i kontenerowych w szklarniach i tunelach, ale to samo podłoże sprawdza się też w doniczkach, np. przy malinach. Zamówienia realizujemy od palety w górę.",
-  "gdzie": "#dla-kogo",
-  "darek": "Co prawda mata CARBOMAT jest przeznaczone do profesjonalnej uprawy hydroponicznej i kontenerowej w szklarniach oraz tunelach, ale sprawdza się również w uprawach doniczkowych np. malin.",
-  "dlaczego": "Skróciłem do dwóch zdań jak inne wprowadzenia na stronach i poprawiłem składnię („mata … jest przeznaczone”)."
+  "dlaczego": "Skróciłem przy łączeniu powtarzających się kroków sekcji."
  },
  {
   "id": "P-48",
@@ -612,15 +396,6 @@ window.CW_PROPOZYCJE = [
   "dlaczego": "Skróciłem, bo w sklepie pas dla profesjonalistów ma jedno zdanie – Twój pełny tekst stoi na stronie CARBOMAT ECO."
  },
  {
-  "id": "P-69",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Minimum 5 sezonów użytkowania",
-  "gdzie": "",
-  "darek": "nawet 6 lat użytkowania",
-  "dlaczego": "Napisałem „minimum 5 sezonów”, bo tak ustaliłeś w lipcu – bez obietnicy „6 lat”."
- },
- {
   "id": "P-70",
   "strona": "carbomat-mata.html",
   "kto": "Darek",
@@ -630,24 +405,6 @@ window.CW_PROPOZYCJE = [
   "dlaczego": "Dopisałem szósty tytuł, bo podsumowuje badania nad ponownym użyciem mat – do akceptacji albo usunięcia."
  },
  {
-  "id": "P-71",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Ponowne użycie mat bez straty plonu i jakości potwierdziły niezależne badania SGGW – szczegóły w sekcji Dowód.",
-  "gdzie": "",
-  "darek": "",
-  "dlaczego": "Dopisałem odesłanie do badań, żeby było widać, skąd ta obietnica – do akceptacji albo usunięcia."
- },
- {
-  "id": "P-72",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Rok pierwszy: podłoże wchodzi w rytm uprawy",
-  "gdzie": "",
-  "darek": "",
-  "dlaczego": "Tytuł kroku napisałem przy łączeniu sekcji w jedną listę kroków – do akceptacji albo podmiany."
- },
- {
   "id": "P-73",
   "strona": "carbomat-mata.html",
   "kto": "Darek",
@@ -655,24 +412,6 @@ window.CW_PROPOZYCJE = [
   "gdzie": "",
   "darek": "Płacisz raz – korzystasz przez lata",
   "dlaczego": "Zamiast półpauzy dałem przecinek, jak w pozostałych tytułach kroków."
- },
- {
-  "id": "P-74",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Po zakończeniu użytkowania: polepszacz gleby",
-  "gdzie": "",
-  "darek": "Podłoże, które zachowuje wartość",
-  "dlaczego": "Zmieniłem tytuł, bo połączyłem dwa kroki o końcu użytkowania maty w jeden."
- },
- {
-  "id": "P-75",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "80% frakcje lignitu + 20% krótkie włókno kokosowe",
-  "gdzie": "",
-  "darek": "80% frakcje lignitu + krótkie włókno kokosowe 20%",
-  "dlaczego": "Ustawiłem obie liczby przed nazwami, żeby skład czytało się jednakowo."
  },
  {
   "id": "P-76",

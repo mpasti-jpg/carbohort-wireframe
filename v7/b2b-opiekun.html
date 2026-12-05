@@ -69,7 +69,6 @@
               <label class="wf-label" for="op-temat">Temat</label>
               <select class="wf-select" id="op-temat" name="temat">
                 <option value="pytanie">pytanie o zamówienie</option>
-                <option value="negocjacja">chcę negocjować warunki zamówienia</option>
                 <option value="anulowanie">prośba o anulowanie zamówienia</option>
                 <option value="dostawa">dostawa</option>
                 <option value="inne">inne</option>
@@ -117,9 +116,10 @@
 
 <script src="ce/CE-50-formularz.js"></script>
 <script>
-/* Prefill from the address: ?temat=negocjacja|anulowanie|…&zamowienie=2000000xxx
+/* Prefill from the address: ?temat=pytanie|anulowanie|…&zamowienie=2000000xxx
    (links "Napisz do opiekuna w sprawie zamówienia" and "Poproś o anulowanie"
-   in the order details). Unknown values leave the fields as they are. */
+   in the order details). Unknown values (also the retired negotiation topic)
+   leave the fields as they are, so the default topic stays. */
 (function () {
   "use strict";
   var p = new URLSearchParams(window.location.search);

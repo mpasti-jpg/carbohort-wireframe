@@ -37,29 +37,22 @@
 /* ===== 40 · Co zastępujesz – two tabs and one table (spec §21.4, §23) =====
    Round of 02.11.2026 (Figma map 3:415): CE-21 variant `taby` shows one
    substrate at a time (ce/CE-21-dwie-kolumny-przewag.css/.js). The full
-   three-substrate table lives in a single-page lightbox (block 55); without JS
-   it stands in the flow, between the button and the CTA row. ---------------- */
+   three-substrate table and the button that opened it were removed on
+   05.12.2026 (U-296). ------------------------------------------------------- */
 
 /* --- Row with the button that opens a table in its lightbox ----------------
-   Shared by this chapter and by "Analiza podłoża": centred like the section
-   heads, at the distance from the block above that the table used to keep in
-   each of the two chapters. */
+   Used by "Analiza podłoża" (the row of this chapter left with the table,
+   05.12.2026): centred like the section heads, at the distance from the block
+   above that the table used to keep. */
 .c5-mt-open{justify-content:center;margin-top:clamp(2rem,4vw,3rem);}
-#co-zastepujesz .c5-mt-open{margin-top:clamp(2.5rem,5vw,4rem);}
 
-/* --- Table of all three substrates (from the base page's inline <style>) ----
-   Wider than a phone on purpose (11 rows × 4 columns), so it scrolls inside
-   `.cw-scrollx`; the wrapper is a plain block, so neither the page nor the
-   lightbox panel ever scrolls sideways. The top margin counts in the flow
-   only (no JS); inside the overlay the panel sets the distances. */
-.c5-cmp2__table{margin-top:clamp(2.5rem,5vw,4rem);}
 /* The caption is part of the table, so by default it is as wide as the table
-   and on a phone most of it would run out of sight. Both table wrappers (this
-   one and the one in "Analiza podłoża") are size containers: the caption takes
-   the width that is actually visible and stays in place while the table
-   scrolls sideways. Without container units the declaration is dropped and the
-   caption scrolls with the table. */
-.c5-cmp2__table,.c5-mt-tblwrap{container-type:inline-size;}
+   and on a phone most of it would run out of sight. The table wrapper of
+   "Analiza podłoża" is a size container: the caption takes the width that is
+   actually visible and stays in place while the table scrolls sideways.
+   Without container units the declaration is dropped and the caption scrolls
+   with the table. */
+.c5-mt-tblwrap{container-type:inline-size;}
 /* The two tables are CE-22 variants `porownanie` and `wartosci` (ce/CE-22-tabela.css). */
 
 /* --- CTA row of the chapter (the base page's `.c5-alert`, no placeholder) --- */
@@ -142,6 +135,12 @@
 
 /* --- Pas „Publikacje naukowe” pod nagłówkiem sekcji (spec §21.5 pkt 4, §25) */
 /* The band is CE-23 `--z-naglowkiem`: ce/CE-23-pas-cta.css. */
+/* 05.12.2026 (U-300, AC 74848): the list of three papers inside the band takes the
+   full width of the text column and the text colour of the band; the rows keep
+   the hairlines of `.c5-mt-pubs` (block 55 above). */
+#dowod-cta .c5-mt-pubs{align-self:stretch;margin-top:var(--ch-space-2);}
+#dowod-cta .c5-mt-pubs li{border-top-color:color-mix(in srgb,var(--ch-text-primary) 25%,transparent);font-size:var(--ch-type-small-size);line-height:var(--ch-type-small-lh);color:var(--ch-text-primary);overflow-wrap:anywhere;}
+#dowod-cta .c5-mt-pubs li:first-child{border-top:1px solid color-mix(in srgb,var(--ch-text-primary) 25%,transparent);}
 
 /* --- Lightbox windows (CE-25): the window shell, the pages and the footer of
    the three boxes of this page live in ce/CE-25-lightbox.css (`c5-lb`, variant

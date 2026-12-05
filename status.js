@@ -3,7 +3,7 @@
 window.CW_STATUS = {
   "meta": {
     "wersja": "0.2.0",
-    "zaktualizowano": "2026-12-01",
+    "zaktualizowano": "2026-12-05",
     "projektAC": 837,
     "bazaAC": "https://pm.bizwebstudio.pl/projects/837/tasks/",
     "live": "https://mpasti-jpg.github.io/carbohort-wireframe/v7/",
@@ -171,7 +171,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31562,
-      "data": "01.12"
+      "data": "05.12"
     },
     "produkty.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -185,7 +185,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31789,
-      "data": "01.12"
+      "data": "05.12"
     },
     "produkty-katalog.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -214,7 +214,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31223,
-      "data": "30.11"
+      "data": "05.12"
     },
     "carbomat-mata.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -228,7 +228,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31563,
-      "data": "01.12"
+      "data": "05.12"
     },
     "carbohumic-doglebowy.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -270,7 +270,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31565,
-      "data": "07.11"
+      "data": "05.12"
     },
     "kukurydza.html": {
       "sekcja": "3. Rodzaje upraw",
@@ -601,7 +601,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "06.11"
+      "data": "05.12"
     },
     "checkout.html": {
       "sekcja": "9. Sklep",
@@ -635,7 +635,7 @@ window.CW_STATUS = {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Logowanie",
       "stan": {
-        "makieta": null,
+        "makieta": "w-przygotowaniu",
         "tresc": null,
         "projekt": null,
         "media": null,
@@ -649,7 +649,7 @@ window.CW_STATUS = {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Wniosek o konto PRO",
       "stan": {
-        "makieta": null,
+        "makieta": "w-przygotowaniu",
         "tresc": null,
         "projekt": null,
         "media": null,
@@ -663,7 +663,7 @@ window.CW_STATUS = {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Panel – Pulpit",
       "stan": {
-        "makieta": null,
+        "makieta": "w-przygotowaniu",
         "tresc": null,
         "projekt": null,
         "media": null,
@@ -671,13 +671,13 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31514,
-      "data": "01.12"
+      "data": "05.12"
     },
     "b2b-zamow.html": {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Panel – Zamów",
       "stan": {
-        "makieta": null,
+        "makieta": "w-przygotowaniu",
         "tresc": null,
         "projekt": null,
         "media": null,
@@ -685,13 +685,13 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "01.12"
+      "data": "05.12"
     },
     "b2b-dostawa.html": {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Panel – Dostawa i płatność",
       "stan": {
-        "makieta": null,
+        "makieta": "w-przygotowaniu",
         "tresc": null,
         "projekt": null,
         "media": null,
@@ -699,13 +699,13 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "01.12"
+      "data": "05.12"
     },
     "potwierdzenie-b2b.html": {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Panel – Zamówienie",
       "stan": {
-        "makieta": null,
+        "makieta": "w-przygotowaniu",
         "tresc": null,
         "projekt": null,
         "media": null,
@@ -713,13 +713,13 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "01.12"
+      "data": "05.12"
     },
     "b2b-zamowienia.html": {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Panel – Zamówienia",
       "stan": {
-        "makieta": null,
+        "makieta": "w-przygotowaniu",
         "tresc": null,
         "projekt": null,
         "media": null,
@@ -727,7 +727,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": null,
-      "data": "01.12"
+      "data": "05.12"
     },
     "b2b-uzgodnienie.html": {
       "sekcja": "10. Platforma B2B",
@@ -765,7 +765,21 @@ window.CW_STATUS = {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Panel – Dokumenty",
       "stan": {
-        "makieta": null,
+        "makieta": "w-przygotowaniu",
+        "tresc": null,
+        "projekt": null,
+        "media": null,
+        "infografiki": null,
+        "wdrozenie": null
+      },
+      "ac": null,
+      "data": "05.12"
+    },
+    "b2b-opiekun.html": {
+      "sekcja": "10. Platforma B2B",
+      "nazwa": "Panel – Opiekun",
+      "stan": {
+        "makieta": "w-przygotowaniu",
         "tresc": null,
         "projekt": null,
         "media": null,
@@ -774,20 +788,6 @@ window.CW_STATUS = {
       },
       "ac": null,
       "data": "01.12"
-    },
-    "b2b-opiekun.html": {
-      "sekcja": "10. Platforma B2B",
-      "nazwa": "Panel – Opiekun",
-      "stan": {
-        "makieta": null,
-        "tresc": null,
-        "projekt": null,
-        "media": null,
-        "infografiki": null,
-        "wdrozenie": null
-      },
-      "ac": null,
-      "data": "30.11"
     },
     "admin.html": {
       "sekcja": "10. Platforma B2B",

@@ -134,7 +134,5 @@
 })();
 
 /* ===== 80 · Kiedy stosować =================================================
-   29.10.2026: the two photographic panels (CE-38) gave way to CE-22 z-przyciskami;
-   the parallax of its frames lives in ce/CE-22-tabela.js and the entrance of the
-   rows in the stagger tool of ce/00-base.js, so this page has no code here. */
+   05.12.2026 (U-329): the section #sezon left the page; no code here. */
 

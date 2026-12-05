@@ -58,7 +58,7 @@
       ]
     },
     "carbomat-eco-sciolka": {
-      id: "carbomat-eco-sciolka", name: "Carbomat Eco Ściółka pH 4,5–5,0", meta: "sypki · ściółka · frakcja 8–20 mm",
+      id: "carbomat-eco-sciolka", name: "Carbomat Eco Ściółka pH 4,5–5,0", meta: "sypki · ściółka · frakcja 4–8 mm",
       img: "img/opakowania/worek_20l.png", url: "pdp.html",
       short: "Grubsza frakcja do rozsypania warstwą 3–5 cm, bez mieszania. W przeciwieństwie do kory nie powoduje głodu azotowego.",
       packs: [

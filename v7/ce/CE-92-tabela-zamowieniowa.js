@@ -5,9 +5,10 @@
    quantities and amounts written there.
 
    Prices of a row (net, in grosze)
-   - data-progi="1:51000;20:48000;50:45000" – quantity tiers "from:price";
-     the unit price is the price of the highest tier the quantity reaches
-     (quantity 0 shows the first tier); every row is counted on its own,
+   - data-progi="1:51000;20:48000;50:45000" – the base price (from 1 pc.)
+     and at most two quantity tiers "from:price"; the unit price is the
+     price of the highest tier the quantity reaches; every row is counted on
+     its own; a row with the base price alone has no tiers,
    - data-cena-dla-ciebie-gr (+ data-dla-ciebie-do, ISO date, information
      only) – "price for you": beats the tiers whatever the quantity; the page
      carries it only while it is valid,
@@ -16,11 +17,14 @@
 
    What it does
    - quantity stepper 0–999 (cws-qty gives the look, the handling lives here),
-   - unit price in .c5-order__mine, the reached tier marked (.c5-order__tier
-     [data-od] gets is-on; not on an unavailable row) and the hint to the next tier in .c5-order__hint
-     ("Dobierz N szt. – zapłacisz X zł za szt."; none with "price for you",
-     for an unavailable row or at quantity 0); while the hint shows, the
-     quantity field is described by it (aria-describedby),
+   - .c5-order__mine keeps the base price of the row (or the "price for
+     you"); the tier sentences under it stand in the HTML, the reached one is
+     marked (.c5-order__tier[data-od] gets is-on; not on an unavailable row);
+     the hint in .c5-order__hint says how many pieces are missing to the next
+     tier and its price ("Dobierz N szt. do ceny X zł za szt."; none with "price for
+     you", for an unavailable row, at quantity 0, on the last tier or in a
+     row without tiers); while the hint shows, the quantity field is
+     described by it (aria-describedby),
    - row value, number of items, net and gross total – integers in grosze,
      from the unit prices above; gross = net + VAT from data-vat rounded to
      one grosz,
@@ -34,8 +38,8 @@
      "clear filters" button,
    - order panel: one line per row with a quantity (.c5-order__lines), in the
      order the rows were added; each line has its own stepper bound to the
-     row, the unit price, the value, the short hint to the next tier
-     (.c5-order__line-hint) and a remove button; the line name brings the row into
+     row, the unit price, the value and a remove button (no hint to the next
+     tier here – it stands only under the quantity of the row); the line name brings the row into
      view (clears filters if they hide it) and focuses its quantity,
    - below 1200 px the panel is a dock at the bottom: the toggle button opens
      and closes the item list,
@@ -59,6 +63,8 @@
   var LIVE_DELAY = 400;
   var NBSP = "\u00a0";
   var WIDE = "(min-width: 1200px)";
+  /* hint to the next tier: "Dobierz N szt. do ceny X zł za szt." */
+  var HINT_A = "Dobierz ", HINT_B = " do ceny ", HINT_C = " za" + NBSP + "szt.";
 
   /* 1294572 -> "12 945,72 zł" (non-breaking spaces) */
   function fmt(gr) {
@@ -222,15 +228,8 @@
       var plus = li.querySelector('.cws-qty__b[data-krok="1"]');
       var del = li.querySelector(".c5-order__line-del");
       var link = li.querySelector(".c5-order__line-name");
-      var lh = li.querySelector(".c5-order__line-hint");
-      if (!lh) {
-        lh = document.createElement("span");
-        lh.className = "c5-order__line-hint";
-        lh.hidden = true;
-        li.insertBefore(lh, del || null);
-      }
       r.line = { el: li, input: inp, val: li.querySelector(".c5-order__line-val"),
-        pack: li.querySelector(".c5-order__line-pack"), hint: lh };
+        pack: li.querySelector(".c5-order__line-pack") };
       if (minus) minus.addEventListener("click", function () { setQty(r, qtyOf(r.input) - 1); });
       if (plus) plus.addEventListener("click", function () { setQty(r, qtyOf(r.input) + 1); });
       if (inp) {
@@ -285,7 +284,6 @@
           '<button type="button" class="cws-qty__b" data-krok="1">+</button>' +
         "</div>" +
         '<span class="c5-order__line-val"></span>' +
-        '<span class="c5-order__line-hint" hidden></span>' +
         '<button type="button" class="c5-order__line-del"><svg class="wf-icon" aria-hidden="true"><use href="#ti-x"></use></svg></button>';
       li.querySelector(".c5-order__line-name").textContent = r.name;
       li.querySelector('[data-krok="-1"]').setAttribute("aria-label", "Zmniejsz ilość: " + full);
@@ -309,13 +307,9 @@
       if (q > 0 && !r.off) {
         if (!r.line) lines.appendChild(makeLine(r));
         if (r.line.input && document.activeElement !== r.line.input) r.line.input.value = String(q);
-        var u = unitOf(r, q), nx = nextOf(r, q);
+        var u = unitOf(r, q);
         if (r.line.val) r.line.val.textContent = fmt(q * u);
         if (r.line.pack) r.line.pack.textContent = r.pack + " · " + fmt(u) + (r.own > 0 ? " · cena dla Ciebie" : "");
-        if (r.line.hint) {
-          r.line.hint.textContent = nx ? "Dobierz " + nx.brak + NBSP + "szt. – " + fmt(nx.gr) + " za" + NBSP + "szt." : "";
-          r.line.hint.hidden = !nx;
-        }
         var lm = r.line.el.querySelector('[data-krok="-1"]');
         var lp = r.line.el.querySelector('[data-krok="1"]');
         if (lm) lm.removeAttribute("aria-disabled");
@@ -325,24 +319,27 @@
         r.line = null;
       } else if (r.line) {
         if (r.line.val) r.line.val.textContent = fmt(0);
-        if (r.line.hint) { r.line.hint.textContent = ""; r.line.hint.hidden = true; }
       }
     }
 
-    /* --- Unit price, reached tier and hint of a row ----------------------- */
+    /* --- Base price, reached tier and hint of a row ----------------------- */
     function showPrice(r, q) {
-      var u = unitOf(r, q), t = tierOf(r, q), nx = nextOf(r, q);
-      if (r.mine) r.mine.textContent = fmt(u);
+      var t = tierOf(r, q), nx = nextOf(r, q);
+      if (r.mine) r.mine.textContent = fmt(r.own > 0 ? r.own : r.tiers[0].gr);
       r.tierEls.forEach(function (el) {
         el.classList.toggle("is-on", !(r.own > 0) && !r.off && parseInt(el.getAttribute("data-od"), 10) === t.od);
       });
       if (!r.hint) return;
-      var text = nx ? "Dobierz " + nx.brak + NBSP + "szt. – zapłacisz " + fmt(nx.gr) + " za" + NBSP + "szt." : "";
+      var text = nx ? HINT_A + nx.brak + NBSP + "szt." + HINT_B + fmt(nx.gr) + HINT_C : "";
       if (text !== r.hintText || r.hint.hidden === !!nx) {
         r.hintText = text;
         if (nx) {
-          r.hint.innerHTML = "<b></b> – zapłacisz " + fmt(nx.gr) + " za" + NBSP + "szt.";
-          r.hint.firstChild.textContent = "Dobierz " + nx.brak + NBSP + "szt.";
+          r.hint.textContent = "";
+          r.hint.appendChild(document.createTextNode(HINT_A));
+          var b = document.createElement("b");
+          b.textContent = nx.brak + NBSP + "szt.";
+          r.hint.appendChild(b);
+          r.hint.appendChild(document.createTextNode(HINT_B + fmt(nx.gr) + HINT_C));
         } else {
           r.hint.textContent = "";
         }

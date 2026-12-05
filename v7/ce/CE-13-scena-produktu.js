@@ -48,6 +48,14 @@
    groups the articles of a parent, marks every one but the current is-behind
    (its stage fades out under the current one) and gives the outro – the clear
    photo before the board lets go – to the last product only.
+   Variant kroki (.c5-use--kroki, round of 05.12.2026, U-256 / U-257): a frame may
+   hold several steps (.c5-use__krok inside .c5-use__desc--kroki) shown one at a
+   time in the same place. Such a frame gets a hold of its own – steps ×
+   --use-step-hold – and the scroll inside it picks the step (is-cur on the
+   current one, is-gone on the ones before it); with the list the four leaves
+   follow the same stretch, one per quarter, so four steps are one leaf each.
+   Frames with fewer than two steps and every scene without the class keep the
+   arithmetic above unchanged.
    No markup -> no-op. ======================================================= */
 (function () {
   "use strict";
@@ -82,13 +90,30 @@
           OUTRO: cvar(cs, "--use-outro", .35), DOCK: cvar(cs, "--use-dock", -.5),
           stageH: 0, docked: null, ui: null, act: -1, uiTimer: 0, mids: {},
           list: art.classList.contains("c5-use--lista"), GAP: cvar(cs, "--use-list-gap", 20),
-          listH: [], listAct: -1, leaves: -1
+          listH: [], listAct: -1, leaves: -1,
+          kroki: art.classList.contains("c5-use--kroki"), SHOLD: cvar(cs, "--use-step-hold", .7),
+          steps: null, starts: null, holds: null
         };
+    /* kroki: the steps of every frame and the hold each frame gets – steps ×
+       SHOLD when there are two or more, the plain hold otherwise */
+    if (it.kroki) {
+      it.steps = crops.map(function (c) { return $$(".c5-use__krok", c); });
+      if (it.steps.some(function (st) { return st.length > 1; })) {
+        var at = it.INTRO;
+        it.starts = []; it.holds = [];
+        it.steps.forEach(function (st) {
+          var h = st.length > 1 ? st.length * it.SHOLD : it.HOLD;
+          it.starts.push(at); it.holds.push(h); at += h;
+        });
+      } else { it.kroki = false; it.steps = null; }
+    }
     crops.forEach(function (c, i) {
       /* how many tab lines stand below this one – the tabs are a single column
          growing upwards from the bottom edge of the scene */
       c.style.setProperty("--tabi", String(n - 1 - i));
-      it.mids[c.getAttribute("data-use-crop")] = it.INTRO + it.HOLD * (i + .5);
+      /* kroki: a tab of a frame with steps leads to the middle of its first step */
+      it.mids[c.getAttribute("data-use-crop")] = !it.kroki ? it.INTRO + it.HOLD * (i + .5)
+        : it.starts[i] + (it.steps[i].length > 1 ? it.SHOLD : it.holds[i]) * .5;
     });
     return it;
   }).filter(function (it) { return it.n > 0 && it.track && it.stage; });
@@ -104,9 +129,42 @@
   groups.forEach(function (g) {
     g.items.forEach(function (it, k) {
       it.last = k === g.items.length - 1;
-      it.run = it.INTRO + it.HOLD * it.n + (it.last ? it.OUTRO : 0);
+      it.run = endOf(it) + (it.last ? it.OUTRO : 0);
     });
   });
+
+  /* where frame i starts and where the last one ends, in screens; a scene
+     without steps keeps the even holds */
+  function startOf(it, i) { return it.kroki ? it.starts[i] : it.INTRO + it.HOLD * i; }
+  function holdOf(it, i) { return it.kroki ? it.holds[i] : it.HOLD; }
+  function endOf(it) { return it.kroki ? it.starts[it.n - 1] + it.holds[it.n - 1] : it.INTRO + it.HOLD * it.n; }
+  function actOf(it, s) {
+    if (!it.kroki) return clamp(Math.floor((s - it.INTRO) / it.HOLD), 0, it.n - 1);
+    var a = 0;
+    for (var i = 1; i < it.n; i++) if (s >= it.starts[i]) a = i;
+    return a;
+  }
+  /* kroki: the step of every frame – the scroll picks it inside the current
+     frame, the frames above stand on their last step, the ones below on the first */
+  function stepFrame(it, s, a) {
+    it.crops.forEach(function (c, i) {
+      var st = it.steps[i], m = st.length;
+      if (m < 2) return;
+      var k = i < a ? m - 1 : i > a ? 0 : clamp(Math.floor((s - it.starts[i]) / it.SHOLD), 0, m - 1);
+      if (c._cxStep === k) return;
+      c._cxStep = k;
+      st.forEach(function (el, j) {
+        el.classList.toggle("is-cur", j === k);
+        el.classList.toggle("is-gone", j < k);
+      });
+    });
+  }
+  function stepClear(it) {
+    it.crops.forEach(function (c, i) {
+      c._cxStep = undefined;
+      it.steps[i].forEach(function (el) { el.classList.toggle("is-cur", false); el.classList.toggle("is-gone", false); });
+    });
+  }
 
   /* lista: y of every name against the bottom line of its crop, for the open term a;
      with is-all every name stands in one column ending on the bottom line */
@@ -136,6 +194,10 @@
   }
   function listFrame(it, s, a) {
     var k = clamp(Math.floor(((s - it.INTRO - it.HOLD * a) / it.HOLD) * LEAF_STEPS), 0, LEAF_STEPS - 1);
+    /* kroki: in a frame with steps the leaves follow the steps – one per quarter of
+       its hold, the first one from the start; its other frames keep the five parts */
+    if (it.kroki && it.steps[a].length > 1) k = clamp(Math.floor(((s - it.starts[a]) / it.holds[a]) * 4) + 1, 1, 4);
+    else if (it.kroki) k = clamp(Math.floor(((s - it.starts[a]) / it.holds[a]) * LEAF_STEPS), 0, LEAF_STEPS - 1);
     if (a !== it.listAct) { it.listAct = a; it.leaves = -1; listPlace(it, a); }
     if (k === it.leaves) return;
     it.leaves = k;
@@ -195,8 +257,8 @@
   function apply(it, s, first) {
     var docked = s >= it.DOCK,
         /* a product before the last hands the board over with its writing on */
-        end = it.last ? it.INTRO + it.HOLD * it.n : Infinity,
-        act = clamp(Math.floor((s - it.INTRO) / it.HOLD), 0, it.n - 1),
+        end = it.last ? endOf(it) : Infinity,
+        act = actOf(it, s),
         ui = docked && s < end;
     if (first) instant(it);
     if (docked !== it.docked) {
@@ -205,6 +267,7 @@
     }
     setFrame(it, act);
     if (it.list) listFrame(it, s, act);
+    if (it.kroki) stepFrame(it, s, act);
     /* the writing waits only right after the dock threshold; coming back from
        the outro it returns at once */
     setUi(it, ui, first || !ui || s > it.DOCK + it.INTRO);
@@ -213,8 +276,8 @@
        20.10.2026 (owner): the direction is reversed – the photo travels up the
        frame while the page scrolls down, and back down when it scrolls up. */
     for (var i = 0; i < it.layers.length; i++) {
-      var a = i === 0 ? it.DOCK : it.INTRO + it.HOLD * i,
-          b = it.INTRO + it.HOLD * (i + 1) + (i === it.n - 1 && it.last ? it.OUTRO : 0),
+      var a = i === 0 ? it.DOCK : startOf(it, i),
+          b = startOf(it, i) + holdOf(it, i) + (i === it.n - 1 && it.last ? it.OUTRO : 0),
           q = clamp((s - a) / (b - a), 0, 1);
       put(it.layers[i], "--par", (PAR * (1 - 2 * q)).toFixed(2));
     }
@@ -250,6 +313,7 @@
         it.crops.forEach(function (c) { c.classList.remove("is-on", "is-past"); });
         it.layers.forEach(function (l) { l.classList.remove("is-on"); l.style.removeProperty("--par"); l["_cx--par"] = undefined; });
         if (it.list) listClear(it);
+        if (it.kroki) stepClear(it);
         return;
       }
       it.track.style.height = "calc(100svh + " + Math.round(window.innerHeight * it.run) + "px)";

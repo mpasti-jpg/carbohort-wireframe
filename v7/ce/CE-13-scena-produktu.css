@@ -327,6 +327,29 @@
   .cx-js .c5-use--lista:has(.c5hu-dose) .c5-use__shade{background:linear-gradient(to bottom,rgb(0 0 0 / 0),rgb(0 0 0 / .45) 45%,rgb(0 0 0 / .6));}
   .cx-js .c5-use--lista:has(.c5hu-dose) .c5-use__desc{color:var(--ch-text-inverse);}
 }
+/* ===== wariant: kroki ===== */
+/* Round of 05.12.2026 (U-256, U-257), first used on CARBOMAT ECO. A frame may
+   hold several steps – .c5-use__krok, direct children of a description marked
+   .c5-use__desc--kroki – and the pinned scene shows one at a time in the same
+   place: the scroll inside the frame brings the next one in. Such a frame gets
+   a hold of its own, steps × --use-step-hold (window heights, read by the
+   script); with the list the four leaves follow it, one per quarter.
+   CE-13-scena-produktu.js writes is-cur on the current step and is-gone on the
+   ones before it.
+   Static (no JS, below 900 px, reduced motion): the steps are plain blocks one
+   under another, nothing hidden. A scene without the class is not touched. */
+.c5-use--kroki{--use-step-hold:.7;}
+.c5-use__krok{display:flex;flex-direction:column;gap:var(--w-space-3);}
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+  /* every step in the same cell, on the bottom line of the card; the one before
+     leaves upwards, the next waits lower – the same directions as a change of frame */
+  .cx-js .c5-use--kroki .c5-use__desc--kroki{display:grid;gap:0;}
+  .cx-js .c5-use--kroki .c5-use__krok{grid-area:1 / 1;align-self:end;opacity:0;transform:translateY(24px);
+    transition:opacity calc(var(--use-swap-d) * .6) var(--ch-motion-ease),transform calc(var(--use-swap-d) * .6) var(--ch-motion-ease);}
+  .cx-js .c5-use--kroki .c5-use__krok.is-gone{transform:translateY(-16px);}
+  .cx-js .c5-use--kroki .c5-use__krok.is-cur{opacity:1;transform:none;
+    transition-duration:var(--use-swap-d);transition-delay:calc(var(--use-swap-d) * .3);}
+}
 /* narrow windows of the scene: the column of the description widens and the
    margins tighten, so a term with a dose table stays between the strip and the dock */
 @media (min-width:900px) and (max-width:1279px) and (prefers-reduced-motion:no-preference){

@@ -64,10 +64,6 @@
 
 
 /* --- 30.11.2026: client copy round --------------------------------------- */
-/* Parametry: the three documents have no files yet – the buttons carry no link
-   and do not react to the pointer. */
-#parametry .c5-plik-wkrotce{cursor:default;}
-#parametry .c5-plik-wkrotce:hover{filter:none;}
 /* Czym jest: a placeholder photo at the top of every fact pop-up. The pop-ups
    move to the end of <body>, so the rule is keyed by their ids, not by the section. */
 [id^="czym-jest-wiecej-"] .c5-pop__img{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border-radius:var(--ch-radius-md);}
@@ -85,6 +81,7 @@
   .cx-js #jak-stosowac .c5-use__desc,
   .cx-js #jak-stosowac .c5-use__list{gap:var(--ch-space-3);}
   .cx-js #jak-stosowac .c5-use__desc > p,
+  .cx-js #jak-stosowac .c5-use__krok,
   .cx-js #jak-stosowac .c5-use__list > li{
     box-sizing:border-box;margin:0;padding:var(--ch-space-6);list-style:none;
     background:var(--ch-effect-glass-background);border-radius:var(--ch-radius-xl);
@@ -94,19 +91,34 @@
   .cx-js #jak-stosowac .c5-use__list{margin:0;padding:0;}
   .cx-js #jak-stosowac .c5-use__desc .c5-label{margin-bottom:var(--ch-space-1);}
 }
-/* Ściółka, ground crops: six panels have to fit the pinned stage (720 px window: about 510 px
-   between the top edge and the dock) – a wider measure, tighter inner padding and 0.8125rem
-   text for this one card; the 12 px between panels stays. */
+/* 05.12.2026 (U-256, U-257): the ground-crop cards run the variant kroki of CE-13 – a step
+   (.c5-use__krok) is the glass panel, one at a time, so the card of the mulch needs no wider
+   measure and no smaller type any more (the six panels of 30.11 stood at once). The fourth
+   step of the mulch gathers three short paragraphs under one label: their own labels run in
+   the line, semibold, so the label of the group stays the only heading of the panel. */
+.c5eco-wskazowki p .c5-label{display:inline;margin:0 .35em 0 0;font-size:inherit;line-height:inherit;font-weight:var(--w-weight-semibold);}
 @media (min-width:900px) and (prefers-reduced-motion:no-preference){
-  #jak-stosowac-sciolka .c5-use__crop[data-use-crop="gruntowe"] .c5-use__box{width:min(840px,62vw);}
-  .cx-js #jak-stosowac-sciolka .c5-use__crop[data-use-crop="gruntowe"] .c5-use__desc > p{padding:var(--ch-space-3) var(--ch-space-5);font-size:0.8125rem;line-height:1.45;}
-  .cx-js #jak-stosowac-sciolka .c5-use__crop[data-use-crop="gruntowe"] .c5-use__desc .c5-label{display:inline;margin:0 .35em 0 0;font-size:inherit;line-height:inherit;font-weight:var(--ch-font-weight-semibold);}
+  .cx-js #jak-stosowac .c5eco-wskazowki p .c5-label{margin:0 .35em 0 0;font-size:inherit;line-height:inherit;font-weight:var(--ch-font-weight-semibold);color:var(--ch-text-inverse);}
 }
 /* Short windows (a 1366 × 768 or 1280 × 800 laptop leaves about 650 px for the page): the
    panels take less inner room, so the longest cards still end on the bottom line of the
    scene, above the dock (measured 30.11.2026 at 1366 × 657, 1280 × 650, 1024 × 700). */
 @media (min-width:900px) and (max-height:760px) and (prefers-reduced-motion:no-preference){
   .cx-js #jak-stosowac .c5-use__desc > p,
+  .cx-js #jak-stosowac .c5-use__krok,
   .cx-js #jak-stosowac .c5-use__list > li{padding:var(--ch-space-4) var(--ch-space-5);}
-  .cx-js #jak-stosowac-sciolka .c5-use__crop[data-use-crop="gruntowe"] .c5-use__desc > p{padding:var(--ch-space-2) var(--ch-space-4);}
+}
+
+/* --- 05.12.2026: client copy round (U-254) -------------------------------- */
+/* Czym jest, fact 4: the client's table of metals with the Polish limits – three columns in
+   the illustration box, so the values never break and the title stands as a caption line. */
+.c5eco-metale caption{caption-side:top;padding:var(--w-space-1) var(--w-space-3) var(--w-space-2);text-align:left;font-weight:var(--w-weight-semibold);}
+.c5eco-metale th:nth-child(n+2),.c5eco-metale td:nth-child(n+2){text-align:right;white-space:nowrap;}
+/* a phone: all three columns stay in sight without a sideways scroll – smaller type, tighter
+   cells, the column heads may break */
+@media (max-width:560px){
+  .c5-viz .c5eco-metale{font-size:0.75rem;}
+  .c5-viz .c5eco-metale th,.c5-viz .c5eco-metale td{padding-inline:var(--w-space-1);}
+  .c5eco-metale th:nth-child(n+2){white-space:normal;}
+  .c5eco-metale caption{padding-inline:var(--w-space-1);}
 }

@@ -12,7 +12,11 @@
        and value on one line;
      · `c5-params--porownanie` on the section: a comparison <table> of products;
      · `c5-params--tabs` on the section: the same panel with two parameter sets
-       on tabs above the table – the last section of this file.
+       on tabs above the table;
+     · `c5-params--tabs c5-params--kategorie`: several categories of parameters
+       on tabs, one table per category (CARBOMAT Mata, 05.12.2026).
+   Element: the „Dokumenty” button with a list of files (`c5-params__docs`), the
+   last section of this file.
    Round of comments 02.11.2026 (3:556, 3:711): ONE panel width on every page,
    992 px (880 px of text), and a kicker over the heading everywhere.
    design system v0.1 (Figma 397:1730, 17.10.2026): the light panel (the green
@@ -392,4 +396,81 @@ html.cx-js .c5-params__panel .c5-params__row{flex:1 1 auto;align-content:center;
 @media (prefers-reduced-motion: reduce){
   .c5-params__tab{transition:none;}
   html.cx-js .c5-params__panel{transition:none;}
+}
+
+/* ===== wariant: z-tabami · kategorie (`c5-params--kategorie`) ===== */
+/* 05.12.2026 (CARBOMAT Mata Uprawowa, AC #31563): a modifier of the tabbed
+   variant for MANY sets of unequal length (six categories, 5 to 17 rows, some
+   with several value columns). Put it on the section next to `c5-params--tabs`.
+   What it changes, and only there:
+   · every set is a real <table class="c5-params__tbl"> with a head row and a
+     caption (the full name of the set; the tab may carry a short label);
+   · only the open panel takes room – a set of 5 rows is not stretched to the
+     height of a set of 17, so the buttons under the table move when the tab
+     changes;
+   · the tabs are a size smaller, so six of them fit the rail in one or two rows;
+   · a table with several value columns (`c5-params__tbl--szeroka`) keeps a
+     minimum width and scrolls sideways inside `.c5-params__tblwrap` – never the
+     panel or the page.
+   Without the modifier the tabbed variant is exactly as it was. Without JS the
+   rail is hidden and all the tables stand one under another with their captions.
+   Script: CE-10-parametry.js, unchanged. */
+.c5-params--kategorie .c5-params__head{margin-bottom:0;}
+.c5-params--kategorie .c5-params__tabs{margin-bottom:var(--ch-space-6);}
+.c5-params--kategorie .c5-params__tab{min-height:44px;padding:8px var(--ch-space-3);font-size:var(--ch-type-body-size);line-height:var(--ch-type-body-lh);letter-spacing:0;}
+/* one column that may shrink: a wide table scrolls in its wrapper instead of widening the panel */
+.c5-params--kategorie .c5-params__panels{grid-template-columns:minmax(0,1fr);}
+.c5-params--kategorie .c5-params__panel{min-width:0;}
+html.cx-js .c5-params--kategorie .c5-params__panel{display:none;grid-area:auto;opacity:1;visibility:visible;transition:none;}
+html.cx-js .c5-params--kategorie .c5-params__panel.is-on{display:block;}
+.c5-params__tblwrap{max-width:100%;overflow-x:auto;}
+.c5-params__tblwrap:focus-visible{outline:2px solid var(--ch-text-primary);outline-offset:2px;}
+.c5-params__tbl{width:100%;margin:0;border-collapse:collapse;}
+/* the name of the set „on the head of the table" – the type of `.c5-params__tabh` */
+.c5-params__tbl caption{caption-side:top;padding-bottom:var(--ch-space-3);text-align:left;font-size:0.75rem;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;opacity:.7;}
+.c5-params__tbl th,
+.c5-params__tbl td{padding:var(--ch-space-4) var(--ch-space-6) var(--ch-space-4) 0;border-bottom:1px solid var(--c5-params-rule);text-align:left;vertical-align:top;
+  font-size:var(--ch-type-body-size);line-height:var(--ch-type-body-lh);font-weight:var(--ch-font-weight-regular);color:var(--ch-text-primary);}
+.c5-params__tbl tr > :last-child{padding-right:0;}
+.c5-params__tbl thead th{padding-top:var(--ch-space-2);border-bottom-color:var(--ch-border-strong);font-weight:var(--ch-font-weight-book);white-space:nowrap;}
+.c5-params__tbl td{white-space:nowrap;}
+/* two columns: the value column of the tabbed variant (46 %) */
+.c5-params__tbl:not(.c5-params__tbl--szeroka) td{width:46%;}
+.c5-params__tbl--szeroka{min-width:26rem;}
+@media (max-width:899px){
+  .c5-params--kategorie .c5-params__tab{flex:1 1 auto;padding-inline:var(--ch-space-3);}
+}
+@media (max-width:599px){
+  .c5-params__tbl th,
+  .c5-params__tbl td{padding-block:var(--ch-space-3);padding-right:var(--ch-space-4);}
+  /* a long result („Nie wykryto w 25 g") or a long column name may wrap in a
+     two-column table, so it never needs to scroll */
+  .c5-params__tbl:not(.c5-params__tbl--szeroka) td,
+  .c5-params__tbl:not(.c5-params__tbl--szeroka) thead th{white-space:normal;}
+}
+
+/* ===== element: przycisk „Dokumenty” z listą plików (`c5-params__docs`) ===== */
+/* 05.12.2026 (CARBOMAT ECO, CARBOMAT Mata Uprawowa, CARBOMAT HUMIC): a
+   disclosure next to „Karta produktu”. The button `.c5-params__docs-btn`
+   (`data-params-docs`, `aria-controls` = the id of the list) sits in
+   `.c5-params__actions`; the list `ul.c5-params__docs` follows the row of
+   buttons and opens IN THE FLOW under it – the panel grows, nothing floats over
+   the film and nothing is cut by the frame of the section. An item is a link to
+   a file (`a.c5-params__doc`) or, while the file is missing, a plain line
+   (`span.c5-params__doc`) with the state `.c5-params__doc-stan`. The rows are
+   the ruled rows of the table. Works in the panel layouts and in the tabbed
+   one; a page without the button is untouched. Without JS the button is hidden
+   and the list stands open. Script: the „dokumenty” block in both CE-10 scripts
+   (click, Enter and Space toggle; Escape and a click outside close). */
+.c5-params__docs-btn .wf-icon{width:var(--ch-size-icon-m);height:var(--ch-size-icon-m);flex:none;transition:transform var(--w-duration-base) var(--w-ease);}
+.c5-params__docs-btn[aria-expanded="true"] .wf-icon{transform:rotate(180deg);}
+.c5-params__docs{flex:0 0 100%;min-width:0;margin:var(--ch-space-3) 0 0;padding:0;list-style:none;border-top:1px solid var(--c5-params-rule);}
+.c5-params__docs[hidden]{display:none;}
+.c5-params__docs li{margin:0;border-bottom:1px solid var(--c5-params-rule);}
+.c5-params__doc{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--ch-space-4);padding:var(--ch-space-3) 0;font-size:var(--ch-type-body-size);line-height:var(--ch-type-body-lh);color:var(--ch-text-primary);text-decoration:none;}
+a.c5-params__doc:hover,a.c5-params__doc:focus-visible{text-decoration:underline;text-underline-offset:3px;}
+.c5-params__doc-stan{font-size:var(--ch-type-small-size);line-height:var(--ch-type-body-lh);color:var(--ch-text-secondary-on-warm);}
+html:not(.cx-js) .c5-params__docs-btn{display:none;}
+@media (prefers-reduced-motion: reduce){
+  .c5-params__docs-btn .wf-icon{transition:none;}
 }

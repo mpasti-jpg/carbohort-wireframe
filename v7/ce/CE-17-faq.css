@@ -3,7 +3,8 @@
    one question open at a time. Merged from carbomat.css FAQ. The
    container rule `.c5-faq` lives here too; the gap above the accordion is
    --c5-faq-mt, which an occurrence can set on its root. Variants (blocks at the
-   bottom of this file): split (layout), plain, z-nota, dla-dociekliwych, grupy. ===== */
+   bottom of this file): split (layout), plain, z-nota, dla-dociekliwych, grupy,
+   tabela w odpowiedzi. ===== */
 
 /* --- FAQ: karty z plusem -------------------------------------------------- */
 /* design system v0.1 (Figma 397:1544, 17.10.2026): every question is a card – white,
@@ -98,6 +99,19 @@ html:not(.cx-js) .c5-faq__a{height:auto;opacity:1;}
 .b-films{display:flex;flex-wrap:wrap;gap:var(--w-space-3) var(--w-space-6);margin-top:clamp(1.5rem,3vw,2.5rem);}
 
 
+/* ===== wariant: tabela w odpowiedzi (`c5-faq__table`) – 05.12.2026 =====
+   An answer may carry a small table (CARBOMAT HUMIC #faq-6: the fraction per
+   machine, client's copy). Markup inside `.c5-faq__answer`:
+   `.c5-faq__tablewrap[tabindex=0] > table.c5-faq__table` (thead with
+   th scope="col", tbody). The wrapper scrolls sideways when the card is narrower
+   than the table. Opt-in: answers without these classes are unchanged. */
+.c5-faq__tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.c5-faq__tablewrap:focus-visible{outline:var(--w-focus-ring-width) solid var(--w-focus-ring);outline-offset:2px;}
+.c5-faq__table{width:100%;min-width:32rem;border-collapse:collapse;text-align:left;font-size:var(--ch-type-small-size);line-height:var(--ch-type-small-lh);}
+.c5-faq__table :is(th,td){padding:var(--ch-space-3) var(--ch-space-4) var(--ch-space-3) 0;border-bottom:1px solid var(--ch-border-subtle);vertical-align:top;}
+.c5-faq__table :is(th,td):last-child{padding-right:0;}
+.c5-faq__table th{font-weight:var(--ch-font-weight-medium);color:var(--ch-text-primary);white-space:nowrap;}
+.c5-faq__table tbody tr:last-child td{border-bottom:0;}
 /* ===== wariant: karty szczegółów (`c5-infoacc`) – stage D, 18.10.2026 =====
    The product page's information blocks (parameters, shipping, documents) are
    native <details> elements, not FAQ questions, but they wear the FAQ card:

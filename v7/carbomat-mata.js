@@ -22,8 +22,9 @@
    A page is named by `data-lightbox-page`; that name is the hash that opens
    it. The pages of "Dowód" carry the name as their own id, the pages of the
    single-page boxes are named after the table they hold, so the anchors
-   #co-zastepujesz-tabela and #analiza-tabela keep working: with JS they open
-   the dialog, without JS they lead to the table in the flow.
+   #analiza-tabela keeps working: with JS it opens the dialog, without JS it
+   leads to the table in the flow (the box of "Co zastępujesz" with
+   #co-zastepujesz-tabela was removed on 05.12.2026, U-296).
    The hash is written with `replaceState`, so stepping through the pages does
    not pile up history entries.
    (The four numbers of "Dowód" are CE-24 now – ce/CE-24-pas-liczb.js.) */

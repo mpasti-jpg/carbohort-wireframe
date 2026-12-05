@@ -33,13 +33,13 @@
       ? pozycjeGr.reduce(function (s, v) { return s + Math.round(num(v)); }, 0)
       : Math.round(num(pozycjeGr));
     var dostawa = Math.max(0, Math.round(num(o.dostawaGr)));
-    var vat8 = Math.round(pozycje * CWB2B.VAT.produkty / 100);
-    var vat23 = Math.round(dostawa * CWB2B.VAT.dostawa / 100);
+    var vatProdukty = Math.round(pozycje * CWB2B.VAT.produkty / 100);
+    var vatDostawa = Math.round(dostawa * CWB2B.VAT.dostawa / 100);
     var netto = pozycje + dostawa;
-    var vat = vat8 + vat23;
+    var vat = vatProdukty + vatDostawa;
     return {
       pozycje: pozycje, dostawa: dostawa,
-      netto: netto, vat8: vat8, vat23: vat23, vat: vat, brutto: netto + vat
+      netto: netto, vatProdukty: vatProdukty, vatDostawa: vatDostawa, vat: vat, brutto: netto + vat
     };
   }
 
@@ -139,7 +139,8 @@
   var ZWYKLE = { "carbomat-eco-6-bb1000": 6, "carbohumic-187mesh-m1000": 1, "maxi-plus-k20": 4 };
 
   var CWB2B = {
-    VAT: { produkty: 8, dostawa: 23 },
+    /* delivery carries the VAT rate of the products (Carbohort, 4.12.2026, AC 74875) */
+    VAT: { produkty: 8, dostawa: 8 },
     klient: { nazwa: "Gospodarstwo Sadownicze Zielony Jar (przykład)" },
     opiekun: { nazwa: "Anna Przykładowa (przykład)" },
     /* quantities for the order table; key = row id without the "w-" prefix */
