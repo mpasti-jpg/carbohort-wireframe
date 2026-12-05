@@ -3048,7 +3048,7 @@ window.CE_DANE = {
       "mini": "ce-indeks/img/m/CE-22--wariant-z-akcja.webp",
       "pelny": "ce-indeks/img/p/CE-22--wariant-z-akcja.webp",
       "w": 1440,
-      "h": 296
+      "h": 483
      }
     },
     {
