@@ -538,5 +538,14 @@ window.CW_PROPOZYCJE = [
   "gdzie": "",
   "darek": "Wysoka zawartość materii organicznej | Bogate źródło substancji humusowych | Magazyn wody i składników pokarmowych",
   "dlaczego": "Na karcie w sklepie kafle mówią o zakupie (odczyn, trwałość, certyfikat), więc zostawiłem tu moje tytuły – Twoje hasła stoją na stronie CARBOMAT ECO."
+ },
+ {
+  "id": "P-90",
+  "strona": "carbomat-mata.html",
+  "kto": "Darek",
+  "tekst": "Analiza LCA wykazała, że całkowity ślad węglowy mat Carbomat jest wielokrotnie niższy niż w przypadku wełny mineralnej.",
+  "gdzie": "#inwestycja-karty",
+  "darek": "Ja bym to usunął",
+  "dlaczego": "Zdjąłem odsyłacz do liczb, a kartę 05 zostawiłem. Akceptuj, jeśli karta ma zostać w tej postaci. Jeśli mam usunąć całą kartę, napisz to w komentarzu."
  }
 ];

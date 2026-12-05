@@ -467,42 +467,42 @@ window.CW_STATUS = {
       "sekcja": "5. Centrum wiedzy",
       "nazwa": "Centrum wiedzy",
       "stan": {
-        "makieta": null,
+        "makieta": "do-akceptacji",
         "tresc": null,
         "projekt": null,
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
-      "ac": null,
-      "data": "12.11"
+      "ac": 32306,
+      "data": "05.12"
     },
     "centrum-wiedzy-kategoria.html": {
       "sekcja": "5. Centrum wiedzy",
       "nazwa": "Centrum wiedzy – kategoria",
       "stan": {
-        "makieta": null,
+        "makieta": "do-akceptacji",
         "tresc": null,
         "projekt": null,
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
-      "ac": null,
-      "data": "12.11"
+      "ac": 32306,
+      "data": "05.12"
     },
     "artykul.html": {
       "sekcja": "5. Centrum wiedzy",
       "nazwa": "Centrum wiedzy – artykuł",
       "stan": {
-        "makieta": null,
+        "makieta": "do-akceptacji",
         "tresc": null,
         "projekt": null,
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
-      "ac": null,
+      "ac": 32306,
       "data": "23.11"
     },
     "o-firmie.html": {
@@ -635,98 +635,144 @@ window.CW_STATUS = {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Logowanie",
       "stan": {
-        "makieta": "w-przygotowaniu",
+        "makieta": "do-akceptacji",
         "tresc": null,
         "projekt": null,
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
-      "ac": null,
+      "ekrany": [
+        {
+          "nazwa": "Logowanie – komunikat „wniosek oczekuje”",
+          "adres": "logowanie.html?stan=oczekuje"
+        },
+        {
+          "nazwa": "Logowanie – komunikat „wniosek odrzucony”",
+          "adres": "logowanie.html?stan=odrzucony"
+        },
+        {
+          "nazwa": "Logowanie – konto bez dostępu PRO",
+          "adres": "logowanie.html?stan=bez-pro"
+        }
+      ],
+      "ac": 32305,
       "data": "30.11"
     },
     "rejestracja.html": {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Wniosek o konto PRO",
       "stan": {
-        "makieta": "w-przygotowaniu",
+        "makieta": "do-akceptacji",
         "tresc": null,
         "projekt": null,
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
-      "ac": null,
+      "ac": 32305,
       "data": "01.12"
     },
     "platforma-b2b.html": {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Panel – Pulpit",
       "stan": {
-        "makieta": "w-przygotowaniu",
+        "makieta": "do-akceptacji",
         "tresc": null,
         "projekt": null,
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
-      "ac": 31514,
+      "ac": 32305,
       "data": "05.12"
     },
     "b2b-zamow.html": {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Panel – Zamów",
       "stan": {
-        "makieta": "w-przygotowaniu",
+        "makieta": "do-akceptacji",
         "tresc": null,
         "projekt": null,
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
-      "ac": null,
+      "ac": 32305,
       "data": "05.12"
     },
     "b2b-dostawa.html": {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Panel – Dostawa i płatność",
       "stan": {
-        "makieta": "w-przygotowaniu",
+        "makieta": "do-akceptacji",
         "tresc": null,
         "projekt": null,
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
-      "ac": null,
+      "ekrany": [
+        {
+          "nazwa": "Panel – Dostawa i płatność, konto z terminem płatności",
+          "adres": "b2b-dostawa.html?stan=termin"
+        }
+      ],
+      "ac": 32305,
       "data": "05.12"
     },
     "potwierdzenie-b2b.html": {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Panel – Zamówienie",
       "stan": {
-        "makieta": "w-przygotowaniu",
+        "makieta": "do-akceptacji",
         "tresc": null,
         "projekt": null,
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
-      "ac": null,
+      "ekrany": [
+        {
+          "nazwa": "Panel – Zamówienie z pro formą",
+          "adres": "potwierdzenie-b2b.html?stan=2000000127"
+        },
+        {
+          "nazwa": "Panel – Zamówienie zmienione",
+          "adres": "potwierdzenie-b2b.html?stan=2000000122"
+        },
+        {
+          "nazwa": "Panel – Zamówienie wysłane",
+          "adres": "potwierdzenie-b2b.html?stan=2000000118"
+        },
+        {
+          "nazwa": "Panel – Zamówienie zrealizowane",
+          "adres": "potwierdzenie-b2b.html?stan=2000000109"
+        },
+        {
+          "nazwa": "Panel – Zamówienie anulowane",
+          "adres": "potwierdzenie-b2b.html?stan=anulowane"
+        },
+        {
+          "nazwa": "Panel – Zamówienie przy koncie z terminem płatności",
+          "adres": "potwierdzenie-b2b.html?stan=termin"
+        }
+      ],
+      "ac": 32305,
       "data": "05.12"
     },
     "b2b-zamowienia.html": {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Panel – Zamówienia",
       "stan": {
-        "makieta": "w-przygotowaniu",
+        "makieta": "do-akceptacji",
         "tresc": null,
         "projekt": null,
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
-      "ac": null,
+      "ac": 32305,
       "data": "05.12"
     },
     "b2b-uzgodnienie.html": {
@@ -765,28 +811,34 @@ window.CW_STATUS = {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Panel – Dokumenty",
       "stan": {
-        "makieta": "w-przygotowaniu",
+        "makieta": "do-akceptacji",
         "tresc": null,
         "projekt": null,
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
-      "ac": null,
+      "ac": 32305,
       "data": "05.12"
     },
     "b2b-opiekun.html": {
       "sekcja": "10. Platforma B2B",
       "nazwa": "Panel – Opiekun",
       "stan": {
-        "makieta": "w-przygotowaniu",
+        "makieta": "do-akceptacji",
         "tresc": null,
         "projekt": null,
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
-      "ac": null,
+      "ekrany": [
+        {
+          "nazwa": "Sklep – strona produktu dla zalogowanego profesjonalisty",
+          "adres": "pdp.html#widok=pro"
+        }
+      ],
+      "ac": 32305,
       "data": "01.12"
     },
     "admin.html": {

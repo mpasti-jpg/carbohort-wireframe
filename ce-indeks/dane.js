@@ -1,11 +1,11 @@
 window.CE_DANE = {
  "meta": {
-  "wygenerowano": "01.12.2026",
+  "wygenerowano": "05.12.2026",
   "wersja": "0.1.0",
   "projekt": "CarboHort",
   "aktywnych": 81,
   "wycofanych": 24,
-  "wystapien": 279,
+  "wystapien": 273,
   "stron": 28,
   "bazaStron": "v7/"
  },
@@ -1325,8 +1325,8 @@ window.CE_DANE = {
    "warianty": [
     {
      "slug": "z-tabami",
-     "opis": "tabela z liniami między wierszami zamiast kafelków, mniejszy nagłówek i dwa zestawy parametrów przełączane tabami nad tabelą (klasa c5-params--tabs na korzeniu); bez wystąpień od 02.11.2026 (CARBOHUMIC nalistny przeszedł na wariant porownanie, CARBOMAT Mata na kafelki-z-wejsciem)",
-     "skrot": "Dwa zestawy parametrów przełączane tabami nad tabelą. (bez wystąpień od 02.11.2026)",
+     "opis": "tabela z liniami między wierszami zamiast kafelków, mniejszy nagłówek i dwa zestawy parametrów przełączane tabami nad tabelą (klasa c5-params--tabs na korzeniu); od 05.12.2026 znów na CARBOMAT Mata, z modyfikatorem c5-params--kategorie: sześć zakładek kategorii parametrów zamiast dwóch zestawów, widoczna jest jedna kategoria naraz, a bez JS wszystkie stoją jedna pod drugą (od 02.11 do 05.12.2026 wariant nie miał wystąpień: CARBOHUMIC nalistny przeszedł na wariant porownanie, CARBOMAT Mata stała na kafelki-z-wejsciem)",
+     "skrot": "Zestawy parametrów przełączane zakładkami nad tabelą; na CARBOMAT Mata sześć kategorii parametrów.",
      "zrzut": null
     },
     {
@@ -1376,7 +1376,7 @@ window.CE_DANE = {
      "strona": "CARBOMAT Mata Uprawowa",
      "id": "parametry",
      "naglowek": "Parametry podłoża",
-     "wariant": "kafelki-z-wejsciem"
+     "wariant": "z-tabami"
     }
    ],
    "wspolny": null,
@@ -1392,11 +1392,12 @@ window.CE_DANE = {
     "tabela dl",
     "link do analizy",
     "rząd przycisków",
+    "przycisk „Dokumenty” z listą plików pod rzędem przycisków (c5-params__docs-btn, c5-params__docs)",
     "przypis"
    ],
    "kod_zrodlowy": {
     "css": "ce/CE-10-parametry.css – jeden plik dla wszystkich układów: panel z tabelą domyślnie, warianty long, porownanie i z-tabami w tym samym pliku; ustawienia wystąpienia na korzeniu: --c5-params-scrim, --c5-params-clear, --c5-params-title-wrap, --c5-params-panel-w (domyślnie 992px)",
-    "js": "kafelki z wejściem: ce/CE-10-parametry-kafelki-z-wejsciem.js (CARBOMAT ECO, CARBOHUMIC, CARBOMAT HUMIC); wariant z-tabami: ce/CE-10-parametry.js (CARBOMAT Mata)"
+    "js": "kafelki z wejściem: ce/CE-10-parametry-kafelki-z-wejsciem.js (CARBOMAT ECO, CARBOHUMIC, CARBOMAT HUMIC); wariant z-tabami: ce/CE-10-parametry.js (CARBOMAT Mata); przycisk „Dokumenty” (data-params-docs) obsługują oba skrypty"
    }
   },
   {
@@ -1763,7 +1764,7 @@ window.CE_DANE = {
     },
     {
      "slug": "lista",
-     "opis": "nazwy kadrów (terminów albo efektów) przewijają się w jednej liście: poprzedni punkt nad otwartym, następny pod nim, a przy otwartym punkcie kolejno rysują się cztery listki – znak postępu (klasa c5-use--lista na korzeniu, z paskiem produktów albo bez niego); CARBOHUMIC doglebowy (trzy artykuły: filtrowany, niefiltrowany, OGRÓD – z paskiem produktów c5-use__switch), CARBOHUMIC nalistny (#efekty-scena, bez paska) i od 03.11.2026 CARBOMAT ECO (#jak-stosowac-eco i #jak-stosowac-sciolka, klasy c5-use--dwa-kadry c5-use--lista)",
+     "opis": "nazwy kadrów (terminów albo efektów) przewijają się w jednej liście: poprzedni punkt nad otwartym, następny pod nim, a przy otwartym punkcie kolejno rysują się cztery listki – znak postępu (klasa c5-use--lista na korzeniu, z paskiem produktów albo bez niego); CARBOHUMIC doglebowy (trzy artykuły: filtrowany, niefiltrowany, OGRÓD – z paskiem produktów c5-use__switch), CARBOHUMIC nalistny (#efekty-scena, bez paska) i od 03.11.2026 CARBOMAT ECO (#jak-stosowac-eco i #jak-stosowac-sciolka, klasy c5-use--dwa-kadry c5-use--lista); od 05.12.2026 na CARBOMAT ECO z modyfikatorem c5-use--kroki: kadr mieści kilka kroków (c5-use__krok w opisie c5-use__desc--kroki) pokazywanych po jednym w tym samym miejscu, a przewijanie w obrębie kadru wybiera krok (zapas przewijania kadru = liczba kroków × --use-step-hold, domyślnie 0,7 wysokości okna); bez JS, poniżej 900 px i przy reduced-motion kroki stoją jeden pod drugim",
      "skrot": "Nazwy kadrów przewijają się w jednej liście, a znak z czterech listków rysuje się z przewijaniem.",
      "zrzut": null
     }
@@ -2232,7 +2233,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-17.webp",
     "pelny": "ce-indeks/img/p/CE-17.webp",
     "w": 1280,
-    "h": 800
+    "h": 799
    },
    "warianty": [
     {
@@ -2333,7 +2334,8 @@ window.CE_DANE = {
    "mechanika": "Jedno pytanie otwarte naraz (panelSet animuje wysokość), otwarcie z kotwicy; bez JS wszystkie odpowiedzi widoczne. Moduł 90.",
    "czesci": [
     "kicker + h2",
-    "pozycje: pytanie + odpowiedź"
+    "pozycje: pytanie + odpowiedź",
+    "tabela w odpowiedzi (c5-faq__tablewrap, c5-faq__table) – opcjonalnie"
    ],
    "kod_zrodlowy": {
     "css": "ce/CE-17-faq.css (baza i warianty plain, grupy; reguły dawnych wariantów z-nota i dla-dociekliwych zostały w pliku, nieużywane); wariant informacje: pdp.css (c5pd-info, c5pd-acc)",
@@ -2403,7 +2405,7 @@ window.CE_DANE = {
      "plik": "carbomat.html",
      "strona": "CARBOMAT ECO",
      "id": "cta-koncowe",
-     "naglowek": "Gotów zainwestować w glebę na lata?",
+     "naglowek": "Zainwestuj w glebę na lata!",
      "wariant": null
     },
     {
@@ -2445,7 +2447,7 @@ window.CE_DANE = {
      "plik": "home.html",
      "strona": "Strona główna",
      "id": "zacznij",
-     "naglowek": "Zacznij od gleby",
+     "naglowek": "Zacznij od gleby.",
      "wariant": "z-leadem"
     },
     {
@@ -2799,7 +2801,7 @@ window.CE_DANE = {
      "plik": "home.html",
      "strona": "Strona główna",
      "id": "produkty",
-     "naglowek": "Wybierz rozwiązanie dla siebie",
+     "naglowek": "Wybierz rozwiązanie dla siebie.",
      "wariant": "z-przyciskami"
     },
     {
@@ -3051,8 +3053,8 @@ window.CE_DANE = {
     },
     {
      "slug": "z-przyciskami",
-     "opis": "wygląd z-packshotami (duży kadr zdjęcia z białym panelem: ikona, nazwa, okno-lupa z białym celownikiem, lekki parallax z ce/CE-22-tabela.js) przy dłuższej treści: każda karta wiersza niesie cały akapit (treść w jednym span, więc odnośnik zostaje w zdaniu; marker stoi przy pierwszej linii), panel na zdjęciu nie jest odnośnikiem (span), a w stopce tabeli (tfoot) stoi po jednym przycisku pod każdą kolumną; poniżej 900 px przycisk zamyka swoją kolumnę. Klasa c5pr-cmp--z-przyciskami w ce/CE-22-tabela.css. Wystąpienie: CARBOMAT HUMIC „Kiedy stosować” (#sezon-panele, od 29.10.2026 w miejsce CE-38, polecenie Mateusza: „w takim stylu jak na stronie produkty.html w sekcji »Doglebowo czy nalistnie«”) – kolumny Pole | Ogród i dom, zdjęcia 3 : 4 przycięte pokrętłami --c5pr-cmp-pos-1 i --c5pr-cmp-pos-2, sekcja na tle c5-band, żeby białe karty wierszy były widoczne",
-     "skrot": "Kadr z białym panelem nad każdą kolumną, akapity w kartach wierszy, przycisk pod każdą kolumną.",
+     "opis": "wygląd z-packshotami (duży kadr zdjęcia z białym panelem: ikona, nazwa, okno-lupa z białym celownikiem, lekki parallax z ce/CE-22-tabela.js) przy dłuższej treści: każda karta wiersza niesie cały akapit (treść w jednym span, więc odnośnik zostaje w zdaniu; marker stoi przy pierwszej linii), panel na zdjęciu nie jest odnośnikiem (span), a w stopce tabeli (tfoot) stoi po jednym przycisku pod każdą kolumną; poniżej 900 px przycisk zamyka swoją kolumnę. Klasa c5pr-cmp--z-przyciskami w ce/CE-22-tabela.css. Wystąpienie do 05.12.2026 (sekcja zdjęta ze strony): CARBOMAT HUMIC „Kiedy stosować” (#sezon-panele, od 29.10.2026 w miejsce CE-38, polecenie Mateusza: „w takim stylu jak na stronie produkty.html w sekcji »Doglebowo czy nalistnie«”) – kolumny Pole | Ogród i dom, zdjęcia 3 : 4 przycięte pokrętłami --c5pr-cmp-pos-1 i --c5pr-cmp-pos-2, sekcja na tle c5-band, żeby białe karty wierszy były widoczne",
+     "skrot": "Kadr z białym panelem nad każdą kolumną, akapity w kartach wierszy, przycisk pod każdą kolumną. (bez wystąpień od 05.12.2026)",
      "zrzut": {
       "mini": "ce-indeks/img/m/CE-22--wariant-z-przyciskami.webp",
       "pelny": "ce-indeks/img/p/CE-22--wariant-z-przyciskami.webp",
@@ -3096,20 +3098,6 @@ window.CE_DANE = {
      "id": "doglebowo-tabela",
      "naglowek": "",
      "wariant": "z-packshotami"
-    },
-    {
-     "plik": "carbomat-humic.html",
-     "strona": "CARBOMAT HUMIC",
-     "id": "sezon-panele",
-     "naglowek": "",
-     "wariant": "z-przyciskami"
-    },
-    {
-     "plik": "carbomat-mata.html",
-     "strona": "CARBOMAT Mata Uprawowa",
-     "id": "co-zastepujesz-tabela",
-     "naglowek": "",
-     "wariant": "porownawcza"
     },
     {
      "plik": "carbomat-mata.html",
@@ -3421,7 +3409,7 @@ window.CE_DANE = {
      "plik": "home.html",
      "strona": "Strona główna",
      "id": "dowod",
-     "naglowek": "Dlaczego możesz nam zaufać?",
+     "naglowek": "Co przemawia na naszą korzyść?",
      "wariant": "wiersze-ze-zdjeciem"
     },
     {
@@ -3524,13 +3512,6 @@ window.CE_DANE = {
     }
    ],
    "wystapienia": [
-    {
-     "plik": "carbomat-mata.html",
-     "strona": "CARBOMAT Mata Uprawowa",
-     "id": "co-zastepujesz-lb",
-     "naglowek": "",
-     "wariant": "jednostronicowy"
-    },
     {
      "plik": "carbomat-mata.html",
      "strona": "CARBOMAT Mata Uprawowa",
@@ -4528,7 +4509,7 @@ window.CE_DANE = {
      "plik": "home.html",
      "strona": "Strona główna",
      "id": "prochnica-plus",
-     "naglowek": "Wspólnie z producentami odbudowujemy polskie gleby",
+     "naglowek": "Wspólnie z producentami odbudowujemy polskie gleby.",
      "wariant": null
     },
     {
@@ -4661,22 +4642,8 @@ window.CE_DANE = {
     {
      "plik": "carbomat-humic.html",
      "strona": "CARBOMAT HUMIC",
-     "id": "czym-jest-wiecej-1",
-     "naglowek": "Pochodzenie produktu",
-     "wariant": null
-    },
-    {
-     "plik": "carbomat-humic.html",
-     "strona": "CARBOMAT HUMIC",
      "id": "czym-jest-wiecej-7",
      "naglowek": "Bogaty kompleks związków organicznych",
-     "wariant": null
-    },
-    {
-     "plik": "carbomat-humic.html",
-     "strona": "CARBOMAT HUMIC",
-     "id": "czym-jest-wiecej-8",
-     "naglowek": "Czysty i bezpieczny dla gleby",
      "wariant": null
     },
     {
@@ -5733,13 +5700,6 @@ window.CE_DANE = {
      "id": "obok-poradniki",
      "naglowek": "Poradniki PDF",
      "wariant": null
-    },
-    {
-     "plik": "centrum-wiedzy.html",
-     "strona": "Centrum wiedzy",
-     "id": "poradniki",
-     "naglowek": "Ile, jak często i jak aplikować.",
-     "wariant": "dokumenty"
     }
    ],
    "wspolny": null,
@@ -6102,7 +6062,7 @@ window.CE_DANE = {
      "plik": "home.html",
      "strona": "Strona główna",
      "id": "wiedza",
-     "naglowek": "Praktyczna wiedza dla tych, którzy oczekują więcej",
+     "naglowek": "Praktyczna wiedza dla tych, którzy oczekują więcej.",
      "wariant": "miniatury"
     }
    ],
@@ -7726,7 +7686,14 @@ window.CE_DANE = {
     "w": 1280,
     "h": 693
    },
-   "warianty": [],
+   "warianty": [
+    {
+     "slug": "dwa-kafle",
+     "opis": "dwa panele obok siebie od 900 px (c5sk-help-duo), każdy z nagłówkiem, leadem i jednym przyciskiem przy dolnej krawędzi, bez zdjęcia (c5sk-help--kafel); poniżej 900 px jeden pod drugim. Strona główna #asystent od 05.12.2026: asystent i konfigurator.",
+     "skrot": "Dwa panele obok siebie, każdy z jednym komunikatem i jednym przyciskiem, bez zdjęcia.",
+     "zrzut": null
+    }
+   ],
    "wystapienia": [
     {
      "plik": "sklep.html",
@@ -7740,7 +7707,7 @@ window.CE_DANE = {
      "strona": "Strona główna",
      "id": "asystent",
      "naglowek": "Nie wiesz, od czego zacząć?",
-     "wariant": null
+     "wariant": "dwa-kafle"
     }
    ],
    "wspolny": null,
@@ -7757,7 +7724,7 @@ window.CE_DANE = {
     "zdjęcie"
    ],
    "kod_zrodlowy": {
-    "css": "sklep.html <style> blok „SEKCJE POD LISTĄ” (c5sk-help)",
+    "css": "ce/CE-81-baner-cta-ze-zdjeciem.css (c5sk-help; wariant dwa-kafle w tym samym pliku)",
     "js": "cw.js (data-jurek-open)"
    }
   },
@@ -8379,17 +8346,17 @@ window.CE_DANE = {
     "plik": "v7/b2b-zamow.html",
     "kotwica": "tabela"
    },
-   "opis": "Dwie kolumny w szerokim kontenerze. Po lewej lista produktów: nad nią przełącznik „Wszystkie / Wcześniej zamawiane”, dwa filtry (grupa produktów, producent) z licznikiem „Na liście: N z M” i „Wyczyść filtry”, zdanie o cenach i tuż nad listą wyszukiwarka; w tabeli grupy produktów jako wiersze nagłówkowe, opakowania jednego produktu pod sobą od największego, a w wierszu miniatura zdjęcia (po najechaniu powiększenie w pływającym okienku), nazwa z linią dostępności (dostępny / na zamówienie z czasem wysyłki / chwilowo niedostępny) i „Karta produktu (PDF)”, opakowanie, cena klienta netto (bieżąca, według ilości), pod nią małym drukiem trzy progi ilościowe w jednym wierszu („1+ szt. 510,00 · 20+ 480,00 · 50+ 450,00”, osiągnięty próg wyróżniony) albo – przy cenie dla Ciebie – znacznik „cena dla Ciebie do …” i „progi ilościowe nie dotyczą”, dalej cena w sklepie; krokomierz z podpowiedzią do kolejnego progu pod spodem („Dobierz N szt. – zapłacisz X zł za szt.”) i wartość netto. Po prawej panel „Twoje zamówienie” (c5-order__dock): suma (liczba pozycji, netto, małym drukiem brutto), przycisk następnego kroku i lista wszystkich dodanych pozycji – z ilością, wartością i usuwaniem – niezależnie od tego, co pokazują filtry; pod listą zdanie o dostawie.",
-   "mechanika": "Wiersze i ceny stoją w HTML (grosze, netto); moduł czyta wyłącznie DOM. Ceny wiersza: data-progi=\"1:51000;20:48000;50:45000\" (progi „od ilu sztuk:cena”; cena pozycji = cena najwyższego progu, do którego sięga ilość, przy ilości 0 – próg 1; każda pozycja liczona osobno) i opcjonalnie data-cena-dla-ciebie-gr z data-dla-ciebie-do (data ISO, tylko informacyjnie) – cena dla Ciebie wygrywa z progami niezależnie od ilości; data-cena-gr to cena progu 1, używana tylko, gdy brak data-progi. Moduł wpisuje bieżącą cenę w c5-order__mine, oznacza osiągnięty próg (c5-order__tier[data-od] z klasą is-on) i pisze podpowiedź do kolejnego progu w c5-order__hint pod krokomierzem; podpowiedź opisuje pole ilości (aria-describedby), nie ma jej przy ilości 0, przy cenie dla Ciebie ani w wierszu niedostępnym. Krokomierz 0–999 przelicza wartość wiersza i sumę z cen faktycznych, a zmianę ogłasza osobny region aria-live i zdarzenie c5-order:zmiana (pozycje, nettoGr, bruttoGr). Wiersz niedostępny (pole ilości z aria-disabled albo data-dostepnosc=\"niedostepny\") zostaje przy ilości 0 i nie liczy się do sumy. Przełącznik zawęża listę do produktów wcześniej zamawianych (wiersz z ilością zostaje), wyszukiwarka szuka po nazwie i opakowaniu, a każdy select z data-filtr=\"x\" porównuje swoją wartość z data-x wiersza; wiersz grupy chowa się, gdy nie ma pod nim widocznego produktu. Panel zamówienia buduje jedną linię na wiersz z ilością, w kolejności dodawania; krokomierz linii zmienia ilość w wierszu, krzyżyk ją zeruje, nazwa przewija do wiersza (zdejmując filtry, które go ukrywają) i ustawia fokus w polu ilości. Od 1200 px panel stoi obok listy i trzyma się górnej krawędzi okna (suma i przycisk nad listą pozycji); poniżej jest dokiem przyklejonym do dołu okna z przyciskiem „Pokaż listę / Zwiń listę”, a jego wysokość niesie zmienna --c5-order-bar-h (scroll-padding), żeby kontrolka z fokusem nie chowała się pod nim. Miniatura (c5-order__thumb z data-zoom) pokazuje powiększenie po najechaniu myszą, a na ekranie dotykowym po stuknięciu. Przy pustym zamówieniu przycisk następnego kroku ma aria-disabled. Poniżej 900 px wiersz składa się w kartę z etykietami kolumn (role tabeli zostają). Bez JS tabela i panel stoją z ilościami wpisanymi w HTML, lista panelu jest rozwinięta.",
+   "opis": "Dwie kolumny w szerokim kontenerze. Po lewej lista produktów: nad nią przełącznik „Wszystkie / Wcześniej zamawiane”, dwa filtry (grupa produktów, producent) z licznikiem „Na liście: N z M” i „Wyczyść filtry”, komunikat o cenach („Kupując więcej, płacisz mniej.”) i tuż nad listą wyszukiwarka; w tabeli grupy produktów jako wiersze nagłówkowe, opakowania jednego produktu pod sobą od największego, a w wierszu miniatura zdjęcia (po najechaniu powiększenie w pływającym okienku), nazwa z linią dostępności (dostępny / na zamówienie z czasem wysyłki / chwilowo niedostępny) i „Karta produktu (PDF)”, opakowanie, kolumna „Ceny netto”: cena podstawowa (stała, nie zmienia się z ilością), pod nią progi ilościowe, każdy w osobnym wierszu („od 20 szt. cena 480,00 zł”, osiągnięty próg wyróżniony) albo – przy cenie dla Ciebie – sam znacznik „Twoja zniżka obowiązuje do …”; ceny w sklepie nie pokazujemy; krokomierz z podpowiedzią do kolejnego progu pod spodem („Dobierz N szt. do ceny X zł za szt.”, bez kwot) i wartość netto. Po prawej panel „Twoje zamówienie” (c5-order__dock): suma (liczba pozycji, netto, małym drukiem brutto), przycisk następnego kroku i lista wszystkich dodanych pozycji – z ilością, wartością i usuwaniem – niezależnie od tego, co pokazują filtry; pod listą zdanie o dostawie.",
+   "mechanika": "Wiersze i ceny stoją w HTML (grosze, netto); moduł czyta wyłącznie DOM. Ceny wiersza: data-progi=\"1:51000;20:48000;50:45000\" (progi „od ilu sztuk:cena”; cena pozycji = cena najwyższego progu, do którego sięga ilość, przy ilości 0 – próg 1; każda pozycja liczona osobno) i opcjonalnie data-cena-dla-ciebie-gr z data-dla-ciebie-do (data ISO, tylko informacyjnie) – cena dla Ciebie wygrywa z progami niezależnie od ilości; data-cena-gr to cena progu 1, używana tylko, gdy brak data-progi. Moduł trzyma w c5-order__mine cenę podstawową (cenę progu 1 albo cenę dla Ciebie; od 05.12.2026 nie zmienia się z ilością – cenę faktycznie naliczoną widać w wartości wiersza i w panelu), oznacza osiągnięty próg (c5-order__tier[data-od] z klasą is-on) i pisze podpowiedź do kolejnego progu w c5-order__hint pod krokomierzem; podpowiedź opisuje pole ilości (aria-describedby), nie ma jej przy ilości 0, przy cenie dla Ciebie ani w wierszu niedostępnym. Krokomierz 0–999 przelicza wartość wiersza i sumę z cen faktycznych, a zmianę ogłasza osobny region aria-live i zdarzenie c5-order:zmiana (pozycje, nettoGr, bruttoGr). Wiersz niedostępny (pole ilości z aria-disabled albo data-dostepnosc=\"niedostepny\") zostaje przy ilości 0 i nie liczy się do sumy. Przełącznik zawęża listę do produktów wcześniej zamawianych (wiersz z ilością zostaje), wyszukiwarka szuka po nazwie i opakowaniu, a każdy select z data-filtr=\"x\" porównuje swoją wartość z data-x wiersza; wiersz grupy chowa się, gdy nie ma pod nim widocznego produktu. Panel zamówienia buduje jedną linię na wiersz z ilością, w kolejności dodawania; krokomierz linii zmienia ilość w wierszu, krzyżyk ją zeruje, nazwa przewija do wiersza (zdejmując filtry, które go ukrywają) i ustawia fokus w polu ilości. Od 1200 px panel stoi obok listy i trzyma się górnej krawędzi okna (suma i przycisk nad listą pozycji); poniżej jest dokiem przyklejonym do dołu okna z przyciskiem „Pokaż listę / Zwiń listę”, a jego wysokość niesie zmienna --c5-order-bar-h (scroll-padding), żeby kontrolka z fokusem nie chowała się pod nim. Miniatura (c5-order__thumb z data-zoom) pokazuje powiększenie po najechaniu myszą, a na ekranie dotykowym po stuknięciu. Przy pustym zamówieniu przycisk następnego kroku ma aria-disabled. Poniżej 900 px wiersz składa się w kartę z etykietami kolumn (role tabeli zostają). Bez JS tabela i panel stoją z ilościami wpisanymi w HTML, lista panelu jest rozwinięta.",
    "czesci": [
     "pasek narzędzi: przełącznik zakresu i filtry; wyszukiwarka tuż nad listą",
     "filtry: grupa produktów, producent; licznik „Na liście” i „Wyczyść filtry”",
-    "zdanie o cenach",
+    "komunikat o cenach (c5-order__note, hasło c5-order__note-h)",
     "wiersz grupy produktów (c5-order__group)",
-    "wiersz: miniatura z powiększeniem (c5-order__thumb, c5-order__zoom), produkt z kartą PDF, opakowanie, cena klienta, progi ilościowe (c5-order__tiers, c5-order__tier) albo znacznik ceny dla Ciebie (c5-order__tag) z „progi ilościowe nie dotyczą” (c5-order__tiers--off), cena w sklepie, krokomierz z podpowiedzią do kolejnego progu (c5-order__hint), wartość",
+    "wiersz: miniatura z powiększeniem (c5-order__thumb, c5-order__zoom), produkt z kartą PDF, opakowanie, cena podstawowa (c5-order__mine), progi ilościowe „od N szt. cena X zł” (c5-order__tiers, c5-order__tier) albo znacznik „Twoja zniżka obowiązuje do …” (c5-order__tag), krokomierz z podpowiedzią do kolejnego progu (c5-order__hint), wartość",
     "linia dostępności pod nazwą produktu (c5-order__avail; modyfikatory --zamowienie i --brak)",
     "wiersz produktu niedostępnego: wyłączony krokomierz",
-    "panel „Twoje zamówienie” (c5-order__dock): suma, przycisk następnego kroku, lista pozycji z ceną za sztukę, krokomierzem, wartością, krótką podpowiedzią do progu (c5-order__line-hint) i usuwaniem, zdanie o dostawie; poniżej 1200 px dok na dole z przyciskiem „Pokaż listę”"
+    "panel „Twoje zamówienie” (c5-order__dock): suma, przycisk następnego kroku, lista pozycji z ceną za sztukę, krokomierzem, wartością i usuwaniem (bez podpowiedzi do progu – ta stoi tylko pod ilością w wierszu), zdanie o dostawie; poniżej 1200 px dok na dole z przyciskiem „Pokaż listę”"
    ],
    "kod_zrodlowy": {
     "css": "ce/CE-92-tabela-zamowieniowa.css (c5-order) + sklep-wspolne.css (cws-qty)",
@@ -9089,7 +9056,7 @@ window.CE_DANE = {
      "plik": "home.html",
      "strona": "Strona główna",
      "id": "rozwiazanie",
-     "naglowek": "W kierunku żyznej gleby",
+     "naglowek": "W kierunku żyznej gleby.",
      "wariant": null
     }
    ],
@@ -9187,7 +9154,7 @@ window.CE_DANE = {
      "plik": "home.html",
      "strona": "Strona główna",
      "id": "inicjatywy",
-     "naglowek": "Inicjatywy, które wspieramy",
+     "naglowek": "Inicjatywy, które wspieramy.",
      "wariant": null
     }
    ],
