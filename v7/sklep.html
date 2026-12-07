@@ -97,7 +97,7 @@
 .c5sk-cap[aria-current] { background: var(--w-gray-900); border-color: var(--w-gray-900); color: var(--w-text-inverse); }
 @media (max-width: 999px) { .c5sk-cap { min-height: 44px; } }
 .c5sk-facet[hidden], .c5sk-opt[hidden], .c5sk-price[hidden], [data-about][hidden] { display: none; }
-/* Price ranges are the only price control since 22.11.2026 – the active one shows its state. */
+/* Price: from–to fields (back 07.12.2026) plus ranges; the active range shows its state. */
 .c5sk-price[hidden] + .c5sk-price__quick { margin-top: 0; }
 .c5sk-price__quick .c5sk-refine__b[aria-pressed="true"] { background: var(--w-gray-900); color: var(--w-text-inverse); }
 
@@ -323,7 +323,7 @@
             <div class="c5sk-facet__body" id="f-cena">
               
 
-              <div class="c5sk-price" hidden>
+              <div class="c5sk-price">
                 <label><span class="wf-sr-only">Cena od</span><input type="number" inputmode="numeric" min="0" step="10" placeholder="od" data-cena-od aria-label="Cena od (zł)"></label>
                 <span aria-hidden="true">–</span>
                 <label><span class="wf-sr-only">Cena do</span><input type="number" inputmode="numeric" min="0" step="10" placeholder="do" data-cena-do aria-label="Cena do (zł)"></label>
@@ -2641,9 +2641,10 @@
     el.addEventListener("input", function () { readCena(); apply("replace"); });
     el.addEventListener("change", function () { readCena(); apply("push"); });
   });
-  /* Price ranges (22.11.2026): the only price control. A second click on the
-     active range clears it; aria-pressed mirrors the state, also after a
-     deep link with cena_od / cena_do. */
+  /* Price ranges (22.11.2026), next to the from–to fields again since 07.12.2026.
+     A range fills the fields; a second click on the active range clears it;
+     aria-pressed mirrors the state, also after typing or a deep link with
+     cena_od / cena_do. */
   function presetRange(b) {
     var pr = b.getAttribute("data-cena-preset").split("-");
     return { od: pr[0] === "" ? null : parseFloat(pr[0]), "do": (pr[1] === "" || pr[1] === undefined) ? null : parseFloat(pr[1]) };

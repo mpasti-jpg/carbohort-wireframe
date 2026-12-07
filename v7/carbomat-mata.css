@@ -135,12 +135,15 @@
 
 /* --- Pas „Publikacje naukowe” pod nagłówkiem sekcji (spec §21.5 pkt 4, §25) */
 /* The band is CE-23 `--z-naglowkiem`: ce/CE-23-pas-cta.css. */
-/* 05.12.2026 (U-300, AC 74848): the list of three papers inside the band takes the
-   full width of the text column and the text colour of the band; the rows keep
-   the hairlines of `.c5-mt-pubs` (block 55 above). */
-#dowod-cta .c5-mt-pubs{align-self:stretch;margin-top:var(--ch-space-2);}
-#dowod-cta .c5-mt-pubs li{border-top-color:color-mix(in srgb,var(--ch-text-primary) 25%,transparent);font-size:var(--ch-type-small-size);line-height:var(--ch-type-small-lh);color:var(--ch-text-primary);overflow-wrap:anywhere;}
-#dowod-cta .c5-mt-pubs li:first-child{border-top:1px solid color-mix(in srgb,var(--ch-text-primary) 25%,transparent);}
+/* 07.12.2026: the band became CE-53 `publikacje` (ce/CE-53-lista-wierszy.css); the
+   head of the section uses the same 1fr : 2fr split, so the kicker stands over the
+   label column and the H2 with its lead over the list. Below 900 px it stacks. */
+.c5-mt-dowod-head{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ch-space-4);margin-bottom:var(--ch-space-8);}
+.c5-mt-dowod-head .c5-kicker{margin-bottom:0;}
+.c5-mt-dowod-head .c5-head{max-width:none;}
+@media (min-width:900px){
+  .c5-mt-dowod-head{grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--ch-space-6);align-items:start;}
+}
 
 /* --- Lightbox windows (CE-25): the window shell, the pages and the footer of
    the three boxes of this page live in ce/CE-25-lightbox.css (`c5-lb`, variant

@@ -6,15 +6,6 @@
    (40-strona-www/porownanie-tresci-darka-2026-12-01.md). */
 window.CW_PROPOZYCJE = [
  {
-  "id": "P-03",
-  "strona": "home.html",
-  "kto": "Darek",
-  "tekst": "Autorstwo nieustalone, popularnie przypisywane tradycji rdzennych mieszkańców Ameryki.",
-  "gdzie": "footer",
-  "darek": "– autorstwo nieustalone, popularnie przypisywane tradycji rdzennych mieszkańców Ameryki",
-  "dlaczego": "Dopisek stoi w stopce w osobnym wierszu pod cytatem, więc zapisałem go jako osobne zdanie."
- },
- {
   "id": "P-07",
   "strona": "sklep.html",
   "kto": "Darek",
@@ -151,13 +142,13 @@ window.CW_PROPOZYCJE = [
   "dlaczego": "Dopisałem „Carbohumic”, bo na stronie podajemy pełne nazwy produktów."
  },
  {
-  "id": "P-24",
+  "id": "P-91",
   "strona": "carbomat-mata.html",
-  "kto": "Sylwia",
-  "tekst": "Badania prowadzimy m.in. z Instytutem Ogrodniczym w Skierniewicach i SGGW, a technologię sprawdzamy w warunkach komercyjnych – w uprawie pomidora, ogórka i truskawki.",
-  "gdzie": "#dowod-cta",
-  "darek": "Sekcja: \"Doświadczenia i próby w gospodarstwach\" - zmiana na Publikacje naukowe. I przenosimy to pod ciemnozielone \"Co potwierdzają badania\". Tu usuwamy przycisk Kontakt z agronomem.",
-  "dlaczego": "Lista trzech publikacji stoi już pod spodem. To zdanie zostawiłem jako wprowadzenie do listy – jeśli wolicie samą listę, usunę je."
+  "kto": "Darek",
+  "tekst": "Nasze podłoże jest przedmiotem niezależnych badań naukowych, które od wielu lat prowadzimy m.in. z Instytutem Ogrodniczym w Skierniewicach i SGGW, a technologię sprawdzamy w warunkach komercyjnych – w uprawie pomidora, ogórka i truskawki. Zobacz, gdzie zyskujemy przewagę.",
+  "gdzie": ".c5-mt-dowod-head",
+  "darek": "Nasze podłoże jest przedmiotem niezależnych badań naukowych, które prowadzimy wspólnie m.in. z Instytutem Ogrodniczym w Skierniewicach i SGGW już od wielu lat. Zobacz, gdzie zyskujemy przewagę.",
+  "dlaczego": "Pod nagłówkiem i nad listą publikacji stały dwa zdania o tych samych badaniach. Połączyłem je w jeden akapit i dopisałem z drugiego, w jakich uprawach sprawdzamy technologię."
  },
  {
   "id": "P-34",
@@ -414,24 +405,6 @@ window.CW_PROPOZYCJE = [
   "dlaczego": "Zamiast półpauzy dałem przecinek, jak w pozostałych tytułach kroków."
  },
  {
-  "id": "P-76",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Mata Carbomat jest przeznaczona do profesjonalnej uprawy hydroponicznej i kontenerowej w szklarniach oraz tunelach, ale sprawdza się również w uprawach doniczkowych, np. malin. Pamiętaj jednak, że zamówienia realizujemy od palety w górę – do ogrodu zwykle lepszym wyborem będzie sypki Carbomat Eco, czyli ten sam surowiec w wersji doglebowej.",
-  "gdzie": "#faq-1",
-  "darek": "",
-  "dlaczego": "Odpowiedź napisałem częściowo z Twojego tekstu „Dla kogo”, bo przysłałeś samo pytanie – do akceptacji albo podmiany."
- },
- {
-  "id": "P-77",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Tak. W celu sporządzenia optymalnej pożywki dla Twojej uprawy kontaktujesz się z naszym agronomem – to on układa recepturę i prowadzi Cię przez pierwszy rok, czyli okres stabilizacji maty. Umów rozmowę albo zapytaj wirtualnego doradcę na dole ekranu.",
-  "gdzie": "#faq-3",
-  "darek": "",
-  "dlaczego": "Dopisałem odpowiedź, bo przysłałeś samo pytanie – do akceptacji albo podmiany."
- },
- {
   "id": "P-78",
   "strona": "kukurydza.html",
   "kto": "Darek",
@@ -475,15 +448,6 @@ window.CW_PROPOZYCJE = [
   "gdzie": "#lista",
   "darek": "CARBOMAT HUMIC 1 L | Carbomat HUMIC",
   "dlaczego": "Dwie wersje z dopiskami zostały z wcześniejszej makiety – połączę je w jeden produkt, jak ustaliliśmy 24.11."
- },
- {
-  "id": "P-83",
-  "strona": "o-firmie.html",
-  "kto": "Darek",
-  "tekst": "Zespół CarboHort",
-  "gdzie": "#motto",
-  "darek": "– autorstwo nieustalone, popularnie przypisywane tradycji rdzennych mieszkańców Ameryki",
-  "dlaczego": "Nad Twoim mottem został podpis z wcześniejszej wersji strony – mogę go zamienić na Twój dopisek o autorstwie."
  },
  {
   "id": "P-84",

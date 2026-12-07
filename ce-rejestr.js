@@ -3423,7 +3423,8 @@ window.CW_CE = {
         ]
       },
       "skroty_wariantow": {
-        "dokumenty": "Certyfikaty, poradniki i karty do pobrania z numerem lub metryką"
+        "dokumenty": "Certyfikaty, poradniki i karty do pobrania z numerem lub metryką",
+        "publikacje": "Publikacje naukowe: etykieta po lewej, po prawej tytuł z autorami, czasopismo z rokiem i DOI oraz odnośnik"
       },
       "opis": "Lista wierszy rozdzielonych cienkimi liniami: tytuł | metryka | przycisk po prawej. Od 08.11.2026: w liście c5-rows__list--stack (Strefa wiedzy) poniżej 600 px przycisk pobrania zostaje obok tytułu jako sama ikona 44 × 44 (tekst dla czytników ekranu).",
       "mechanika": "Fade-in wierszy; przyciski aktywne (w makiecie niczego nie pobierają).",
@@ -3442,7 +3443,8 @@ window.CW_CE = {
         "wiersz: nazwa z opcjonalną ikoną, metryka z opcjonalnym odnośnikiem, akcja – przycisk albo odnośnik (c5-rows__row, c5-rows__name, c5-rows__meta, c5-rows__act)"
       ],
       "warianty": {
-        "dokumenty": "certyfikaty, poradniki i karty do pobrania z numerem lub metryką (o-firmie.html#dowody-listy, centrum-wiedzy.html#poradniki)"
+        "dokumenty": "certyfikaty, poradniki i karty do pobrania z numerem lub metryką (o-firmie.html#dowody-listy, centrum-wiedzy.html#poradniki)",
+        "publikacje": "lista publikacji naukowych w układzie dwóch kolumn: etykieta po lewej (w miejscu numerów wierszy), po prawej zdanie wprowadzające i wiersze: tytuł nad autorami | czasopismo, rok, tom, DOI | „Czytaj publikację” (carbomat-mata.html#dowod-cta, od 07.12.2026)"
       },
       "zrzut": {
         "maxh": 700

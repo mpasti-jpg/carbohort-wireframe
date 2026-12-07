@@ -73,3 +73,34 @@ a.c5-rows__row--link{color:inherit;text-decoration:none;}
 }
 /* Short note under the list (a link to the full set). */
 .c5-rows__more{margin:var(--ch-space-6) 0 0;}
+
+/* --- Wariant „publikacje” (07.12.2026, first on CARBOMAT Mata #dowod) ------
+   A list of scientific papers on the pattern of the „Gama” rows in Figma:
+   the label (h3) stands in the left column, where the Gama rows carry their
+   numbers; in the right column an optional intro sentence and one row per
+   paper – title over the authors | journal, year, volume and DOI | link.
+   The column split comes from --c5-rows-split (default 1fr : 2fr), so a head
+   above the list built on the same split keeps one left edge.
+   Below 900 px everything stacks; the link drops under the meta line. */
+.c5-rows--publikacje{--c5-rows-split:minmax(0,1fr) minmax(0,2fr);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ch-space-4);}
+.c5-rows__label{margin:0;font-family:var(--ch-font-display);font-size:clamp(1.375rem,2.2vw,1.75rem);font-weight:400;line-height:1.25;letter-spacing:-0.01em;color:var(--ch-text-primary);text-wrap:balance;}
+.c5-rows__body{display:flex;flex-direction:column;min-width:0;}
+/* without an intro the list opens with its own top rule */
+.c5-rows--publikacje .c5-rows__body>.c5-rows__list:first-child{border-top:1px solid var(--ch-border-subtle);}
+.c5-rows__intro{margin:0;padding-bottom:var(--ch-space-5);border-bottom:1px solid var(--ch-border-subtle);font-size:var(--ch-type-body-size);line-height:var(--ch-type-body-lh);color:var(--ch-text-secondary);max-width:68ch;}
+.c5-rows--publikacje .c5-rows__row{grid-template-columns:minmax(0,1fr);row-gap:var(--ch-space-2);align-items:start;}
+.c5-rows--publikacje .c5-rows__main{display:flex;flex-direction:column;gap:var(--ch-space-1);min-width:0;}
+.c5-rows--publikacje .c5-rows__name{display:block;overflow-wrap:anywhere;}
+.c5-rows__by{margin:0;font-size:var(--ch-type-small-size);line-height:var(--ch-type-small-lh);color:var(--ch-text-secondary);}
+.c5-rows--publikacje .c5-rows__meta{grid-column:1;font-size:var(--ch-type-small-size);line-height:var(--ch-type-small-lh);}
+.c5-rows__doi{color:var(--w-text-tertiary);overflow-wrap:anywhere;}
+.c5-rows--publikacje .c5-rows__act{grid-column:1;grid-row:auto;justify-self:start;margin-top:var(--ch-space-2);}
+@media (min-width:900px){
+  .c5-rows--publikacje{grid-template-columns:var(--c5-rows-split);column-gap:var(--ch-space-6);}
+  .c5-rows--publikacje .c5-rows__row{grid-template-columns:minmax(0,1fr) minmax(0,15.5rem) auto;column-gap:var(--ch-space-6);justify-content:normal;}
+  .c5-rows--publikacje .c5-rows__doi{white-space:nowrap;}
+  .c5-rows--publikacje .c5-rows__main,
+  .c5-rows--publikacje .c5-rows__meta,
+  .c5-rows--publikacje .c5-rows__act{grid-column:auto;grid-row:auto;}
+  .c5-rows--publikacje .c5-rows__act{justify-self:end;margin-top:0;}
+}

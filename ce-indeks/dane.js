@@ -1,12 +1,12 @@
 window.CE_DANE = {
  "meta": {
-  "wygenerowano": "05.12.2026",
+  "wygenerowano": "07.12.2026",
   "wersja": "0.1.0",
   "projekt": "CarboHort",
   "aktywnych": 81,
   "wycofanych": 24,
-  "wystapien": 273,
-  "stron": 28,
+  "wystapien": 312,
+  "stron": 30,
   "bazaStron": "v7/"
  },
  "projekt": {
@@ -401,7 +401,7 @@ window.CE_DANE = {
     }
    ],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (42)",
+   "wspolny": "strony ładujące chrome.js (44)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-naglowek"
@@ -507,7 +507,7 @@ window.CE_DANE = {
     }
    ],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (42)",
+   "wspolny": "strony ładujące chrome.js (44)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "mega-produkty"
@@ -565,7 +565,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (42)",
+   "wspolny": "strony ładujące chrome.js (44)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "mobilenav"
@@ -637,7 +637,7 @@ window.CE_DANE = {
     }
    ],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (42)",
+   "wspolny": "strony ładujące chrome.js (44)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-stopka"
@@ -695,7 +695,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (42)",
+   "wspolny": "strony ładujące chrome.js (44)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-dok"
@@ -753,7 +753,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (42)",
+   "wspolny": "strony ładujące chrome.js (44)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-status"
@@ -819,6 +819,13 @@ window.CE_DANE = {
      "wariant": null
     },
     {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "nawigacja-kropki",
+     "naglowek": "",
+     "wariant": null
+    },
+    {
      "plik": "borowka.html",
      "strona": "Borówka",
      "id": "nawigacja-kropki",
@@ -863,6 +870,13 @@ window.CE_DANE = {
     {
      "plik": "home.html",
      "strona": "Strona główna",
+     "id": "nawigacja-kropki",
+     "naglowek": "",
+     "wariant": null
+    },
+    {
+     "plik": "kukurydza-wykres-odwrocony.html",
+     "strona": "Kukurydza – wykres z zamienionymi osiami (wersja alternatywna)",
      "id": "nawigacja-kropki",
      "naglowek": "",
      "wariant": null
@@ -1041,6 +1055,13 @@ window.CE_DANE = {
      "wariant": "artykul"
     },
     {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "hero",
+     "naglowek": "Borówka amerykańska",
+     "wariant": "kadr-w-tle"
+    },
+    {
      "plik": "borowka.html",
      "strona": "Borówka",
      "id": "hero",
@@ -1095,6 +1116,13 @@ window.CE_DANE = {
      "id": "hero",
      "naglowek": "Opłacalna produkcja zaczyna się od zdrowej gleby.",
      "wariant": "player"
+    },
+    {
+     "plik": "kukurydza-wykres-odwrocony.html",
+     "strona": "Kukurydza – wykres z zamienionymi osiami (wersja alternatywna)",
+     "id": "hero",
+     "naglowek": "Kukurydza",
+     "wariant": "kadr-w-tle"
     },
     {
      "plik": "kukurydza.html",
@@ -1354,8 +1382,8 @@ window.CE_DANE = {
      "plik": "carbohumic-doglebowy.html",
      "strona": "CARBOHUMIC doglebowy",
      "id": "parametry",
-     "naglowek": "Parametry produktu (wersja filtrowana)",
-     "wariant": "kafelki-z-wejsciem"
+     "naglowek": "Parametry produktu w suchej masie",
+     "wariant": "porownanie"
     },
     {
      "plik": "carbohumic-dolistny.html",
@@ -1869,7 +1897,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-14.webp",
     "pelny": "ce-indeks/img/p/CE-14.webp",
     "w": 1280,
-    "h": 800
+    "h": 799
    },
    "warianty": [
     {
@@ -1947,7 +1975,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-15.webp",
     "pelny": "ce-indeks/img/p/CE-15.webp",
     "w": 1280,
-    "h": 623
+    "h": 800
    },
    "warianty": [
     {
@@ -2108,6 +2136,13 @@ window.CE_DANE = {
      "wariant": "pozny-wzrost"
     },
     {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-kontakt",
+     "naglowek": "Skontaktuj się z nami",
+     "wariant": "zamykajacy"
+    },
+    {
      "plik": "borowka.html",
      "strona": "Borówka",
      "id": "b-kontakt",
@@ -2233,7 +2268,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-17.webp",
     "pelny": "ce-indeks/img/p/CE-17.webp",
     "w": 1280,
-    "h": 799
+    "h": 800
    },
    "warianty": [
     {
@@ -2274,6 +2309,13 @@ window.CE_DANE = {
      "id": "faq",
      "naglowek": "Najczęstsze pytania o ten temat",
      "wariant": "plain"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-faq",
+     "naglowek": "Najczęstsze pytania o uprawę borówki",
+     "wariant": null
     },
     {
      "plik": "borowka.html",
@@ -2433,7 +2475,7 @@ window.CE_DANE = {
      "plik": "carbomat-humic.html",
      "strona": "CARBOMAT HUMIC",
      "id": "cta-koncowe",
-     "naglowek": "Chcesz jednym zabiegiem uzupełnić niedobory organiki i potasu?",
+     "naglowek": "Wspomóż regenerację gleby w każdym roku uprawowym.",
      "wariant": null
     },
     {
@@ -2449,6 +2491,13 @@ window.CE_DANE = {
      "id": "zacznij",
      "naglowek": "Zacznij od gleby.",
      "wariant": "z-leadem"
+    },
+    {
+     "plik": "kukurydza-wykres-odwrocony.html",
+     "strona": "Kukurydza – wykres z zamienionymi osiami (wersja alternatywna)",
+     "id": "u-doradca",
+     "naglowek": "Zapytaj doradcę Carbohort",
+     "wariant": "z-karta-osoby"
     },
     {
      "plik": "kukurydza.html",
@@ -2582,7 +2631,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-20.webp",
     "pelny": "ce-indeks/img/p/CE-20.webp",
     "w": 1280,
-    "h": 730
+    "h": 715
    },
    "warianty": [
     {
@@ -2698,7 +2747,7 @@ window.CE_DANE = {
       "mini": "ce-indeks/img/m/CE-20--wariant-z-rozpiska.webp",
       "pelny": "ce-indeks/img/p/CE-20--wariant-z-rozpiska.webp",
       "w": 1280,
-      "h": 416
+      "h": 600
      }
     },
     {
@@ -2715,7 +2764,7 @@ window.CE_DANE = {
       "mini": "ce-indeks/img/m/CE-20--wariant-grupy-upraw.webp",
       "pelny": "ce-indeks/img/p/CE-20--wariant-grupy-upraw.webp",
       "w": 1280,
-      "h": 799
+      "h": 800
      }
     }
    ],
@@ -2775,6 +2824,20 @@ window.CE_DANE = {
      "id": "dalej-karty",
      "naglowek": "Chelatacja kationów przez substancje humusowe – niedoceniany mechanizm odżywiania roślin",
      "wariant": "czytaj-dalej"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-produkty",
+     "naglowek": "Produkty CarboHort w uprawie borówki",
+     "wariant": "produktowe"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-sadzenie-karty",
+     "naglowek": "Zaprawianie korzeni",
+     "wariant": "z-rozpiska"
     },
     {
      "plik": "borowka.html",
@@ -3079,6 +3142,20 @@ window.CE_DANE = {
      "wariant": "z-akcja"
     },
     {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "produkt-eco-warianty",
+     "naglowek": "Proponowane warianty podłoża",
+     "wariant": "danych"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "produkt-sciolka-dawki",
+     "naglowek": "Jak obliczyć zapotrzebowanie na ściółkę CARBOMAT ECO?",
+     "wariant": "danych"
+    },
+    {
      "plik": "borowka.html",
      "strona": "Borówka",
      "id": "produkt-eco-warianty",
@@ -3105,6 +3182,13 @@ window.CE_DANE = {
      "id": "analiza-tabela",
      "naglowek": "",
      "wariant": "danych"
+    },
+    {
+     "plik": "kukurydza-wykres-odwrocony.html",
+     "strona": "Kukurydza – wykres z zamienionymi osiami (wersja alternatywna)",
+     "id": "u-mieszaniny-tabela",
+     "naglowek": "",
+     "wariant": "klikalne-wiersze"
     },
     {
      "plik": "kukurydza.html",
@@ -3251,13 +3335,6 @@ window.CE_DANE = {
     {
      "plik": "carbomat-mata.html",
      "strona": "CARBOMAT Mata Uprawowa",
-     "id": "dowod-cta",
-     "naglowek": "Publikacje naukowe",
-     "wariant": "z-naglowkiem"
-    },
-    {
-     "plik": "carbomat-mata.html",
-     "strona": "CARBOMAT Mata Uprawowa",
      "id": "przygotowanie-cross",
      "naglowek": "",
      "wariant": "kreski-gora-dol"
@@ -3337,7 +3414,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-24.webp",
     "pelny": "ce-indeks/img/p/CE-24.webp",
     "w": 1280,
-    "h": 799
+    "h": 800
    },
    "warianty": [
     {
@@ -3527,6 +3604,34 @@ window.CE_DANE = {
      "wariant": "jednostronicowy"
     },
     {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-lightbox-produkty",
+     "naglowek": "CARBOHUMIC niefiltrowany",
+     "wariant": "popup-produktu"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-lightbox-pakiety",
+     "naglowek": "Skład pakietów",
+     "wariant": "jednostronicowy"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-lightbox-torf",
+     "naglowek": "Lignit a torf",
+     "wariant": "jednostronicowy"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-lightbox-fazy",
+     "naglowek": "Wczesna wiosna, przed ruszeniem wegetacji / jesienią, po zbiorach",
+     "wariant": "fazy"
+    },
+    {
      "plik": "borowka.html",
      "strona": "Borówka",
      "id": "b-lightbox-produkty",
@@ -3552,6 +3657,20 @@ window.CE_DANE = {
      "strona": "Borówka",
      "id": "b-lightbox-fazy",
      "naglowek": "Wczesna wiosna, przed ruszeniem wegetacji / jesienią, po zbiorach",
+     "wariant": "fazy"
+    },
+    {
+     "plik": "kukurydza-wykres-odwrocony.html",
+     "strona": "Kukurydza – wykres z zamienionymi osiami (wersja alternatywna)",
+     "id": "u-lightbox-produkty",
+     "naglowek": "CARBOHUMIC filtrowany",
+     "wariant": "metryczka"
+    },
+    {
+     "plik": "kukurydza-wykres-odwrocony.html",
+     "strona": "Kukurydza – wykres z zamienionymi osiami (wersja alternatywna)",
+     "id": "u-lightbox",
+     "naglowek": "Po zbiorze przedplonu i przygotowanie gleby",
      "wariant": "fazy"
     },
     {
@@ -3751,7 +3870,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-28.webp",
     "pelny": "ce-indeks/img/p/CE-28.webp",
     "w": 1280,
-    "h": 177
+    "h": 400
    },
    "warianty": [
     {
@@ -3886,7 +4005,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-30.webp",
     "pelny": "ce-indeks/img/p/CE-30.webp",
     "w": 1280,
-    "h": 800
+    "h": 799
    },
    "warianty": [
     {
@@ -3903,7 +4022,7 @@ window.CE_DANE = {
       "mini": "ce-indeks/img/m/CE-30--wariant-akordeon-z-odliczaniem.webp",
       "pelny": "ce-indeks/img/p/CE-30--wariant-akordeon-z-odliczaniem.webp",
       "w": 1280,
-      "h": 800
+      "h": 799
      }
     },
     {
@@ -4041,6 +4160,41 @@ window.CE_DANE = {
      "plik": "carbohumic-doglebowy.html",
      "strona": "CARBOHUMIC doglebowy",
      "id": "czas-prochnicy-gotowe",
+     "naglowek": "",
+     "wariant": null
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-stoper-wazne",
+     "naglowek": "",
+     "wariant": null
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-etapy-wazne-1",
+     "naglowek": "",
+     "wariant": null
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-etapy-wazne-2",
+     "naglowek": "",
+     "wariant": null
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-etapy-wazne-3",
+     "naglowek": "",
+     "wariant": null
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "torf-porownanie-zamiennik",
      "naglowek": "",
      "wariant": null
     },
@@ -4219,13 +4373,6 @@ window.CE_DANE = {
      "id": "cytat",
      "naglowek": "",
      "wariant": "cytat"
-    },
-    {
-     "plik": "o-firmie.html",
-     "strona": "O nas",
-     "id": "motto",
-     "naglowek": "",
-     "wariant": "ciemny-boks"
     }
    ],
    "wspolny": null,
@@ -4483,6 +4630,13 @@ window.CE_DANE = {
      "id": "wariant-hobby",
      "naglowek": "Hobbysta",
      "wariant": "odwrocony"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-podloze-stoper",
+     "naglowek": "Wodny Stoper",
+     "wariant": null
     },
     {
      "plik": "borowka.html",
@@ -5293,6 +5447,13 @@ window.CE_DANE = {
      "wariant": "z-pakietami"
     },
     {
+     "plik": "kukurydza-wykres-odwrocony.html",
+     "strona": "Kukurydza – wykres z zamienionymi osiami (wersja alternatywna)",
+     "id": "u-koszt",
+     "naglowek": "Oblicz koszt stosowania",
+     "wariant": "etapy"
+    },
+    {
      "plik": "kukurydza.html",
      "strona": "Kukurydza",
      "id": "u-koszt",
@@ -5677,6 +5838,12 @@ window.CE_DANE = {
      "opis": "certyfikaty, poradniki i karty do pobrania z numerem lub metryką (o-firmie.html#dowody-listy, centrum-wiedzy.html#poradniki)",
      "skrot": "Certyfikaty, poradniki i karty do pobrania z numerem lub metryką",
      "zrzut": null
+    },
+    {
+     "slug": "publikacje",
+     "opis": "lista publikacji naukowych w układzie dwóch kolumn: etykieta po lewej (w miejscu numerów wierszy), po prawej zdanie wprowadzające i wiersze: tytuł nad autorami | czasopismo, rok, tom, DOI | „Czytaj publikację” (carbomat-mata.html#dowod-cta, od 07.12.2026)",
+     "skrot": "Publikacje naukowe: etykieta po lewej, po prawej tytuł z autorami, czasopismo z rokiem i DOI oraz odnośnik",
+     "zrzut": null
     }
    ],
    "wystapienia": [
@@ -5693,6 +5860,13 @@ window.CE_DANE = {
      "id": "lista",
      "naglowek": "Lista dokumentów",
      "wariant": "dokumenty"
+    },
+    {
+     "plik": "carbomat-mata.html",
+     "strona": "CARBOMAT Mata Uprawowa",
+     "id": "dowod-cta",
+     "naglowek": "Publikacje naukowe",
+     "wariant": "publikacje"
     },
     {
      "plik": "centrum-wiedzy-kategoria.html",
@@ -5780,6 +5954,13 @@ window.CE_DANE = {
      "plik": "carbomat-mata.html",
      "strona": "CARBOMAT Mata Uprawowa",
      "id": "kontakt-ekspert-karta",
+     "naglowek": "Dr inż. Radosław Łaźny",
+     "wariant": "pojedyncza-karta"
+    },
+    {
+     "plik": "kukurydza-wykres-odwrocony.html",
+     "strona": "Kukurydza – wykres z zamienionymi osiami (wersja alternatywna)",
+     "id": "u-doradca-karta",
      "naglowek": "Dr inż. Radosław Łaźny",
      "wariant": "pojedyncza-karta"
     },
@@ -6119,7 +6300,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-59.webp",
     "pelny": "ce-indeks/img/p/CE-59.webp",
     "w": 1280,
-    "h": 682
+    "h": 683
    },
    "warianty": [
     {
@@ -6195,7 +6376,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-60.webp",
     "pelny": "ce-indeks/img/p/CE-60.webp",
     "w": 1280,
-    "h": 546
+    "h": 387
    },
    "warianty": [],
    "wystapienia": [
@@ -6261,7 +6442,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-61.webp",
     "pelny": "ce-indeks/img/p/CE-61.webp",
     "w": 1280,
-    "h": 516
+    "h": 367
    },
    "warianty": [],
    "wystapienia": [
@@ -6326,7 +6507,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-62.webp",
     "pelny": "ce-indeks/img/p/CE-62.webp",
     "w": 1280,
-    "h": 334
+    "h": 333
    },
    "warianty": [
     {
@@ -6408,7 +6589,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-63.webp",
     "pelny": "ce-indeks/img/p/CE-63.webp",
     "w": 1280,
-    "h": 466
+    "h": 465
    },
    "warianty": [],
    "wystapienia": [
@@ -6639,7 +6820,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-67.webp",
     "pelny": "ce-indeks/img/p/CE-67.webp",
     "w": 1280,
-    "h": 799
+    "h": 800
    },
    "warianty": [
     {
@@ -6660,6 +6841,13 @@ window.CE_DANE = {
      "strona": "CARBOHUMIC doglebowy",
      "id": "jaka-gleba",
      "naglowek": "Jaka powinna być gleba, aby kwasy humusowe działały najlepiej?",
+     "wariant": "ikony"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-sciolka",
+     "naglowek": "Ściółkowanie",
      "wariant": "ikony"
     },
     {
@@ -6741,6 +6929,13 @@ window.CE_DANE = {
     {
      "plik": "borowka.html",
      "strona": "Borówka",
+     "id": "b-etapy",
+     "naglowek": "Sezon uprawowy",
+     "wariant": null
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
      "id": "b-etapy",
      "naglowek": "Sezon uprawowy",
      "wariant": null
@@ -7217,7 +7412,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące sklep-wspolne.js (7)",
+   "wspolny": "strony ładujące sklep-wspolne.js (8)",
    "baza": {
     "plik": "v7/sklep-wspolne.js",
     "kotwica": "szybki-podglad"
@@ -8066,13 +8261,20 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-87.webp",
     "pelny": "ce-indeks/img/p/CE-87.webp",
     "w": 1280,
-    "h": 799
+    "h": 800
    },
    "warianty": [],
    "wystapienia": [
     {
      "plik": "borowka.html",
      "strona": "Borówka",
+     "id": "b-torf",
+     "naglowek": "Lignit a torf",
+     "wariant": null
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
      "id": "b-torf",
      "naglowek": "Lignit a torf",
      "wariant": null
@@ -8271,7 +8473,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (42)",
+   "wspolny": "strony ładujące chrome.js (44)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "panel-naglowek"
@@ -8426,6 +8628,55 @@ window.CE_DANE = {
      "wariant": null
     },
     {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-film-stoper",
+     "naglowek": "",
+     "wariant": "pojedyncza"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-film-podloze",
+     "naglowek": "",
+     "wariant": "pojedyncza"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-podloze-warianty",
+     "naglowek": "",
+     "wariant": "warianty"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-film-podlewanie",
+     "naglowek": "",
+     "wariant": "pojedyncza"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-film-sciolka",
+     "naglowek": "Ściółkowanie krzewów borówki",
+     "wariant": "pojedyncza"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-film-doglebowo",
+     "naglowek": "",
+     "wariant": "pojedyncza"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-filmy-relacje",
+     "naglowek": "Borówka na filmach",
+     "wariant": null
+    },
+    {
      "plik": "borowka.html",
      "strona": "Borówka",
      "id": "b-film-stoper",
@@ -8472,6 +8723,13 @@ window.CE_DANE = {
      "strona": "Borówka",
      "id": "b-filmy-relacje",
      "naglowek": "Borówka na filmach",
+     "wariant": null
+    },
+    {
+     "plik": "kukurydza-wykres-odwrocony.html",
+     "strona": "Kukurydza – wykres z zamienionymi osiami (wersja alternatywna)",
+     "id": "u-filmy-relacje",
+     "naglowek": "Kukurydza na filmach",
      "wariant": null
     },
     {
@@ -8577,7 +8835,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (42)",
+   "wspolny": "strony ładujące chrome.js (44)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-promocja"
@@ -8674,7 +8932,7 @@ window.CE_DANE = {
      "plik": "o-firmie.html",
      "strona": "O nas",
      "id": "gdzie-jestesmy",
-     "naglowek": "Z Jordanowa do ośmiu krajów",
+     "naglowek": "Z Jordanowa do dziesięciu krajów",
      "wariant": "kraje"
     }
    ],
@@ -8920,6 +9178,20 @@ window.CE_DANE = {
      "id": "u-etapy",
      "naglowek": "Agrotechnika kukurydzy z produktami Carbohort",
      "wariant": "razem"
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+     "id": "b-pakiety",
+     "naglowek": "Trzy pakiety z dawką na hektar",
+     "wariant": "razem"
+    },
+    {
+     "plik": "kukurydza-wykres-odwrocony.html",
+     "strona": "Kukurydza – wykres z zamienionymi osiami (wersja alternatywna)",
+     "id": "u-etapy",
+     "naglowek": "Agrotechnika kukurydzy z produktami Carbohort",
+     "wariant": "razem"
     }
    ],
    "wspolny": null,
@@ -9146,7 +9418,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-104.webp",
     "pelny": "ce-indeks/img/p/CE-104.webp",
     "w": 1280,
-    "h": 478
+    "h": 477
    },
    "warianty": [],
    "wystapienia": [
@@ -9211,6 +9483,13 @@ window.CE_DANE = {
     {
      "plik": "borowka.html",
      "strona": "Borówka",
+     "id": "b-etapy-przed-po",
+     "naglowek": "",
+     "wariant": null
+    },
+    {
+     "plik": "borowka-wykres.html",
+     "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
      "id": "b-etapy-przed-po",
      "naglowek": "",
      "wariant": null

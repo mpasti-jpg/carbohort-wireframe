@@ -169,6 +169,10 @@
   <path d="M6 11l6 -6" /></symbol>
   <symbol id="ti-arrows-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l4 -4l4 4m-4 -4v14" />
   <path d="M21 15l-4 4l-4 -4m4 4v-14" /></symbol>
+  <symbol id="ti-brand-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></symbol>
+  <symbol id="ti-brand-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M16.5 7.5v.01" /></symbol>
+  <symbol id="ti-brand-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z" /></symbol>
+  <symbol id="ti-brand-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></symbol>
   <symbol id="ti-building-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l18 0" /><path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4" /><path d="M5 21l0 -10.15" /><path d="M19 21l0 -10.15" /><path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></symbol>
   <symbol id="ti-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12" />
   <path d="M16 3v4" />
@@ -516,16 +520,27 @@
   /* CE-04 – site footer, design system v0.1 (Figma 397:1668, decision 3 of
      17.10.2026): a dark panel with 32 px bottom corners (claim, contact button,
      three link columns) over a photo strip with the white logo and the small
-     print. Links and texts are those of the v7 footer; the claim is the v7
-     brand line split as in Figma. Styles: ce/CE-04-stopka.css. The photo comes
+     print. Links and texts are those of the v7 footer. Since 07.12.2026 the
+     claim slot carries the client's motto (the only place of the quote on the
+     site), with its authorship note under it; the former brand line „Polski,
+     rodzinny producent…” is gone. The base row (07.12.2026): logo, copyright
+     with the legal links (privacy policy, shop terms, cookie settings – pages
+     and the consent banner come before the launch); social icons under the
+     contact button (profile addresses from the carbohort.com footer), and the credit „Realizacja: crear” on the right. Styles: ce/CE-04-stopka.css. The photo comes
      from the Figma file. */
   var FOOTER = `<footer class="cw-foot" id="serwis-stopka" data-ce="CE-04">
   <div class="cw-foot__panel">
     <div class="cw-foot__in cw-foot__grid">
       <div class="cw-foot__brand">
-        <p class="cw-foot__claim">Polski, rodzinny producent poprawiaczy gleby z lignitu i leonardytu.</p>
-        <p class="cw-foot__sub">„Nie dziedziczymy Ziemi po naszych przodkach. Pożyczamy ją od naszych dzieci.”<span class="cw-foot__src">Autorstwo nieustalone, popularnie przypisywane tradycji rdzennych mieszkańców Ameryki.</span></p>
+        <p class="cw-foot__claim">„Nie dziedziczymy Ziemi po naszych przodkach. Pożyczamy ją od naszych dzieci.”</p>
+        <p class="cw-foot__sub"><span class="cw-foot__src">– autorstwo nieustalone, popularnie przypisywane tradycji rdzennych mieszkańców Ameryki</span></p>
         <a class="cw-foot__btn" href="kontakt.html">Kontakt z nami<svg class="wf-icon" aria-hidden="true"><use href="#ch-liscie"></use></svg></a>
+        <nav class="cw-foot__social" aria-label="Carbohort w mediach społecznościowych">
+          <a href="https://www.facebook.com/carbohort/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="wf-icon" aria-hidden="true"><use href="#ti-brand-facebook"></use></svg></a>
+          <a href="https://www.instagram.com/carbohort_com/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="wf-icon" aria-hidden="true"><use href="#ti-brand-instagram"></use></svg></a>
+          <a href="https://www.youtube.com/@carbohortsp.zo.o.3537" target="_blank" rel="noopener" aria-label="YouTube"><svg class="wf-icon" aria-hidden="true"><use href="#ti-brand-youtube"></use></svg></a>
+          <a href="https://www.tiktok.com/@carbohort" target="_blank" rel="noopener" aria-label="TikTok"><svg class="wf-icon" aria-hidden="true"><use href="#ti-brand-tiktok"></use></svg></a>
+        </nav>
       </div>
       <div class="cw-foot__cols">
         <nav class="cw-foot__col" aria-label="Produkty"><p class="cw-foot__head">Produkty</p>
@@ -555,8 +570,15 @@
     <img class="cw-foot__photo" src="img/foto/stopka-mikroskop.jpg" alt="" loading="lazy" decoding="async">
     <div class="cw-foot__in cw-foot__base">
       <img class="cw-foot__logo" src="img/carbohort-logo-biale.svg" width="559" height="110" alt="Carbohort">
-      <p class="cw-foot__note">© Carbohort – makieta. Treść i dane do akceptacji.</p>
-      <p class="cw-foot__note">PL · poprawa gleby z lignitu</p>
+      <div class="cw-foot__legal">
+        <p class="cw-foot__note">© ${new Date().getFullYear()} Carbohort Sp. z o.o.</p>
+        <nav class="cw-foot__links" aria-label="Informacje prawne">
+          <a href="#" title="Strona powstanie przed startem sklepu">Polityka prywatności</a>
+          <a href="#" title="Strona powstanie przed startem sklepu">Regulamin sklepu</a>
+          <a href="#" title="Otworzy ustawienia banera cookies">Ustawienia cookies</a>
+        </nav>
+      </div>
+      <p class="cw-foot__note cw-foot__credit">Realizacja: <a href="https://crear.pl" target="_blank" rel="noopener">crear</a></p>
     </div>
   </div>
 </footer>`;
@@ -2019,11 +2041,19 @@
     var hidden = hiddenByStyle(el);
     seenOpacity = lastOpacity;
     if (hidden) return false;
+    /* clipped by a parent with overflow, on the axis it clips. A parent with
+       display: contents has no box (its rectangle is 0 x 0 at the corner of
+       the window) and clips nothing: the bands of CE-11 in the motion layer
+       (overflow: clip, display: contents) hid the marker of every comment
+       made inside its cards (07.12.2026). */
     for (var n = el.parentElement; n && n !== document.body; n = n.parentElement) {
       var s = window.getComputedStyle(n);
-      if (s.overflowX !== "visible" || s.overflowY !== "visible") {
+      if (s.display === "contents") continue;
+      var cx = s.overflowX !== "visible", cy = s.overflowY !== "visible";
+      if (cx || cy) {
         var pr = n.getBoundingClientRect();
-        if (x < pr.left || x > pr.right || y < pr.top || y > pr.bottom) return false;
+        if (cx && (x < pr.left || x > pr.right)) return false;
+        if (cy && (y < pr.top || y > pr.bottom)) return false;
       }
     }
     var hits = pageElementsAt(x, y);

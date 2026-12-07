@@ -3,7 +3,7 @@
 window.CW_STATUS = {
   "meta": {
     "wersja": "0.2.0",
-    "zaktualizowano": "2026-12-05",
+    "zaktualizowano": "2026-12-07",
     "projektAC": 837,
     "bazaAC": "https://pm.bizwebstudio.pl/projects/837/tasks/",
     "live": "https://mpasti-jpg.github.io/carbohort-wireframe/v7/",
@@ -165,13 +165,13 @@ window.CW_STATUS = {
       "stan": {
         "makieta": "do-akceptacji",
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
       "ac": 31562,
-      "data": "05.12"
+      "data": "07.12"
     },
     "produkty.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -179,7 +179,7 @@ window.CW_STATUS = {
       "stan": {
         "makieta": "do-akceptacji",
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
@@ -208,7 +208,7 @@ window.CW_STATUS = {
       "stan": {
         "makieta": "do-akceptacji",
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
@@ -222,13 +222,13 @@ window.CW_STATUS = {
       "stan": {
         "makieta": "do-akceptacji",
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
       "ac": 31563,
-      "data": "05.12"
+      "data": "07.12"
     },
     "carbohumic-doglebowy.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -242,7 +242,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31564,
-      "data": "07.11"
+      "data": "07.12"
     },
     "carbohumic-dolistny.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -250,7 +250,7 @@ window.CW_STATUS = {
       "stan": {
         "makieta": "zaakceptowany",
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
@@ -264,13 +264,13 @@ window.CW_STATUS = {
       "stan": {
         "makieta": "zaakceptowany",
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
       "ac": 31565,
-      "data": "05.12"
+      "data": "07.12"
     },
     "kukurydza.html": {
       "sekcja": "3. Rodzaje upraw",
@@ -285,6 +285,21 @@ window.CW_STATUS = {
       },
       "ac": 31566,
       "data": "23.11"
+    },
+    "kukurydza-wykres-odwrocony.html": {
+      "sekcja": "3. Rodzaje upraw",
+      "nazwa": "Kukurydza – wykres z zamienionymi osiami (wersja alternatywna)",
+      "stan": {
+        "makieta": null,
+        "tresc": null,
+        "projekt": null,
+        "media": null,
+        "infografiki": null,
+        "wdrozenie": null
+      },
+      "ac": 31566,
+      "wTabeli": false,
+      "data": "07.12"
     },
     "ziemniak.html": {
       "sekcja": "3. Rodzaje upraw",
@@ -304,7 +319,7 @@ window.CW_STATUS = {
       "sekcja": "3. Rodzaje upraw",
       "nazwa": "Borówka",
       "stan": {
-        "makieta": "do-akceptacji",
+        "makieta": "zaakceptowany",
         "tresc": null,
         "projekt": null,
         "media": null,
@@ -313,6 +328,21 @@ window.CW_STATUS = {
       },
       "ac": 31568,
       "data": "22.11"
+    },
+    "borowka-wykres.html": {
+      "sekcja": "3. Rodzaje upraw",
+      "nazwa": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
+      "stan": {
+        "makieta": null,
+        "tresc": null,
+        "projekt": null,
+        "media": null,
+        "infografiki": null,
+        "wdrozenie": null
+      },
+      "ac": 31568,
+      "wTabeli": false,
+      "data": "07.12"
     },
     "sadownicze.html": {
       "sekcja": "3. Rodzaje upraw",
@@ -455,7 +485,7 @@ window.CW_STATUS = {
       "stan": {
         "makieta": "zaakceptowany",
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
@@ -469,7 +499,7 @@ window.CW_STATUS = {
       "stan": {
         "makieta": "do-akceptacji",
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
@@ -497,7 +527,7 @@ window.CW_STATUS = {
       "stan": {
         "makieta": "do-akceptacji",
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
@@ -511,13 +541,13 @@ window.CW_STATUS = {
       "stan": {
         "makieta": "do-akceptacji",
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
       "ac": 31863,
-      "data": "01.12"
+      "data": "07.12"
     },
     "kontakt.html": {
       "sekcja": "7. Kontakt",
@@ -525,7 +555,7 @@ window.CW_STATUS = {
       "stan": {
         "makieta": "zaakceptowany",
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
@@ -553,13 +583,13 @@ window.CW_STATUS = {
       "stan": {
         "makieta": "do-akceptacji",
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
       },
       "ac": 31864,
-      "data": "01.12"
+      "data": "07.12"
     },
     "pdp.html": {
       "sekcja": "9. Sklep",
@@ -567,7 +597,7 @@ window.CW_STATUS = {
       "stan": {
         "makieta": null,
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
@@ -581,7 +611,7 @@ window.CW_STATUS = {
       "stan": {
         "makieta": "do-akceptacji",
         "tresc": null,
-        "projekt": null,
+        "projekt": "poprawki",
         "media": null,
         "infografiki": null,
         "wdrozenie": null
