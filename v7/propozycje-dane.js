@@ -178,24 +178,6 @@ window.CW_PROPOZYCJE = [
   "dlaczego": "Zostawiłem Twoje tytuły i główne liczby, a opisy streściłem w jednym zdaniu, żeby okno dało się przeczytać na raz."
  },
  {
-  "id": "P-42",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Pożywka? To praca dla naszego agronoma.",
-  "gdzie": "#przygotowanie-cross",
-  "darek": "",
-  "dlaczego": "Dopisałem krótki nagłówek, bo w tym miejscu nie było Twojego tytułu – do akceptacji albo podmiany."
- },
- {
-  "id": "P-45",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Mata Carbomat może być użytkowana przez co najmniej 5 lat. Oznacza to jeden zakup zamiast corocznej wymiany podłoża oraz znacznie niższe koszty transportu.",
-  "gdzie": "#sezon-02-panel",
-  "darek": "Płacisz raz – korzystasz przez lata … Mata Carbomat może być użytkowana przez co najmniej 5 lat (i więcej cykli uprawowych). Oznacza to jeden zakup zamiast corocznej wymiany podłoża oraz znacznie niższe koszty transportu w całym okresie użytkowania.",
-  "dlaczego": "Skróciłem przy łączeniu powtarzających się kroków sekcji."
- },
- {
   "id": "P-48",
   "strona": "carbomat-mata.html",
   "kto": "Darek",
@@ -396,15 +378,6 @@ window.CW_PROPOZYCJE = [
   "dlaczego": "Dopisałem szósty tytuł, bo podsumowuje badania nad ponownym użyciem mat – do akceptacji albo usunięcia."
  },
  {
-  "id": "P-73",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Płacisz raz, korzystasz przez lata",
-  "gdzie": "",
-  "darek": "Płacisz raz – korzystasz przez lata",
-  "dlaczego": "Zamiast półpauzy dałem przecinek, jak w pozostałych tytułach kroków."
- },
- {
   "id": "P-78",
   "strona": "kukurydza.html",
   "kto": "Darek",
@@ -504,12 +477,57 @@ window.CW_PROPOZYCJE = [
   "dlaczego": "Na karcie w sklepie kafle mówią o zakupie (odczyn, trwałość, certyfikat), więc zostawiłem tu moje tytuły – Twoje hasła stoją na stronie CARBOMAT ECO."
  },
  {
-  "id": "P-90",
-  "strona": "carbomat-mata.html",
+  "id": "P-93",
+  "strona": "carbohumic-dolistny.html",
   "kto": "Darek",
-  "tekst": "Analiza LCA wykazała, że całkowity ślad węglowy mat Carbomat jest wielokrotnie niższy niż w przypadku wełny mineralnej.",
-  "gdzie": "#inwestycja-karty",
-  "darek": "Ja bym to usunął",
-  "dlaczego": "Zdjąłem odsyłacz do liczb, a kartę 05 zostawiłem. Akceptuj, jeśli karta ma zostać w tej postaci. Jeśli mam usunąć całą kartę, napisz to w komentarzu."
+  "tekst": "wyłącznie uprawy sadownicze – decyzja MRiRW G-1733/25",
+  "gdzie": "#calbor",
+  "darek": "",
+  "dlaczego": "Dopisałem, bo decyzja ministerstwa dopuszcza Calbor tylko w uprawach sadowniczych, a w Twoim opisie tego ograniczenia nie ma."
+ },
+ {
+  "id": "P-94",
+  "strona": "carbohumic-dolistny.html",
+  "kto": "Darek",
+  "tekst": "Calbor stosujemy wyłącznie w uprawach sadowniczych – taki jest zakres decyzji MRiRW G-1733/25",
+  "gdzie": "#pop-calbor",
+  "darek": "",
+  "dlaczego": "Dopisałem, bo decyzja ministerstwa dopuszcza Calbor tylko w uprawach sadowniczych, a w Twoim opisie tego ograniczenia nie ma."
+ },
+ {
+  "id": "P-97",
+  "strona": "carbohumic-dolistny.html",
+  "kto": "Darek",
+  "tekst": "Opakowania i ceny – dane w uzupełnieniu.",
+  "gdzie": "#pop-maxi",
+  "darek": "",
+  "dlaczego": "Dopisałem, bo w Twoim pliku nie ma opakowań ani cen – uzupełnię je, gdy produkty będą w sklepie."
+ },
+ {
+  "id": "P-98",
+  "strona": "carbohumic-dolistny.html",
+  "kto": "Darek",
+  "tekst": "Opakowania i ceny – dane w uzupełnieniu.",
+  "gdzie": "#pop-calbor",
+  "darek": "",
+  "dlaczego": "Dopisałem, bo w Twoim pliku nie ma opakowań ani cen – uzupełnię je, gdy produkty będą w sklepie."
+ },
+ {
+  "id": "P-99",
+  "strona": "carbohumic-dolistny.html",
+  "kto": "Darek",
+  "tekst": "Prowadzisz uprawę profesjonalną?",
+  "gdzie": "#uprawy-profesjonalne",
+  "darek": "Prowadzisz uprawę profesjonalną – sad, plantację, pole lub szkółkę?",
+  "dlaczego": "Skróciłem, bo produktów nalistnych nie polecacie do upraw polowych – tam lepiej sprawdza się Carbohumic filtrowany."
+ },
+ {
+  "id": "P-100",
+  "strona": "carbohumic-dolistny.html",
+  "kto": "Darek",
+  "tekst": "Przygotujemy ofertę i Twoją cenę – także na kanister 20 l. Powiedz nam, jaką masz uprawę, a pomożemy ułożyć program zabiegów.",
+  "gdzie": "#uprawy-profesjonalne",
+  "darek": "",
+  "dlaczego": "Dopisałem ten tekst wzorem strony doglebowej, bo w Twoim pliku nie było go dla produktów nalistnych."
  }
 ];

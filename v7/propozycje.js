@@ -320,6 +320,13 @@ textarea.cw-prop-pop__pole{min-height:84px;resize:vertical}
       h += '<form class="cw-prop-pop__form"><input class="cw-prop-pop__pole" name="kto" maxlength="60" placeholder="Twoje imię" required autocomplete="given-name">' +
         '<div class="cw-prop-pop__akcje"><button type="submit" class="cw-prop-pop__btn cw-prop-pop__btn--glowny">Akceptuj propozycję</button>' +
         '<button type="button" class="cw-prop-pop__btn cw-prop-pop__btn--drugi" data-akcja="wroc">Wróć</button></div></form>';
+    } else if (mode === "wyslane") {
+      /* right after a comment: only the confirmation and Zamknij. The main
+         "Akceptuj propozycję" stood where "Wyślij komentarz" had been and was
+         taken for the next required step (07.12.2026) */
+      h += '<p class="cw-prop-pop__info" role="status">' + esc(info) + "</p>" +
+        '<div class="cw-prop-pop__akcje"><button type="button" class="cw-prop-pop__btn cw-prop-pop__btn--drugi" data-akcja="zamknij">Zamknij</button></div>';
+      info = "";
     } else if (!accepted(p)) {
       h += '<div class="cw-prop-pop__akcje"><button type="button" class="cw-prop-pop__btn cw-prop-pop__btn--glowny" data-akcja="akceptuj">Akceptuj propozycję</button>' +
         '<button type="button" class="cw-prop-pop__btn cw-prop-pop__btn--drugi" data-akcja="komentarz">Skomentuj</button></div>';
@@ -333,6 +340,7 @@ textarea.cw-prop-pop__pole{min-height:84px;resize:vertical}
       b.addEventListener("click", function () {
         var a = b.getAttribute("data-akcja");
         if (a === "wroc") { render(p); return; }
+        if (a === "zamknij") { var m = popFor; closeNote(); if (m) m.focus(); return; }
         if (a === "komentarz") { render(p, "komentarz"); var t = pop.querySelector("[name=kto]") || pop.querySelector("textarea"); if (t) t.focus(); return; }
         if (a === "akceptuj") {
           if (!lsGet("cw-uwagi-kto")) { render(p, "imie"); pop.querySelector("[name=kto]").focus(); return; }
@@ -350,7 +358,7 @@ textarea.cw-prop-pop__pole{min-height:84px;resize:vertical}
       var t = form.elements.tekst.value.trim();
       if (!t) return;
       form.querySelector("button[type=submit]").disabled = true;
-      send(p, t, function (err) { render(p, err ? "komentarz" : null, err || "Zapisano – dziękuję.", !!err); });
+      send(p, t, function (err) { render(p, err ? "komentarz" : "wyslane", err || "Zapisano – dziękuję.", !!err); });
     });
     if (popFor) position(popFor);
   }

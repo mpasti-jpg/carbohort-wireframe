@@ -126,5 +126,3 @@
   if (CX5.reveal) CX5.reveal(revealEls);
 })();
 
-/* 50 · Efekty: CE-13 variant `lista` (rolling list, leaves) runs in the module
-   ce/CE-13-scena-produktu.js; this page adds nothing to it. */

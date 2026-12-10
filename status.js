@@ -3,7 +3,7 @@
 window.CW_STATUS = {
   "meta": {
     "wersja": "0.2.0",
-    "zaktualizowano": "2026-12-07",
+    "zaktualizowano": "2026-12-10",
     "projektAC": 837,
     "bazaAC": "https://pm.bizwebstudio.pl/projects/837/tasks/",
     "live": "https://mpasti-jpg.github.io/carbohort-wireframe/v7/",
@@ -214,7 +214,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31223,
-      "data": "05.12"
+      "data": "10.12"
     },
     "carbomat-mata.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -228,7 +228,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31563,
-      "data": "07.12"
+      "data": "10.12"
     },
     "carbohumic-doglebowy.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -242,7 +242,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31564,
-      "data": "07.12"
+      "data": "10.12"
     },
     "carbohumic-dolistny.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -256,7 +256,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31564,
-      "data": "07.11"
+      "data": "10.12"
     },
     "carbomat-humic.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -270,7 +270,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31565,
-      "data": "07.12"
+      "data": "10.12"
     },
     "kukurydza.html": {
       "sekcja": "3. Rodzaje upraw",
@@ -505,7 +505,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 32306,
-      "data": "05.12"
+      "data": "10.12"
     },
     "centrum-wiedzy-kategoria.html": {
       "sekcja": "5. Centrum wiedzy",
@@ -519,7 +519,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 32306,
-      "data": "05.12"
+      "data": "10.12"
     },
     "artykul.html": {
       "sekcja": "5. Centrum wiedzy",
@@ -533,7 +533,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 32306,
-      "data": "23.11"
+      "data": "10.12"
     },
     "o-firmie.html": {
       "sekcja": "6. O nas",
@@ -547,7 +547,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31863,
-      "data": "07.12"
+      "data": "10.12"
     },
     "kontakt.html": {
       "sekcja": "7. Kontakt",
@@ -949,6 +949,21 @@ window.CW_STATUS = {
       "ac": null,
       "data": "07.11",
       "wTabeli": false
+    },
+    "rejestr-uwag.html": {
+      "sekcja": "Poza tabelą",
+      "nazwa": "Rejestr uwag",
+      "stan": {
+        "makieta": null,
+        "tresc": null,
+        "projekt": null,
+        "media": null,
+        "infografiki": null,
+        "wdrozenie": null
+      },
+      "ac": null,
+      "wTabeli": false,
+      "data": "10.12"
     }
   }
 };

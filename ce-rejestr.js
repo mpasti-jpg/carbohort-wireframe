@@ -957,7 +957,7 @@ window.CW_CE = {
       "skroty_wariantow": {
         "z-tabami": "Zestawy parametrów przełączane zakładkami nad tabelą; na CARBOMAT Mata sześć kategorii parametrów.",
         "kafelki-z-wejsciem": "Jasny panel 992 px z tabelą parametrów na zdjęciu lub filmie, kicker nad nagłówkiem, wejście z przewijania.",
-        "porownanie": "Jedna tabela porównawcza produktów zamiast dwóch zestawów na tabach: kolumna nazw parametrów i po jednej kolumnie na produkt."
+        "porownanie": "Jedna tabela porównawcza produktów zamiast dwóch zestawów na tabach: kolumna nazw parametrów i po jednej kolumnie na produkt. (bez wystąpień od 10.12.2026)"
       },
       "opis": "Sekcja bez własnego tła, 30 px marginesu z boków, min-height 100svh: wideo w pętli przyklejone na całą wysokość sekcji pod maską, nad nim jasny panel o jednej szerokości na wszystkich stronach – 992 px, w tym 880 px tekstu (runda 02.11.2026, adnotacje 3:556 i 3:711) – z kickerem nad nagłówkiem, tabelą dl, dyskretnym linkiem do analizy, przyciskami karty i certyfikatów oraz przypisem.",
       "mechanika": "Wideo sticky na czas sekcji, pauza przy reduced-motion (poster); treść przewija się po wideo, gdy dłuższa niż ekran. Moduł 30.",
@@ -967,7 +967,7 @@ window.CW_CE = {
       },
       "kod": {
         "css": "ce/CE-10-parametry.css – jeden plik dla wszystkich układów: panel z tabelą domyślnie, warianty long, porownanie i z-tabami w tym samym pliku; ustawienia wystąpienia na korzeniu: --c5-params-scrim, --c5-params-clear, --c5-params-title-wrap, --c5-params-panel-w (domyślnie 992px)",
-        "js": "kafelki z wejściem: ce/CE-10-parametry-kafelki-z-wejsciem.js (CARBOMAT ECO, CARBOHUMIC, CARBOMAT HUMIC); wariant z-tabami: ce/CE-10-parametry.js (CARBOMAT Mata); przycisk „Dokumenty” (data-params-docs) obsługują oba skrypty"
+        "js": "kafelki z wejściem: ce/CE-10-parametry-kafelki-z-wejsciem.js (CARBOMAT ECO, CARBOHUMIC, CARBOMAT HUMIC); wariant z-tabami: ce/CE-10-parametry.js (CARBOMAT Mata)"
       },
       "czesci": [
         "warstwa wideo z maską",
@@ -975,13 +975,13 @@ window.CW_CE = {
         "tabela dl",
         "link do analizy",
         "rząd przycisków",
-        "przycisk „Dokumenty” z listą plików pod rzędem przycisków (c5-params__docs-btn, c5-params__docs)",
+        "dokumenty jako osobne przyciski-linki w rzędzie przycisków (c5-btn c5-btn--light w .c5-params__actions; od 10.12.2026 zamiast rozwijanej listy „Dokumenty”)",
         "przypis"
       ],
       "warianty": {
         "z-tabami": "tabela z liniami między wierszami zamiast kafelków, mniejszy nagłówek i dwa zestawy parametrów przełączane tabami nad tabelą (klasa c5-params--tabs na korzeniu); od 05.12.2026 znów na CARBOMAT Mata, z modyfikatorem c5-params--kategorie: sześć zakładek kategorii parametrów zamiast dwóch zestawów, widoczna jest jedna kategoria naraz, a bez JS wszystkie stoją jedna pod drugą (od 02.11 do 05.12.2026 wariant nie miał wystąpień: CARBOHUMIC nalistny przeszedł na wariant porownanie, CARBOMAT Mata stała na kafelki-z-wejsciem)",
         "kafelki-z-wejsciem": "układ i wejście wg ramek Figma „Frame 140-8364” (kicker) i „Frame 140-8369” (tabela), uwagi Mateusza z 20.09.2026 (CARBOMAT ECO „Parametry”): od 17.10.2026 (design system v0.1) tabela stoi na jasnym panelu (beige-50 przy .97, rozmycie 10 px, promień 12 px), a od rundy 02.11.2026 (adnotacje 3:556 i 3:711) panel ma jedną szerokość 992 px (880 px tekstu) na wszystkich stronach; nad nagłówkiem zawsze kicker (c5-kicker--outline, 13/14 wersaliki), nagłówek krojem display (Season Mix, h2-sm 46/51); tabela to wiersze z kreską włosową pod spodem (#C7BDB2), bez kafli; link do analizy pod tabelą; wejście sterowane przewijaniem w czterech krokach – kadr wjeżdża od dołu i rozszerza się na pełną szerokość, potem narasta ciemna nakładka, potem kicker z nagłówkiem, na końcu wiersze jeden po drugim, żeby przez chwilę było widać samą warstwę mediów; animacja wisi na .c5-params__media, więc powrót ze zdjęcia na wideo to podmiana jednego znacznika; przy reduced-motion, bez JS i poniżej 900 px wszystko stoi w stanie końcowym od pierwszej klatki. Od 02.10.2026 moduł wspólny dla trzech stron (content-elementy-spec §12). Klasa c5-params--long niesie długą tabelę (CARBOHUMIC doglebowy, CARBOMAT HUMIC, CARBOMAT Mata): wartości zawijają się od jednej krawędzi, od 1100 px wiersze stoją w dwóch kolumnach, wiersze-zdania (c5-params__row--wide) biorą całą szerokość, a na telefonie krótki wiersz trzyma nazwę i wartość w jednej linii; przy więcej niż ośmiu wierszach krok wejścia skraca się, żeby ostatni wiersz zdążył przed końcem fazy. Opcjonalny przypis zakresu pod nagłówkiem (c5hu-scope) to mały druk bez ramki, pisany zwykłą wielkością liter (CARBOHUMIC doglebowy: wersja filtrowana)",
-        "porownanie": "CARBOHUMIC nalistny (18.10.2026, przeniesiony do modułu 02.11.2026; klasa c5-params--porownanie na sekcji): jedna prawdziwa tabela <table> zamiast dwóch zestawów na tabach – wiersz nagłówkowy z nazwami produktów i po jednej kolumnie na produkt, w wierszach nagłówek parametru; odstęp między kolumnami 48 px (dwukrotnie większy niż dotąd, adnotacja 3:711), kolumny 228 / 326 / 326 px w panelu 992 px (nazwa parametru: 180 px tekstu plus odstęp), od 600 do 899 px węższa kolumna nazw; poniżej 600 px wiersz nagłówkowy zostaje tylko dla czytników ekranu, a każda wartość niesie nad sobą skróconą nazwę produktu, dwie wartości obok siebie"
+        "porownanie": "⚠️ Bez wystąpień od 10.12.2026: na CARBOHUMIC nalistnym #parametry to prosta sekcja tekstowa „Doglebowo czy nalistnie?” bez CE-10 (stan sprzed zmiany: archiwum-wersji/carbohumic-dolistny-v7-przed-uwagami-darka-2026-12-10.html); reguły wariantu zostają w ce/CE-10-parametry.css. Opis historyczny: CARBOHUMIC nalistny (18.10.2026, przeniesiony do modułu 02.11.2026; klasa c5-params--porownanie na sekcji): jedna prawdziwa tabela <table> zamiast dwóch zestawów na tabach – wiersz nagłówkowy z nazwami produktów i po jednej kolumnie na produkt, w wierszach nagłówek parametru; odstęp między kolumnami 48 px (dwukrotnie większy niż dotąd, adnotacja 3:711), kolumny 228 / 326 / 326 px w panelu 992 px (nazwa parametru: 180 px tekstu plus odstęp), od 600 do 899 px węższa kolumna nazw; poniżej 600 px wiersz nagłówkowy zostaje tylko dla czytników ekranu, a każda wartość niesie nad sobą skróconą nazwę produktu, dwie wartości obok siebie"
       },
       "zrzut": {
         "maxh": 900
@@ -1449,8 +1449,8 @@ window.CW_CE = {
         ]
       },
       "skroty_wariantow": {
-        "plain": "Trzy pytania pod artykułem z odpowiedziami ze zdań tekstu.",
-        "grupy": "Kilka akordeonów w grupach, nad każdą mały nagłówek wersalikami (Borówka, Produkty, CARBOHUMIC doglebowy).",
+        "plain": "Trzy pytania pod artykułem z odpowiedziami ze zdań tekstu. (bez wystąpień od 10.12.2026)",
+        "grupy": "Kilka akordeonów w grupach, nad każdą mały nagłówek wersalikami (Borówka, Produkty).",
         "informacje": "Trzy akordeony informacji o produkcie z czarnymi liniami i plusem."
       },
       "opis": "Kicker i H2, pod nimi akordeon pytań: pytanie po lewej, odpowiedź po prawej, wszystkie zwinięte na starcie. W układzie split (od 900 px kolumny 451 | 803 px) nagłówek stoi po lewej, akordeon po prawej i zaczyna się na górnej krawędzi H2, a nie kickera (adnotacja 3:129, 02.11.2026) – tam, gdzie kicker leży w lewej kolumnie (Borówka; do 07.11.2026 także strona główna), kicker i nagłówek zajmują dwa wiersze siatki (subgrid), a lista startuje w drugim.",
@@ -1469,8 +1469,8 @@ window.CW_CE = {
         "tabela w odpowiedzi (c5-faq__tablewrap, c5-faq__table) – opcjonalnie"
       ],
       "warianty": {
-        "plain": "trzy pytania pod artykułem, odpowiedzi ze zdań tekstu (artykul.html#faq)",
-        "grupy": "kilka akordeonów w grupach, nad każdą mały nagłówek wersalikami, pod spodem opcjonalny rząd linków do filmów (na Borówce zdjęty 18.11.2026 – filmy stoją w osobnej sekcji CE-93 #b-filmy, DOK-12; korzeń b-faq w kolumnie split; stoi na Borówce – tam sekcja nie ma znacznika data-ce-wariant – oraz na Produktach i CARBOHUMIC doglebowy, gdzie znacznik jest)",
+        "plain": "trzy pytania pod artykułem, odpowiedzi ze zdań tekstu (artykul.html#faq); bez wystąpień od 10.12.2026 – FAQ zdjęte z artykułu razem z obiektem FAQPage w JSON-LD (stan sprzed zmiany: archiwum-wersji/artykul-v7-przed-uwagami-darka-2026-12-10.html)",
+        "grupy": "kilka akordeonów w grupach, nad każdą mały nagłówek wersalikami, pod spodem opcjonalny rząd linków do filmów (na Borówce zdjęty 18.11.2026 – filmy stoją w osobnej sekcji CE-93 #b-filmy, DOK-12; korzeń b-faq w kolumnie split; stoi na Borówce – tam sekcja nie ma znacznika data-ce-wariant – oraz na Produktach, gdzie znacznik jest; CARBOHUMIC doglebowy od 10.12.2026 ma układ bazowy: jedna lista 17 pytań bez grup i bez znacznika, odpowiedzi z akapitami i listami wypunktowanymi – reguły w carbohumic-doglebowy.css; stan sprzed zmiany: archiwum-wersji/carbohumic-doglebowy-v7-przed-uwagami-darka-2026-12-10.html)",
         "informacje": "trzy akordeony informacji o produkcie na pełną szerokość szerokiego kontenera, pod górną częścią karty produktu sklepu (pdp.html, pdp-kwasny.html; od 28.09.2026, wzór on.com): czarna linia 1 px nad i pod każdą pozycją, tytuł wersalikami z rozstrzeleniem .08 em, plus po prawej (minus po otwarciu), bez kickera i nagłówka sekcji. Natywne details: wszystkie zwinięte na starcie, dowolna liczba otwartych naraz, wysokość otwarcia animowana przez ::details-content (bez animacji przy reduced-motion). W treści tabela parametrów z wierszem metali ciężkich i źródłem, akapit o wysyłce i przyciski dokumentów PDF"
       },
       "zrzut": {
@@ -1675,7 +1675,7 @@ window.CW_CE = {
         "sloty-poziome": "miniatura 16:9 obok tekstu (Próchnica+)",
         "miejsca-na-wykresy": "numer, placeholder 16:9, podpis – bez wystąpień od 02.10.2026 (wykresy Wyników na Próchnicy+ usunięte)",
         "szerokie": "dwie szerokie karty obok siebie w ramce 1 px: ramka ikony, tytuł, zdanie i strzałka w rogu; cały kafel jest linkiem, na hover i fokus tło o ton ciemniejsze i strzałka o 4 px w prawo, poniżej 900 px jeden kafel pod drugim",
-        "czytaj-dalej": "trzy karty: dwa artykuły i jedna strona komercyjna (artykul.html#dalej-karty)",
+        "czytaj-dalej": "trzy karty: dwa artykuły i jedna strona komercyjna (artykul.html#dalej-karty); od 10.12.2026 sekcja ma nagłówek „Więcej na ten temat” i jedno zdanie opisu (c5-lead) nad kartami – sam moduł bez zmian",
         "szklane": "karty ze szkła na zdjęciu w tle sekcji: rozmycie tła pod kartą (backdrop-filter), półprzezroczyste jasne wypełnienie, jasny obrys, biały tekst, ostre narożniki (Próchnica+ #rzetelnosc-kafle, od 19.09.2026)",
         "sklepowe": "karty produktów sklepu – „Zobacz też” na karcie produktu (pdp.html, pdp-kwasny.html; od 28.09.2026): nagłówek sekcji i cztery karty jak na liście produktów – kadr 1 : 1 z makietą opakowania na jasnoszarym tle, nazwa, cena „od … zł” (przy obniżce z najniższą ceną z 30 dni), ciemny przycisk „Dodaj do koszyka” na całą szerokość karty, który otwiera szybki podgląd (CE-76); każda karta niesie własny JSON w data-cw-product. Od 900 px cztery kolumny, niżej rząd przewijany w poziomie ze scroll-snap. Nazwa jest linkiem tylko przy produkcie z własną kartą (druga odmiana CARBOMAT ECO)",
         "dorzuc": "„Dorzuć do zamówienia” pod koszykiem (koszyk.html; od 28.09.2026): nagłówek, zdanie i do czterech kart sklepowych z jasnym przyciskiem „Dodaj do koszyka” (kasa zostaje jedynym ciemnym przyciskiem strony). Karty rysuje koszyk.js: dla każdego produktu z koszyka pierwszy produkt stosowany razem z nim, którego w koszyku jeszcze nie ma, braki dopełnia stała lista „najczęściej wybierane”; przy pustym koszyku sama lista stała pod nagłówkiem „Najczęściej wybierane” z notą. Przeliczenie po każdej zmianie koszyka; dwie kolumny poniżej 900 px, cztery od 900 px",
@@ -3443,8 +3443,8 @@ window.CW_CE = {
         "wiersz: nazwa z opcjonalną ikoną, metryka z opcjonalnym odnośnikiem, akcja – przycisk albo odnośnik (c5-rows__row, c5-rows__name, c5-rows__meta, c5-rows__act)"
       ],
       "warianty": {
-        "dokumenty": "certyfikaty, poradniki i karty do pobrania z numerem lub metryką (o-firmie.html#dowody-listy, centrum-wiedzy.html#poradniki)",
-        "publikacje": "lista publikacji naukowych w układzie dwóch kolumn: etykieta po lewej (w miejscu numerów wierszy), po prawej zdanie wprowadzające i wiersze: tytuł nad autorami | czasopismo, rok, tom, DOI | „Czytaj publikację” (carbomat-mata.html#dowod-cta, od 07.12.2026)"
+        "dokumenty": "certyfikaty, poradniki i karty do pobrania z numerem lub metryką (o-firmie.html#dowody-listy); na Strefie wiedzy bez wystąpień – centrum-wiedzy.html#poradniki zdjęte 05.12.2026, panel poradników centrum-wiedzy-kategoria.html#obok-poradniki 10.12.2026",
+        "publikacje": "lista publikacji naukowych w układzie dwóch kolumn: etykieta po lewej (w miejscu numerów wierszy), po prawej zdanie wprowadzające i wiersze: tytuł nad autorami | czasopismo, rok, tom, DOI | „Czytaj publikację” (carbomat-mata.html#dowod-cta, od 07.12.2026; od 10.12.2026 pięć pozycji – dodane #dowod-pub-4 i #dowod-pub-5)"
       },
       "zrzut": {
         "maxh": 700
@@ -3907,7 +3907,7 @@ window.CW_CE = {
         ]
       },
       "skroty_wariantow": {
-        "boczny": "Ten sam boks w wąskiej kolumnie bocznej, bez etykiety."
+        "boczny": "Ten sam boks w wąskiej kolumnie bocznej, bez etykiety. (bez wystąpień od 10.12.2026)"
       },
       "opis": "Boks „Z tego artykułu” wstawiony raz w bieg tekstu: packshot, nazwa produktu, jedno zdanie z karty produktu i dwa przyciski (strona produktu, sklep).",
       "mechanika": "Statyczne; poniżej 700 px packshot nad tekstem.",
@@ -3926,7 +3926,7 @@ window.CW_CE = {
         "2 przyciski"
       ],
       "warianty": {
-        "boczny": "w kolumnie bocznej strony kategorii, bez etykiety (centrum-wiedzy-kategoria.html#obok-produkt)"
+        "boczny": "w kolumnie bocznej strony kategorii, bez etykiety (centrum-wiedzy-kategoria.html#obok-produkt); bez wystąpień od 10.12.2026 – w kolumnie bocznej kategorii został sam przewodnik (stan sprzed zmiany: archiwum-wersji/centrum-wiedzy-kategoria-v7-przed-uwagami-darka-2026-12-10.html)"
       },
       "zrzut": {
         "maxh": 500

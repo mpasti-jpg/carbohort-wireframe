@@ -5,18 +5,14 @@
    or a `/* page-specific: … *\/` override of a pattern block.
 
    Blocks ported from other pages, renamed to the `on-` prefix, mechanics kept:
-     · CE-24 `wiersze-ze-zdjeciem` (pp-liczb*) with the `on-odo` digit reel
      · CE-20 `numerowane` (c5-mt-grid) and `on-fams`
      · CE-36 `on-who`                        <- carbomat-humic.css (c5-who)
      · CE-70 `zielen`                        (#wartosci, since 02.11.2026)
-     · CE-96 wariant kraje (ce/CE-96-glob-dystrybutorow.css) – globe and cards;
-       only the address row under the cards (`on-map*`) stays here
+     · CE-37 `c5-pop` pop-ups with the full text of two values (since 10.12.2026)
      · CE-33 `on-quote`                      <- uprawa.css (u-quote, wariant ciemny-boks)
    ===================================================================== */
 
-/* 10 · W LICZBACH → ce/CE-24-pas-liczb.css (`wiersze-ze-zdjeciem` with the
-   modifier `pp-liczby--wypelnia`: five rows with a source line make the column
-   taller than the frame ratio allows, so the photo fills the row). */
+/* 10 · W LICZBACH (CE-24) – removed 10.12.2026 with the section. */
 
 /* ===== 20 · CO ROBIMY – trzy kroki i rząd czterech rodzin (CE-20) ===
    Steps: base `numerowane` grid and cards (`c5-mt-*`), families: `on-fam*`, both
@@ -37,26 +33,18 @@
    o-firmie.js only while CX5.motionOn(). */
 /* The row (`on-who*`) is styled in ce/CE-36-wiersz-zdjecie-opis.css. */
 
-/* 40 · WARTOŚCI → ce/CE-70-scena-slajdow.css */
-/* page-specific: the note stands under the CE root, so its spacing is page layout */
-.on-val__note{margin-top:clamp(2rem,4vw,3rem);}
+/* 40 · WARTOŚCI → ce/CE-70-scena-slajdow.css; the full text of the longer
+   values in CE-37 pop-ups (ce/CE-37-pop-up-karty.css). page-specific: the
+   „Czytaj dalej” link at the end of a shortened card, styled like the pop-up
+   link on carbomat.html (#czym-jest .c5-fx__more). */
+#wartosci .on-val__more{white-space:nowrap;font-weight:600;color:var(--ch-text-primary);text-decoration-color:currentColor;}
 
 /* 50 · LUDZIE (CE-48) and 60 · DOWODY (CE-53) – removed 26.10.2026 together
    with their sections (AC #31863); the rules are in
    archiwum-wersji/o-firmie-v7-przed-zmianami-2026-10-26.html. */
 
-/* ===== 70 · GDZIE JESTEŚMY – glob dystrybutorów (CE-96 kraje) i adres
-   The globe and the partner cards live in ce/CE-96-glob-dystrybutorow.css
-   (the same section as on kontakt.html). This page adds the address of the head
-   office with two buttons – since 08.11.2026 on the right of the heading, over
-   the globe (modifier c5-glob--glowa-bok of the module): the address, then the
-   buttons under it. */
-.on-map{display:flex;flex-direction:column;align-items:flex-start;gap:var(--ch-space-5);}
-.on-map__addr{font-style:normal;font-size:var(--ch-type-body-size);line-height:var(--ch-type-body-lh);color:var(--ch-text-secondary);}
-.on-map__co{display:block;font-size:var(--ch-type-tab-size);line-height:var(--ch-type-tab-lh);font-weight:var(--ch-font-weight-medium);letter-spacing:var(--ch-type-tab-ls);
-  color:var(--ch-text-primary);margin-bottom:var(--ch-space-2);}
-
-
+/* 70 · GDZIE JESTEŚMY (CE-96 globe and the address row `on-map*`) – removed
+   10.12.2026 with the section; the globe stays on kontakt.html. */
 
 /* ===== 90 · MOTTO – ciemny boks (CE-33 „ciemny-boks") ====================
    Module ce/CE-33-cytat-zasada.css (`c5-quote--ciemny`); nothing page-specific.

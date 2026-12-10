@@ -15,8 +15,8 @@
        on tabs above the table;
      · `c5-params--tabs c5-params--kategorie`: several categories of parameters
        on tabs, one table per category (CARBOMAT Mata, 05.12.2026).
-   Element: the „Dokumenty” button with a list of files (`c5-params__docs`), the
-   last section of this file.
+   Documents: plain link buttons (`c5-btn c5-btn--light`) in `.c5-params__actions`;
+   the „Dokumenty” dropdown of 05.12.2026 was removed on 10.12.2026.
    Round of comments 02.11.2026 (3:556, 3:711): ONE panel width on every page,
    992 px (880 px of text), and a kicker over the heading everywhere.
    design system v0.1 (Figma 397:1730, 17.10.2026): the light panel (the green
@@ -449,28 +449,12 @@ html.cx-js .c5-params--kategorie .c5-params__panel.is-on{display:block;}
   .c5-params__tbl:not(.c5-params__tbl--szeroka) thead th{white-space:normal;}
 }
 
-/* ===== element: przycisk „Dokumenty” z listą plików (`c5-params__docs`) ===== */
-/* 05.12.2026 (CARBOMAT ECO, CARBOMAT Mata Uprawowa, CARBOMAT HUMIC): a
-   disclosure next to „Karta produktu”. The button `.c5-params__docs-btn`
-   (`data-params-docs`, `aria-controls` = the id of the list) sits in
-   `.c5-params__actions`; the list `ul.c5-params__docs` follows the row of
-   buttons and opens IN THE FLOW under it – the panel grows, nothing floats over
-   the film and nothing is cut by the frame of the section. An item is a link to
-   a file (`a.c5-params__doc`) or, while the file is missing, a plain line
-   (`span.c5-params__doc`) with the state `.c5-params__doc-stan`. The rows are
-   the ruled rows of the table. Works in the panel layouts and in the tabbed
-   one; a page without the button is untouched. Without JS the button is hidden
-   and the list stands open. Script: the „dokumenty” block in both CE-10 scripts
-   (click, Enter and Space toggle; Escape and a click outside close). */
-.c5-params__docs-btn .wf-icon{width:var(--ch-size-icon-m);height:var(--ch-size-icon-m);flex:none;transition:transform var(--w-duration-base) var(--w-ease);}
-.c5-params__docs-btn[aria-expanded="true"] .wf-icon{transform:rotate(180deg);}
-.c5-params__docs{flex:0 0 100%;min-width:0;margin:var(--ch-space-3) 0 0;padding:0;list-style:none;border-top:1px solid var(--c5-params-rule);}
-.c5-params__docs[hidden]{display:none;}
-.c5-params__docs li{margin:0;border-bottom:1px solid var(--c5-params-rule);}
-.c5-params__doc{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--ch-space-4);padding:var(--ch-space-3) 0;font-size:var(--ch-type-body-size);line-height:var(--ch-type-body-lh);color:var(--ch-text-primary);text-decoration:none;}
-a.c5-params__doc:hover,a.c5-params__doc:focus-visible{text-decoration:underline;text-underline-offset:3px;}
-.c5-params__doc-stan{font-size:var(--ch-type-small-size);line-height:var(--ch-type-body-lh);color:var(--ch-text-secondary-on-warm);}
-html:not(.cx-js) .c5-params__docs-btn{display:none;}
-@media (prefers-reduced-motion: reduce){
-  .c5-params__docs-btn .wf-icon{transition:none;}
+/* 10.12.2026: the „Dokumenty” dropdown (05.12) is gone – the documents are plain link
+   buttons (`c5-btn c5-btn--light`) in `.c5-params__actions`, as in the design. */
+/* „Karta produktu” (`.c5-params__dl`) stands first in `.c5-params__actions`, so all the
+   buttons make one wrapping row (Figma 397:1783). In the row it has no margin and no
+   entry of its own – the row enters as one. */
+.c5-params__actions > .c5-params__dl{margin-top:0;}
+@media (min-width:900px) and (prefers-reduced-motion: no-preference){
+  .c5-params.is-anim .c5-params__actions > .c5-params__dl{opacity:1;transform:none;}
 }

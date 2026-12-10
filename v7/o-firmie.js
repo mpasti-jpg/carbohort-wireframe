@@ -8,91 +8,14 @@
    listens to `wheel` and nothing blocks scrolling.
 
    Modules ported from other pages, renamed to the `on-` prefix:
-     · 10 kołowrotek cyfr      <- prochnica-plus.js 60 (pp-odo)
      · 30 parallax kadru       <- carbomat-humic.js 40, część 2 (c5-who)
    Section 40 (values) is CE-70 since 02.11.2026 (ce/CE-70-scena-slajdow.js).
-   Section 70 (globe and partner cards) is CE-96 variant kraje since 20.10.2026
-   (variant łuki 15–20.10.2026) and runs from ce/CE-96-glob-dystrybutorow.js –
-   nothing here.
+   Section 70 (globe, CE-96) removed 10.12.2026; the pop-ups of section 40
+   run from ce/CE-37-pop-up-karty.js – nothing here.
    ===================================================================== */
 
-/* ===== 10 · W liczbach: kołowrotek cyfr (spec §4) ==========================
-   The markup carries a plain number – the strips are built by the script, so
-   without JS, with reduced motion and below 900 px the final value is there
-   from the start. A digit strip has the target at the bottom and the way to it
-   above (a full turn 0–9), and starts pushed up by its whole length: a 0 stands
-   in the window. The animation brings it back to zero, i.e. the digits roll
-   FROM TOP TO BOTTOM. Digits start 90 ms apart, one pass takes 1.1 s (CSS).
-   The value stays in the text for screen readers (wf-sr-only). */
-(function () {
-  "use strict";
-  var doc = document;
-  var els = CX5.$$("[data-on-odo]");
-  var IO = window.IntersectionObserver;
-  if (!els.length || !IO) return;
-  var armed = false;
-
-  function build(el) {
-    var value = (el.getAttribute("data-on-odo") || "").trim();
-    if (!/^[0-9]+$/.test(value)) return null;
-    var sr = doc.createElement("span");
-    sr.className = "wf-sr-only";
-    sr.textContent = value;
-    var wrap = doc.createElement("span");
-    wrap.className = "on-odo__wrap";
-    wrap.setAttribute("aria-hidden", "true");
-    var strips = [];
-    for (var i = 0; i < value.length; i++) {
-      var target = +value.charAt(i);
-      var cell = doc.createElement("span");
-      cell.className = "on-odo__d";
-      var strip = doc.createElement("span");
-      strip.className = "on-odo__strip";
-      var len = target + 11;                 /* dojazd do celu + pełny obrót */
-      for (var k = 0; k < len; k++) {
-        var unit = doc.createElement("span");
-        unit.textContent = String((target - k + 100) % 10);
-        strip.appendChild(unit);
-      }
-      strip.style.setProperty("--on-i", String(len - 1));   /* w okienku stoi 0 */
-      cell.appendChild(strip);
-      wrap.appendChild(cell);
-      strips.push(strip);
-    }
-    el.textContent = "";
-    el.appendChild(sr);
-    el.appendChild(wrap);
-    return strips;
-  }
-
-  function roll(el) {
-    var strips = build(el);
-    if (!strips) return;
-    /* forced reflow: without it the start position of the strip is never
-       computed and the browser has nothing to animate from */
-    void el.offsetHeight;
-    el.classList.add("is-roll");
-    strips.forEach(function (strip, i) {
-      strip.style.transitionDelay = (i * 90) + "ms";
-      strip.style.setProperty("--on-i", "0");
-    });
-  }
-
-  function arm() {
-    if (armed || !CX5.motionOn()) return;
-    armed = true;
-    var io = new IO(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        roll(e.target);
-      });
-    }, { threshold: 0.4 });
-    els.forEach(function (el) { io.observe(el); });
-  }
-
-  CX5.register({ resize: arm });
-})();
+/* 10 · W liczbach (digit reel on-odo) – removed 10.12.2026 with the section;
+   it was a port of the pp-odo module in prochnica-plus.js. */
 
 /* ===== 30 · Najstarsza nowość: parallax kadru (spec §6) ====================
    The photo layer is taller than its frame, so the shift never uncovers an
