@@ -3,7 +3,7 @@
 window.CW_STATUS = {
   "meta": {
     "wersja": "0.2.0",
-    "zaktualizowano": "2026-12-10",
+    "zaktualizowano": "2026-12-18",
     "projektAC": 837,
     "bazaAC": "https://pm.bizwebstudio.pl/projects/837/tasks/",
     "live": "https://mpasti-jpg.github.io/carbohort-wireframe/v7/",
@@ -185,7 +185,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31789,
-      "data": "05.12"
+      "data": "17.12"
     },
     "produkty-katalog.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -228,7 +228,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31563,
-      "data": "10.12"
+      "data": "17.12"
     },
     "carbohumic-doglebowy.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -256,7 +256,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31564,
-      "data": "10.12"
+      "data": "18.12"
     },
     "carbomat-humic.html": {
       "sekcja": "2. Produkty Carbohort",
@@ -270,7 +270,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31565,
-      "data": "10.12"
+      "data": "17.12"
     },
     "kukurydza.html": {
       "sekcja": "3. Rodzaje upraw",
@@ -491,7 +491,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31569,
-      "data": "08.11"
+      "data": "18.12"
     },
     "centrum-wiedzy.html": {
       "sekcja": "5. Centrum wiedzy",
@@ -505,7 +505,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 32306,
-      "data": "10.12"
+      "data": "18.12"
     },
     "centrum-wiedzy-kategoria.html": {
       "sekcja": "5. Centrum wiedzy",
@@ -519,7 +519,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 32306,
-      "data": "10.12"
+      "data": "17.12"
     },
     "artykul.html": {
       "sekcja": "5. Centrum wiedzy",
@@ -535,6 +535,20 @@ window.CW_STATUS = {
       "ac": 32306,
       "data": "10.12"
     },
+    "artykul-dlaczego-wegiel.html": {
+      "sekcja": "5. Centrum wiedzy",
+      "nazwa": "Centrum wiedzy – artykuł „Dlaczego węgiel brunatny?”",
+      "stan": {
+        "makieta": null,
+        "tresc": null,
+        "projekt": null,
+        "media": null,
+        "infografiki": null,
+        "wdrozenie": null
+      },
+      "ac": 31863,
+      "data": "17.12"
+    },
     "o-firmie.html": {
       "sekcja": "6. O nas",
       "nazwa": "O nas",
@@ -547,7 +561,7 @@ window.CW_STATUS = {
         "wdrozenie": null
       },
       "ac": 31863,
-      "data": "10.12"
+      "data": "18.12"
     },
     "kontakt.html": {
       "sekcja": "7. Kontakt",

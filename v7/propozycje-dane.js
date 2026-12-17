@@ -142,15 +142,6 @@ window.CW_PROPOZYCJE = [
   "dlaczego": "Dopisałem „Carbohumic”, bo na stronie podajemy pełne nazwy produktów."
  },
  {
-  "id": "P-91",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Nasze podłoże jest przedmiotem niezależnych badań naukowych, które od wielu lat prowadzimy m.in. z Instytutem Ogrodniczym w Skierniewicach i SGGW, a technologię sprawdzamy w warunkach komercyjnych – w uprawie pomidora, ogórka i truskawki. Zobacz, gdzie zyskujemy przewagę.",
-  "gdzie": ".c5-mt-dowod-head",
-  "darek": "Nasze podłoże jest przedmiotem niezależnych badań naukowych, które prowadzimy wspólnie m.in. z Instytutem Ogrodniczym w Skierniewicach i SGGW już od wielu lat. Zobacz, gdzie zyskujemy przewagę.",
-  "dlaczego": "Pod nagłówkiem i nad listą publikacji stały dwa zdania o tych samych badaniach. Połączyłem je w jeden akapit i dopisałem z drugiego, w jakich uprawach sprawdzamy technologię."
- },
- {
   "id": "P-34",
   "strona": "carbomat-mata.html",
   "kto": "Darek",
@@ -187,15 +178,6 @@ window.CW_PROPOZYCJE = [
   "dlaczego": "Dopisałem odpowiedzi, bo przysłałeś same pytania – do akceptacji albo podmiany."
  },
  {
-  "id": "P-49",
-  "strona": "o-firmie.html",
-  "kto": "Carbohort",
-  "tekst": "CarboHort to rodzinna firma wykorzystująca naturalne złoża lignitu – miękkiego węgla brunatnego – z terenu Polski.",
-  "gdzie": "#hero",
-  "darek": "CarboHort to rodzinna firma wykorzystująca naturalne złoża miękkiego węgla brunatnego – lignitu, znajdującego się na terenie Polski.",
-  "dlaczego": "Skróciłem, bo w nagłówku strony mieści się tylko jeden krótki akapit."
- },
- {
   "id": "P-50",
   "strona": "o-firmie.html",
   "kto": "Carbohort",
@@ -203,15 +185,6 @@ window.CW_PROPOZYCJE = [
   "gdzie": "#najstarsza-nowosc",
   "darek": "Zastosowanie węgla brunatnego – „czarnego złota” w uprawie roślin nie jest tematem nowym, lecz niestety mocno zapomnianym. Żartujemy, że to tak naprawdę najstarsza nowość, którą chcemy na nowo przedstawić polskim rolnikom i ogrodnikom.",
   "dlaczego": "Z tych dwóch zdań zostawiłem tylko hasło w tytule sekcji, bo tekst w tym miejscu miał być znacznie krótszy."
- },
- {
-  "id": "P-51",
-  "strona": "o-firmie.html",
-  "kto": "Carbohort",
-  "tekst": "Działamy z myślą o nowej jakości upraw w zgodzie z naturą i w trosce o pogarszający się stan gleb.",
-  "gdzie": "#hero",
-  "darek": "Naszą działalność rozpoczęliśmy z myślą o współtworzeniu nowej jakości upraw w pełnej zgodzie z naturą, a także w trosce o pogarszający się stan gleb w Polsce.",
-  "dlaczego": "Skróciłem, bo w nagłówku strony mieści się tylko jeden krótki akapit."
  },
  {
   "id": "P-52",
@@ -230,96 +203,6 @@ window.CW_PROPOZYCJE = [
   "gdzie": "#najstarsza-nowosc",
   "darek": "Wojny światowe, a później gwałtowny rozwój przemysłu przerwały te prace aż do lat 50. ubiegłego wieku i dopiero teraz wiedza i nowoczesne technologie pozwalają na pełne wykorzystanie potencjału węgla brunatnego w uprawie roślin. … Jako CarboHort chcemy zmienić szkodliwe dla środowiska i ludzi postrzeganie i użytkowanie węgla brunatnego. Wykorzystywanie tego surowca wcale nie musi ograniczać się wyłącznie do spalania … ale czegoś wręcz przeciwnego, czyli do wsparcia procesu poprawy jakości gleb w Polsce",
   "dlaczego": "Zebrałem dwa Twoje akapity w jedno zdanie, bo sekcja ma miejsce na jeden krótki akapit."
- },
- {
-  "id": "P-54",
-  "strona": "o-firmie.html",
-  "kto": "Carbohort",
-  "tekst": "Po przetworzeniu do uprawy nadaje się tylko „młody” węgiel brunatny, czyli lignit z płytkich złóż na terenie Polski.",
-  "gdzie": "#co-robimy",
-  "darek": "Do tych celów nadaje się – po odpowiednim przetworzeniu – jedynie „młody” węgiel brunatny, tzw. lignit, znajdujący się w płytkich złożach, o stosunkowo niedużym stopniu skarbonizowania",
-  "dlaczego": "Skróciłem do jednego zdania, bo tyle mieści karta kroku, i dopisałem „na terenie Polski”."
- },
- {
-  "id": "P-55",
-  "strona": "o-firmie.html",
-  "kto": "Carbohort",
-  "tekst": "Węgiel brunatny nie tylko do spalania",
-  "gdzie": "#wartosc-01",
-  "darek": "Zmiana paradygmatu dotyczącego użytkowania węgla brunatnego",
-  "dlaczego": "Skróciłem tytuł, żeby zmieścił się w spisie kart."
- },
- {
-  "id": "P-56",
-  "strona": "o-firmie.html",
-  "kto": "Carbohort",
-  "tekst": "Chcemy pokazać, że węgiel brunatny to nie tylko spalanie i emisja CO2. Może służyć czemuś odwrotnemu: sekwestracji CO2 z powietrza dzięki roślinom i w glebie dzięki węglowi organicznemu (Corg).",
-  "gdzie": "#wartosc-01",
-  "darek": "Chcemy zmienić sposób myślenia, pokazać, że węgiel brunatny to nie tylko spalanie i emisja CO2 do atmosfery, a tym samym przyspieszanie globalnego ocieplania klimatu, ale coś wręcz odwrotnego – sekwestracja CO2, która odbywa się z powietrza za sprawą uprawianych roślin, ale też z poziomu gleby poprzez przechwytywanie dwutlenku węgla przez węgiel organiczny / biowęgiel (Corg).",
-  "dlaczego": "Skróciłem, bo karta wartości mieści tylko krótki akapit."
- },
- {
-  "id": "P-57",
-  "strona": "o-firmie.html",
-  "kto": "Carbohort",
-  "tekst": "Zdrowa żywność zaczyna się oddolnie",
-  "gdzie": "#wartosc-02",
-  "darek": "Inicjatywy oddolne, mające na celu poprawę zdrowia poprzez spożywanie zdrowej żywności",
-  "dlaczego": "Skróciłem tytuł, żeby zmieścił się w spisie kart."
- },
- {
-  "id": "P-58",
-  "strona": "o-firmie.html",
-  "kto": "Carbohort",
-  "tekst": "Zachęcamy do choćby niewielkich upraw: ogródków przydomowych, zielników na parapecie, warzywników w szkołach. Jedząc własne plony, masz pewność co do ich jakości.",
-  "gdzie": "#wartosc-02",
-  "darek": "Zależy nam na zmobilizowaniu ludzi do posiadania choćby niewielkich upraw; ogródki przydomowe czy te na dachach budynków, zielniki na parapecie albo tarasie, warzywniki w szkołach – innymi słowy wszystko, co pozwoli poczuć satysfakcję z wyhodowania własnych, smacznych, zdrowych i ekologicznych plonów. Jedząc własne produkty mamy całkowitą pewność co do ich jakości.",
-  "dlaczego": "Skróciłem, bo karta wartości mieści tylko krótki akapit."
- },
- {
-  "id": "P-59",
-  "strona": "o-firmie.html",
-  "kto": "Carbohort",
-  "tekst": "Środki neutralne dla przyrody",
-  "gdzie": "#wartosc-03-t",
-  "darek": "Ochrona środowiska poprzez stosowanie środków neutralnych dla przyrody",
-  "dlaczego": "Skróciłem tytuł, żeby zmieścił się w spisie kart."
- },
- {
-  "id": "P-60",
-  "strona": "o-firmie.html",
-  "kto": "Carbohort",
-  "tekst": "Powierzchnia ziemi uprawnej na świecie kurczy się rocznie o ok. 1%, a wytworzenie 1 cm gleby trwa w naturze 100–500 lat. Dlatego stawiamy na środki neutralne dla przyrody.",
-  "gdzie": "#wartosc-03",
-  "darek": "Obecnie zachodzi wiele zjawisk … Wszystko to sprawia, że powierzchnia ziemi uprawnej na świecie kurczy się rocznie o ok. 1%. Warto w tym miejscu przypomnieć, że na wytworzenie 1 cm gleby w naturalnych warunkach potrzeba 100-500 lat. Dlatego tak ważne jest by:",
-  "dlaczego": "Skróciłem, a zamiast listy działań dopisałem jedno zdanie na koniec, bo karta mieści tylko krótki akapit."
- },
- {
-  "id": "P-61",
-  "strona": "o-firmie.html",
-  "kto": "Carbohort",
-  "tekst": "Bez dróg na skróty w uprawach",
-  "gdzie": "#wartosc-04",
-  "darek": "Zmiana przyzwyczajeń w uprawach szklarniowych i polowych",
-  "dlaczego": "Skróciłem tytuł, żeby zmieścił się w spisie kart."
- },
- {
-  "id": "P-62",
-  "strona": "o-firmie.html",
-  "kto": "Carbohort",
-  "tekst": "W produkcji żywności nie ma dróg na skróty, dlatego zachęcamy producentów do wzięcia odpowiedzialności za zdrowie ludzi i otoczenie. Konsumentów zachęcamy do wybierania produktów lokalnych.",
-  "gdzie": "#wartosc-04",
-  "darek": "Uważamy, że w produkcji żywności nie ma dróg na skróty. W pogoni za zyskiem, obniżaniem kosztów lub dominującą estetyką upraw dopuściliśmy się ustępstw … Chcemy zmotywować jak największą liczbę producentów żywności do wzięcia odpowiedzialności za zdrowie innych ludzi i otoczenie, w którym żyją. Chcemy także zachęcić obywateli do decydowania się w większości na produkty lokalne, unikając tym samym dalekobieżnych transportów i masowych fabryk warzyw i owoców.",
-  "dlaczego": "Skróciłem z czterech zdań do dwóch, bo karta wartości mieści tylko krótki akapit."
- },
- {
-  "id": "P-63",
-  "strona": "o-firmie.html",
-  "kto": "Sylwia",
-  "tekst": "województwo lubuskie",
-  "gdzie": ".on-map__addr",
-  "darek": "",
-  "dlaczego": "Dopisałem, bo w Twoim adresie nie było województwa – do akceptacji albo usunięcia."
  },
  {
   "id": "P-64",
@@ -367,15 +250,6 @@ window.CW_PROPOZYCJE = [
   "gdzie": "#dla-profesjonalistow",
   "darek": "Prowadzisz gospodarstwo, sad, plantację lub szkółkę? CARBOMAT ECO dostarczamy również w większych ilościach … Dla stałych odbiorców udostępniamy również platformę B2B, umożliwiającą wygodne składanie kolejnych zamówień na ustalonych warunkach.",
   "dlaczego": "Skróciłem, bo w sklepie pas dla profesjonalistów ma jedno zdanie – Twój pełny tekst stoi na stronie CARBOMAT ECO."
- },
- {
-  "id": "P-70",
-  "strona": "carbomat-mata.html",
-  "kto": "Darek",
-  "tekst": "Ponowne użycie mat bez straty plonu i jakości",
-  "gdzie": "#dowod-karty",
-  "darek": "",
-  "dlaczego": "Dopisałem szósty tytuł, bo podsumowuje badania nad ponownym użyciem mat – do akceptacji albo usunięcia."
  },
  {
   "id": "P-78",
@@ -475,59 +349,5 @@ window.CW_PROPOZYCJE = [
   "gdzie": "",
   "darek": "Wysoka zawartość materii organicznej | Bogate źródło substancji humusowych | Magazyn wody i składników pokarmowych",
   "dlaczego": "Na karcie w sklepie kafle mówią o zakupie (odczyn, trwałość, certyfikat), więc zostawiłem tu moje tytuły – Twoje hasła stoją na stronie CARBOMAT ECO."
- },
- {
-  "id": "P-93",
-  "strona": "carbohumic-dolistny.html",
-  "kto": "Darek",
-  "tekst": "wyłącznie uprawy sadownicze – decyzja MRiRW G-1733/25",
-  "gdzie": "#calbor",
-  "darek": "",
-  "dlaczego": "Dopisałem, bo decyzja ministerstwa dopuszcza Calbor tylko w uprawach sadowniczych, a w Twoim opisie tego ograniczenia nie ma."
- },
- {
-  "id": "P-94",
-  "strona": "carbohumic-dolistny.html",
-  "kto": "Darek",
-  "tekst": "Calbor stosujemy wyłącznie w uprawach sadowniczych – taki jest zakres decyzji MRiRW G-1733/25",
-  "gdzie": "#pop-calbor",
-  "darek": "",
-  "dlaczego": "Dopisałem, bo decyzja ministerstwa dopuszcza Calbor tylko w uprawach sadowniczych, a w Twoim opisie tego ograniczenia nie ma."
- },
- {
-  "id": "P-97",
-  "strona": "carbohumic-dolistny.html",
-  "kto": "Darek",
-  "tekst": "Opakowania i ceny – dane w uzupełnieniu.",
-  "gdzie": "#pop-maxi",
-  "darek": "",
-  "dlaczego": "Dopisałem, bo w Twoim pliku nie ma opakowań ani cen – uzupełnię je, gdy produkty będą w sklepie."
- },
- {
-  "id": "P-98",
-  "strona": "carbohumic-dolistny.html",
-  "kto": "Darek",
-  "tekst": "Opakowania i ceny – dane w uzupełnieniu.",
-  "gdzie": "#pop-calbor",
-  "darek": "",
-  "dlaczego": "Dopisałem, bo w Twoim pliku nie ma opakowań ani cen – uzupełnię je, gdy produkty będą w sklepie."
- },
- {
-  "id": "P-99",
-  "strona": "carbohumic-dolistny.html",
-  "kto": "Darek",
-  "tekst": "Prowadzisz uprawę profesjonalną?",
-  "gdzie": "#uprawy-profesjonalne",
-  "darek": "Prowadzisz uprawę profesjonalną – sad, plantację, pole lub szkółkę?",
-  "dlaczego": "Skróciłem, bo produktów nalistnych nie polecacie do upraw polowych – tam lepiej sprawdza się Carbohumic filtrowany."
- },
- {
-  "id": "P-100",
-  "strona": "carbohumic-dolistny.html",
-  "kto": "Darek",
-  "tekst": "Przygotujemy ofertę i Twoją cenę – także na kanister 20 l. Powiedz nam, jaką masz uprawę, a pomożemy ułożyć program zabiegów.",
-  "gdzie": "#uprawy-profesjonalne",
-  "darek": "",
-  "dlaczego": "Dopisałem ten tekst wzorem strony doglebowej, bo w Twoim pliku nie było go dla produktów nalistnych."
  }
 ];

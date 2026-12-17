@@ -47,3 +47,44 @@
 #faq .c5-faq__ain ul{margin-block:var(--ch-space-4) 0;padding-left:1.25em;list-style:disc;}
 #faq .c5-faq__ain ul ul{margin-block:var(--ch-space-2) 0;list-style:circle;}
 #faq .c5-faq__ain li + li{margin-top:var(--ch-space-2);}
+
+/* ===== 18.12.2026: four blocks under the product rows of #ktory-dla-mnie =====
+   „Kiedy wybrać …?” – CE-20 cards (c5-mt-card: icon frame, number, title, text);
+   application terms – CE-20 steps (on-step) read left to right, the fifth step
+   marked „adapt to the crop”; the MAXI PLUS practice line – note CE-31.
+   Only the spacing and the column layout of this page live here. */
+.c5hd-plan{margin-top:clamp(3rem,6vw,5rem);}
+.c5hd-plan__head{align-items:center;text-align:center;}
+.c5hd-plan__head > *{margin:0;}
+.c5hd-when,.c5hd-steps{margin:clamp(1.5rem,3vw,2.5rem) 0 0;padding:0;list-style:none;}
+.c5hd-plan__note{margin-top:var(--ch-space-5);}
+/* product label of a card or a step */
+.c5hd-tag{align-self:flex-start;}
+.c5hd-when .c5-icoframe{margin-bottom:var(--ch-space-1);}
+@media (min-width:900px){
+  /* three cards a row; a row of two (five cards) stands centred */
+  .c5hd-when{grid-template-columns:repeat(6,minmax(0,1fr));}
+  .c5hd-when > li{grid-column:span 2;}
+  .c5hd-when--5 > li:nth-child(4){grid-column:2 / span 2;}
+}
+/* steps: three a row below 1200 px (no connector after the third), five from 1200 px */
+@media (min-width:900px){
+  /* a wider gap so the connector between two steps reads as one (module: 4 px) */
+  .c5hd-steps{column-gap:var(--ch-space-8);}
+  .c5hd-steps .on-step:not(:last-child)::after{width:calc(var(--ch-space-8) - 2 * var(--ch-space-2));}
+}
+@media (min-width:900px) and (max-width:1199px){
+  .c5hd-steps .on-step:nth-child(3n)::after{display:none;}
+}
+@media (min-width:1200px){
+  .c5hd-steps{grid-template-columns:repeat(5,minmax(0,1fr));}
+  .c5hd-steps .on-step{padding:var(--ch-space-5);}
+}
+/* step 5: the program is adapted to the crop – a warm card without an outline
+   (the emphasised card of EL-15) and a warning icon next to the number */
+.c5hd-steps .c5hd-step--dopasuj,
+.c5hd-steps .c5hd-step--dopasuj:hover{background:var(--ch-surface-warm-strong);border-color:transparent;}
+.c5hd-steps .c5hd-step--dopasuj p{color:var(--ch-text-secondary-on-warm);}
+.c5hd-step__no{display:inline-flex;align-items:center;gap:var(--ch-space-2);}
+.c5hd-step__no .wf-icon{width:var(--ch-size-icon-s);height:var(--ch-size-icon-s);margin-block:-3px;color:var(--ch-text-primary);}
+.c5hd-steps .c5hd-step--dopasuj .c5hd-step__sub{font-weight:var(--ch-font-weight-medium);color:var(--ch-text-primary);}

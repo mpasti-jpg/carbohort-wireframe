@@ -1,12 +1,12 @@
 window.CE_DANE = {
  "meta": {
-  "wygenerowano": "07.12.2026",
+  "wygenerowano": "18.12.2026",
   "wersja": "0.1.0",
   "projekt": "CarboHort",
   "aktywnych": 81,
   "wycofanych": 24,
-  "wystapien": 312,
-  "stron": 30,
+  "wystapien": 320,
+  "stron": 31,
   "bazaStron": "v7/"
  },
  "projekt": {
@@ -401,7 +401,7 @@ window.CE_DANE = {
     }
    ],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (44)",
+   "wspolny": "strony ładujące chrome.js (45)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-naglowek"
@@ -507,7 +507,7 @@ window.CE_DANE = {
     }
    ],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (44)",
+   "wspolny": "strony ładujące chrome.js (45)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "mega-produkty"
@@ -565,7 +565,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (44)",
+   "wspolny": "strony ładujące chrome.js (45)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "mobilenav"
@@ -637,7 +637,7 @@ window.CE_DANE = {
     }
    ],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (44)",
+   "wspolny": "strony ładujące chrome.js (45)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-stopka"
@@ -695,7 +695,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (44)",
+   "wspolny": "strony ładujące chrome.js (45)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-dok"
@@ -753,7 +753,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (44)",
+   "wspolny": "strony ładujące chrome.js (45)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-status"
@@ -1048,6 +1048,13 @@ window.CE_DANE = {
      "wariant": null
     },
     {
+     "plik": "artykul-dlaczego-wegiel.html",
+     "strona": "Centrum wiedzy – artykuł „Dlaczego węgiel brunatny?”",
+     "id": "naglowek",
+     "naglowek": "Dlaczego wybraliśmy właśnie węgiel brunatny?",
+     "wariant": "artykul"
+    },
+    {
      "plik": "artykul.html",
      "strona": "Centrum wiedzy – artykuł",
      "id": "naglowek",
@@ -1079,7 +1086,7 @@ window.CE_DANE = {
      "plik": "carbohumic-dolistny.html",
      "strona": "CARBOHUMIC dolistny",
      "id": "hero",
-     "naglowek": "Szybkie wsparcie rośliny wtedy, gdy liczy się czas",
+     "naglowek": "Szybkie wsparcie rośliny wtedy, gdy liczy się czas.",
      "wariant": null
     },
     {
@@ -1365,8 +1372,8 @@ window.CE_DANE = {
     },
     {
      "slug": "porownanie",
-     "opis": "CARBOHUMIC nalistny (18.10.2026, przeniesiony do modułu 02.11.2026; klasa c5-params--porownanie na sekcji): jedna prawdziwa tabela <table> zamiast dwóch zestawów na tabach – wiersz nagłówkowy z nazwami produktów i po jednej kolumnie na produkt, w wierszach nagłówek parametru; odstęp między kolumnami 48 px (dwukrotnie większy niż dotąd, adnotacja 3:711), kolumny 228 / 326 / 326 px w panelu 992 px (nazwa parametru: 180 px tekstu plus odstęp), od 600 do 899 px węższa kolumna nazw; poniżej 600 px wiersz nagłówkowy zostaje tylko dla czytników ekranu, a każda wartość niesie nad sobą skróconą nazwę produktu, dwie wartości obok siebie",
-     "skrot": "Jedna tabela porównawcza produktów zamiast dwóch zestawów na tabach: kolumna nazw parametrów i po jednej kolumnie na produkt.",
+     "opis": "⚠️ Bez wystąpień od 10.12.2026: na CARBOHUMIC nalistnym #parametry to prosta sekcja tekstowa „Doglebowo czy nalistnie?” bez CE-10 (stan sprzed zmiany: archiwum-wersji/carbohumic-dolistny-v7-przed-uwagami-darka-2026-12-10.html); reguły wariantu zostają w ce/CE-10-parametry.css. Opis historyczny: CARBOHUMIC nalistny (18.10.2026, przeniesiony do modułu 02.11.2026; klasa c5-params--porownanie na sekcji): jedna prawdziwa tabela <table> zamiast dwóch zestawów na tabach – wiersz nagłówkowy z nazwami produktów i po jednej kolumnie na produkt, w wierszach nagłówek parametru; odstęp między kolumnami 48 px (dwukrotnie większy niż dotąd, adnotacja 3:711), kolumny 228 / 326 / 326 px w panelu 992 px (nazwa parametru: 180 px tekstu plus odstęp), od 600 do 899 px węższa kolumna nazw; poniżej 600 px wiersz nagłówkowy zostaje tylko dla czytników ekranu, a każda wartość niesie nad sobą skróconą nazwę produktu, dwie wartości obok siebie",
+     "skrot": "Jedna tabela porównawcza produktów zamiast dwóch zestawów na tabach: kolumna nazw parametrów i po jednej kolumnie na produkt. (bez wystąpień od 10.12.2026)",
      "zrzut": null
     }
    ],
@@ -1383,13 +1390,6 @@ window.CE_DANE = {
      "strona": "CARBOHUMIC doglebowy",
      "id": "parametry",
      "naglowek": "Parametry produktu w suchej masie",
-     "wariant": "porownanie"
-    },
-    {
-     "plik": "carbohumic-dolistny.html",
-     "strona": "CARBOHUMIC dolistny",
-     "id": "parametry",
-     "naglowek": "Szybkie porównanie produktów",
      "wariant": "porownanie"
     },
     {
@@ -1420,12 +1420,12 @@ window.CE_DANE = {
     "tabela dl",
     "link do analizy",
     "rząd przycisków",
-    "przycisk „Dokumenty” z listą plików pod rzędem przycisków (c5-params__docs-btn, c5-params__docs)",
+    "dokumenty jako osobne przyciski-linki w rzędzie przycisków (c5-btn c5-btn--light w .c5-params__actions; od 10.12.2026 zamiast rozwijanej listy „Dokumenty”)",
     "przypis"
    ],
    "kod_zrodlowy": {
     "css": "ce/CE-10-parametry.css – jeden plik dla wszystkich układów: panel z tabelą domyślnie, warianty long, porownanie i z-tabami w tym samym pliku; ustawienia wystąpienia na korzeniu: --c5-params-scrim, --c5-params-clear, --c5-params-title-wrap, --c5-params-panel-w (domyślnie 992px)",
-    "js": "kafelki z wejściem: ce/CE-10-parametry-kafelki-z-wejsciem.js (CARBOMAT ECO, CARBOHUMIC, CARBOMAT HUMIC); wariant z-tabami: ce/CE-10-parametry.js (CARBOMAT Mata); przycisk „Dokumenty” (data-params-docs) obsługują oba skrypty"
+    "js": "kafelki z wejściem: ce/CE-10-parametry-kafelki-z-wejsciem.js (CARBOMAT ECO, CARBOHUMIC, CARBOMAT HUMIC); wariant z-tabami: ce/CE-10-parametry.js (CARBOMAT Mata)"
    }
   },
   {
@@ -1832,13 +1832,6 @@ window.CE_DANE = {
      "id": "jak-stosowac-ogrod",
      "naglowek": "",
      "wariant": "lista"
-    },
-    {
-     "plik": "carbohumic-dolistny.html",
-     "strona": "CARBOHUMIC dolistny",
-     "id": "efekty-scena",
-     "naglowek": "",
-     "wariant": "lista"
     }
    ],
    "wspolny": null,
@@ -2188,7 +2181,7 @@ window.CE_DANE = {
      "plik": "o-firmie.html",
      "strona": "O nas",
      "id": "porozmawiajmy",
-     "naglowek": "Wolisz porozmawiać z człowiekiem?",
+     "naglowek": "Chcesz z nami porozmawiać?",
      "wariant": "kontakt"
     },
     {
@@ -2273,14 +2266,14 @@ window.CE_DANE = {
    "warianty": [
     {
      "slug": "plain",
-     "opis": "trzy pytania pod artykułem, odpowiedzi ze zdań tekstu (artykul.html#faq)",
-     "skrot": "Trzy pytania pod artykułem z odpowiedziami ze zdań tekstu.",
+     "opis": "trzy pytania pod artykułem, odpowiedzi ze zdań tekstu (artykul.html#faq); bez wystąpień od 10.12.2026 – FAQ zdjęte z artykułu razem z obiektem FAQPage w JSON-LD (stan sprzed zmiany: archiwum-wersji/artykul-v7-przed-uwagami-darka-2026-12-10.html)",
+     "skrot": "Trzy pytania pod artykułem z odpowiedziami ze zdań tekstu. (bez wystąpień od 10.12.2026)",
      "zrzut": null
     },
     {
      "slug": "grupy",
-     "opis": "kilka akordeonów w grupach, nad każdą mały nagłówek wersalikami, pod spodem opcjonalny rząd linków do filmów (na Borówce zdjęty 18.11.2026 – filmy stoją w osobnej sekcji CE-93 #b-filmy, DOK-12; korzeń b-faq w kolumnie split; stoi na Borówce – tam sekcja nie ma znacznika data-ce-wariant – oraz na Produktach i CARBOHUMIC doglebowy, gdzie znacznik jest)",
-     "skrot": "Kilka akordeonów w grupach, nad każdą mały nagłówek wersalikami (Borówka, Produkty, CARBOHUMIC doglebowy).",
+     "opis": "kilka akordeonów w grupach, nad każdą mały nagłówek wersalikami, pod spodem opcjonalny rząd linków do filmów (na Borówce zdjęty 18.11.2026 – filmy stoją w osobnej sekcji CE-93 #b-filmy, DOK-12; korzeń b-faq w kolumnie split; stoi na Borówce – tam sekcja nie ma znacznika data-ce-wariant – oraz na Produktach, gdzie znacznik jest; CARBOHUMIC doglebowy od 10.12.2026 ma układ bazowy: jedna lista 17 pytań bez grup i bez znacznika, odpowiedzi z akapitami i listami wypunktowanymi – reguły w carbohumic-doglebowy.css; stan sprzed zmiany: archiwum-wersji/carbohumic-doglebowy-v7-przed-uwagami-darka-2026-12-10.html)",
+     "skrot": "Kilka akordeonów w grupach, nad każdą mały nagłówek wersalikami (Borówka, Produkty).",
      "zrzut": null
     },
     {
@@ -2304,13 +2297,6 @@ window.CE_DANE = {
      "wariant": null
     },
     {
-     "plik": "artykul.html",
-     "strona": "Centrum wiedzy – artykuł",
-     "id": "faq",
-     "naglowek": "Najczęstsze pytania o ten temat",
-     "wariant": "plain"
-    },
-    {
      "plik": "borowka-wykres.html",
      "strona": "Borówka – pakiety na wykresie faz (wersja alternatywna)",
      "id": "b-faq",
@@ -2329,7 +2315,7 @@ window.CE_DANE = {
      "strona": "CARBOHUMIC doglebowy",
      "id": "faq",
      "naglowek": "Najczęstsze pytania o Carbohumic doglebowy",
-     "wariant": "grupy"
+     "wariant": null
     },
     {
      "plik": "carbohumic-dolistny.html",
@@ -2468,7 +2454,7 @@ window.CE_DANE = {
      "plik": "carbohumic-dolistny.html",
      "strona": "CARBOHUMIC dolistny",
      "id": "cta-koncowe",
-     "naglowek": "Skorzystaj z pomocnika produktowego.",
+     "naglowek": "Nie wiesz, czego potrzebujesz? Skorzystaj z naszego pomocnika produktowego.",
      "wariant": null
     },
     {
@@ -2696,7 +2682,7 @@ window.CE_DANE = {
     },
     {
      "slug": "czytaj-dalej",
-     "opis": "trzy karty: dwa artykuły i jedna strona komercyjna (artykul.html#dalej-karty)",
+     "opis": "trzy karty: dwa artykuły i jedna strona komercyjna (artykul.html#dalej-karty); od 10.12.2026 sekcja ma nagłówek „Więcej na ten temat” i jedno zdanie opisu (c5-lead) nad kartami – sam moduł bez zmian",
      "skrot": "Trzy karty: dwa artykuły i jedna strona komercyjna.",
      "zrzut": null
     },
@@ -2819,6 +2805,13 @@ window.CE_DANE = {
      "wariant": "numerowane"
     },
     {
+     "plik": "artykul-dlaczego-wegiel.html",
+     "strona": "Centrum wiedzy – artykuł „Dlaczego węgiel brunatny?”",
+     "id": "dalej-karty",
+     "naglowek": "Czy węgiel brunatny nadaje się do użyźniania gleby?",
+     "wariant": "czytaj-dalej"
+    },
+    {
      "plik": "artykul.html",
      "strona": "Centrum wiedzy – artykuł",
      "id": "dalej-karty",
@@ -2859,6 +2852,34 @@ window.CE_DANE = {
      "id": "z-czym-laczyc-unikamy",
      "naglowek": "",
      "wariant": "ostrzegawcze"
+    },
+    {
+     "plik": "carbohumic-dolistny.html",
+     "strona": "CARBOHUMIC dolistny",
+     "id": "kiedy-wybrac-maxi-plus-karty",
+     "naglowek": "",
+     "wariant": "z-ikona"
+    },
+    {
+     "plik": "carbohumic-dolistny.html",
+     "strona": "CARBOHUMIC dolistny",
+     "id": "terminy-maxi-plus-kroki",
+     "naglowek": "",
+     "wariant": "numerowane"
+    },
+    {
+     "plik": "carbohumic-dolistny.html",
+     "strona": "CARBOHUMIC dolistny",
+     "id": "kiedy-wybrac-calbor-karty",
+     "naglowek": "",
+     "wariant": "z-ikona"
+    },
+    {
+     "plik": "carbohumic-dolistny.html",
+     "strona": "CARBOHUMIC dolistny",
+     "id": "terminy-calbor-kroki",
+     "naglowek": "",
+     "wariant": "numerowane"
     },
     {
      "plik": "home.html",
@@ -3487,13 +3508,6 @@ window.CE_DANE = {
      "strona": "Strona główna",
      "id": "dowod",
      "naglowek": "Co przemawia na naszą korzyść?",
-     "wariant": "wiersze-ze-zdjeciem"
-    },
-    {
-     "plik": "o-firmie.html",
-     "strona": "O nas",
-     "id": "w-liczbach",
-     "naglowek": "CarboHort w liczbach",
      "wariant": "wiersze-ze-zdjeciem"
     },
     {
@@ -4234,6 +4248,13 @@ window.CE_DANE = {
      "wariant": null
     },
     {
+     "plik": "carbohumic-dolistny.html",
+     "strona": "CARBOHUMIC dolistny",
+     "id": "terminy-maxi-plus-w-praktyce",
+     "naglowek": "",
+     "wariant": null
+    },
+    {
      "plik": "platforma-b2b.html",
      "strona": "Panel – Pulpit",
      "id": "cena-specjalna",
@@ -4364,6 +4385,41 @@ window.CE_DANE = {
      "plik": "prochnica-plus.html",
      "strona": "Próchnica+",
      "id": "rzetelnosc-cytat",
+     "naglowek": "",
+     "wariant": "cytat"
+    },
+    {
+     "plik": "artykul-dlaczego-wegiel.html",
+     "strona": "Centrum wiedzy – artykuł „Dlaczego węgiel brunatny?”",
+     "id": "wyroznienie-1",
+     "naglowek": "",
+     "wariant": "cytat"
+    },
+    {
+     "plik": "artykul-dlaczego-wegiel.html",
+     "strona": "Centrum wiedzy – artykuł „Dlaczego węgiel brunatny?”",
+     "id": "wyroznienie-2",
+     "naglowek": "",
+     "wariant": "cytat"
+    },
+    {
+     "plik": "artykul-dlaczego-wegiel.html",
+     "strona": "Centrum wiedzy – artykuł „Dlaczego węgiel brunatny?”",
+     "id": "wyroznienie-3",
+     "naglowek": "",
+     "wariant": "cytat"
+    },
+    {
+     "plik": "artykul-dlaczego-wegiel.html",
+     "strona": "Centrum wiedzy – artykuł „Dlaczego węgiel brunatny?”",
+     "id": "wyroznienie-4",
+     "naglowek": "",
+     "wariant": "cytat"
+    },
+    {
+     "plik": "artykul-dlaczego-wegiel.html",
+     "strona": "Centrum wiedzy – artykuł „Dlaczego węgiel brunatny?”",
+     "id": "wyroznienie-5",
      "naglowek": "",
      "wariant": "cytat"
     },
@@ -4832,7 +4888,7 @@ window.CE_DANE = {
      "plik": "carbohumic-dolistny.html",
      "strona": "CARBOHUMIC dolistny",
      "id": "pop-calbor",
-     "naglowek": "Carbohumic Calbor",
+     "naglowek": "Carbohumic CALBOR",
      "wariant": null
     },
     {
@@ -5674,6 +5730,13 @@ window.CE_DANE = {
      "wariant": "kontakt"
     },
     {
+     "plik": "artykul-dlaczego-wegiel.html",
+     "strona": "Centrum wiedzy – artykuł „Dlaczego węgiel brunatny?”",
+     "id": "zaproponuj-temat",
+     "naglowek": "",
+     "wariant": "temat"
+    },
+    {
      "plik": "artykul.html",
      "strona": "Centrum wiedzy – artykuł",
      "id": "zaproponuj-temat",
@@ -5835,13 +5898,13 @@ window.CE_DANE = {
    "warianty": [
     {
      "slug": "dokumenty",
-     "opis": "certyfikaty, poradniki i karty do pobrania z numerem lub metryką (o-firmie.html#dowody-listy, centrum-wiedzy.html#poradniki)",
+     "opis": "certyfikaty, poradniki i karty do pobrania z numerem lub metryką (o-firmie.html#dowody-listy); na Strefie wiedzy bez wystąpień – centrum-wiedzy.html#poradniki zdjęte 05.12.2026, panel poradników centrum-wiedzy-kategoria.html#obok-poradniki 10.12.2026",
      "skrot": "Certyfikaty, poradniki i karty do pobrania z numerem lub metryką",
      "zrzut": null
     },
     {
      "slug": "publikacje",
-     "opis": "lista publikacji naukowych w układzie dwóch kolumn: etykieta po lewej (w miejscu numerów wierszy), po prawej zdanie wprowadzające i wiersze: tytuł nad autorami | czasopismo, rok, tom, DOI | „Czytaj publikację” (carbomat-mata.html#dowod-cta, od 07.12.2026)",
+     "opis": "lista publikacji naukowych w układzie dwóch kolumn: etykieta po lewej (w miejscu numerów wierszy), po prawej zdanie wprowadzające i wiersze: tytuł nad autorami | czasopismo, rok, tom, DOI | „Czytaj publikację” (carbomat-mata.html#dowod-cta, od 07.12.2026; od 10.12.2026 pięć pozycji – dodane #dowod-pub-4 i #dowod-pub-5)",
      "skrot": "Publikacje naukowe: etykieta po lewej, po prawej tytuł z autorami, czasopismo z rokiem i DOI oraz odnośnik",
      "zrzut": null
     }
@@ -5867,13 +5930,6 @@ window.CE_DANE = {
      "id": "dowod-cta",
      "naglowek": "Publikacje naukowe",
      "wariant": "publikacje"
-    },
-    {
-     "plik": "centrum-wiedzy-kategoria.html",
-     "strona": "Centrum wiedzy – kategoria",
-     "id": "obok-poradniki",
-     "naglowek": "Poradniki PDF",
-     "wariant": null
     }
    ],
    "wspolny": null,
@@ -6215,7 +6271,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-58.webp",
     "pelny": "ce-indeks/img/p/CE-58.webp",
     "w": 1280,
-    "h": 799
+    "h": 800
    },
    "warianty": [
     {
@@ -6386,6 +6442,13 @@ window.CE_DANE = {
      "id": "spis",
      "naglowek": "Spis treści",
      "wariant": null
+    },
+    {
+     "plik": "artykul-dlaczego-wegiel.html",
+     "strona": "Centrum wiedzy – artykuł „Dlaczego węgiel brunatny?”",
+     "id": "spis",
+     "naglowek": "Spis treści",
+     "wariant": null
     }
    ],
    "wspolny": null,
@@ -6512,8 +6575,8 @@ window.CE_DANE = {
    "warianty": [
     {
      "slug": "boczny",
-     "opis": "w kolumnie bocznej strony kategorii, bez etykiety (centrum-wiedzy-kategoria.html#obok-produkt)",
-     "skrot": "Ten sam boks w wąskiej kolumnie bocznej, bez etykiety.",
+     "opis": "w kolumnie bocznej strony kategorii, bez etykiety (centrum-wiedzy-kategoria.html#obok-produkt); bez wystąpień od 10.12.2026 – w kolumnie bocznej kategorii został sam przewodnik (stan sprzed zmiany: archiwum-wersji/centrum-wiedzy-kategoria-v7-przed-uwagami-darka-2026-12-10.html)",
+     "skrot": "Ten sam boks w wąskiej kolumnie bocznej, bez etykiety. (bez wystąpień od 10.12.2026)",
      "zrzut": null
     }
    ],
@@ -6524,13 +6587,6 @@ window.CE_DANE = {
      "id": "produkt",
      "naglowek": "Carbohumic filtrowany 187 mesh",
      "wariant": null
-    },
-    {
-     "plik": "centrum-wiedzy-kategoria.html",
-     "strona": "Centrum wiedzy – kategoria",
-     "id": "obok-produkt",
-     "naglowek": "Produkty, o których tu piszemy",
-     "wariant": "boczny"
     }
    ],
    "wspolny": null,
@@ -6596,6 +6652,13 @@ window.CE_DANE = {
     {
      "plik": "artykul.html",
      "strona": "Centrum wiedzy – artykuł",
+     "id": "autor",
+     "naglowek": "O autorze",
+     "wariant": null
+    },
+    {
+     "plik": "artykul-dlaczego-wegiel.html",
+     "strona": "Centrum wiedzy – artykuł „Dlaczego węgiel brunatny?”",
      "id": "autor",
      "naglowek": "O autorze",
      "wariant": null
@@ -7125,7 +7188,7 @@ window.CE_DANE = {
      "plik": "o-firmie.html",
      "strona": "O nas",
      "id": "wartosci",
-     "naglowek": "Robimy to, żeby z polskiego lignitu powstawała zdrowa gleba i zdrowa żywność",
+     "naglowek": "Przyszłość jest w naszych rękach!",
      "wariant": "zielen"
     }
    ],
@@ -8473,7 +8536,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (44)",
+   "wspolny": "strony ładujące chrome.js (45)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "panel-naglowek"
@@ -8603,7 +8666,7 @@ window.CE_DANE = {
     "mini": "ce-indeks/img/m/CE-93.webp",
     "pelny": "ce-indeks/img/p/CE-93.webp",
     "w": 1280,
-    "h": 496
+    "h": 540
    },
    "warianty": [
     {
@@ -8835,7 +8898,7 @@ window.CE_DANE = {
    },
    "warianty": [],
    "wystapienia": [],
-   "wspolny": "strony ładujące chrome.js (44)",
+   "wspolny": "strony ładujące chrome.js (45)",
    "baza": {
     "plik": "v7/chrome.js",
     "kotwica": "serwis-promocja"
@@ -8926,13 +8989,6 @@ window.CE_DANE = {
      "strona": "Kontakt",
      "id": "dystrybutorzy",
      "naglowek": "Nasi zagraniczni dystrybutorzy",
-     "wariant": "kraje"
-    },
-    {
-     "plik": "o-firmie.html",
-     "strona": "O nas",
-     "id": "gdzie-jestesmy",
-     "naglowek": "Z Jordanowa do dziesięciu krajów",
      "wariant": "kraje"
     }
    ],

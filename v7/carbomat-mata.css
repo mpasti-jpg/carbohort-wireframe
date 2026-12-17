@@ -88,17 +88,27 @@
    two single-page boxes that carry the tables of "Co zastępujesz" and
    "Analiza podłoża" (`c5-lb--solo`, at the end of this block). ------------ */
 
-/* --- Four numbers: CE-24 `wiersze-ze-zdjeciem` --------------------------------
-   Layout and the digit reel come from ce/CE-24-pas-liczb.css/.js. This occurrence
-   stands inside the warm band of the chapter, so only the air around it, a
-   transparent ground and room for the long values („−1119,4 m³/ha”) live here. */
+/* --- Five numbers: CE-24 `wiersze-ze-zdjeciem` --------------------------------
+   Layout and the digit reel come from ce/CE-24-pas-liczb.css/.js. Page exceptions
+   (17.12.2026, Darek's layout): narrower photo, rows "number | title, detail,
+   source" with the text left-aligned; one number column shared by all rows (subgrid). */
 .c5-mt-liczby{margin-block:clamp(2.5rem,5vw,4rem);background:none;}
-.c5-mt-liczby .pp-liczba__num{white-space:nowrap;}
-.c5-mt-liczby .pp-liczba__label{max-width:34ch;}
+.c5-mt-liczby .pp-liczba__num{--pp-num-fs:clamp(2.5rem,3.6vw,3.75rem);white-space:nowrap;}
+.c5-mt-liczby .pp-liczby__rows{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--ch-space-6) var(--ch-space-8);}
+.c5-mt-liczba{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;padding-bottom:var(--ch-space-6);}
+.c5-mt-liczby .pp-liczba__label{max-width:none;text-align:left;}
+.c5-mt-liczba__title{display:block;font-weight:var(--w-weight-semibold,600);}
+.c5-mt-liczba__detail{display:block;margin-top:var(--ch-space-1,.25rem);font-size:var(--ch-type-small-size);line-height:var(--ch-type-small-lh);}
+.c5-mt-liczba__pair{display:inline-flex;align-items:flex-end;}
+.c5-mt-liczby .pp-liczba__num .c5-mt-liczba__and{margin-inline:var(--ch-space-3,.75rem);}
+@media (min-width:900px){
+  .c5-mt-liczby .pp-liczby{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(2rem,4vw,4rem);}
+}
 @media (max-width:699px){
-  /* labels with a source line are too long for a column beside the number */
-  .c5-mt-liczby .pp-liczba{flex-direction:column;align-items:flex-start;gap:var(--ch-space-2);}
-  .c5-mt-liczby .pp-liczba__label{max-width:none;text-align:left;}
+  /* number above its text */
+  .c5-mt-liczby .pp-liczby__rows{grid-template-columns:minmax(0,1fr);}
+  .c5-mt-liczba{gap:var(--ch-space-2);}
+  .c5-mt-liczby .pp-liczba__num{flex-wrap:wrap;row-gap:var(--ch-space-2);}
 }
 
 /* --- Nagłówek bloku dowodowego (wspólny dla karty i strony lightboxa) ------- */
